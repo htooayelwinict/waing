@@ -1,0 +1,283 @@
+{
+  "rows": [
+    {
+      "id": "root",
+      "parentId": null,
+      "type": "message",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "edit "
+          },
+          {
+            "type": "image",
+            "data": "AA==",
+            "mimeType": "image/png"
+          },
+          {
+            "type": "text",
+            "text": "root"
+          }
+        ],
+        "timestamp": 1
+      }
+    },
+    {
+      "id": "answer",
+      "parentId": "root",
+      "type": "message",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "common"
+          }
+        ],
+        "timestamp": 1
+      }
+    },
+    {
+      "id": "old",
+      "parentId": "answer",
+      "type": "message",
+      "message": {
+        "role": "user",
+        "content": "departing",
+        "timestamp": 1
+      }
+    },
+    {
+      "id": "descendant",
+      "parentId": "old",
+      "type": "message",
+      "message": {
+        "role": "user",
+        "content": "forward",
+        "timestamp": 1
+      }
+    }
+  ],
+  "cases": {
+    "mixed": {
+      "source": "mixed",
+      "old_leaf": "old-6",
+      "target": "destination",
+      "budget": 2048,
+      "summarize": true,
+      "expected": {
+        "selected": [
+          "old-0",
+          "old-1",
+          "old-2",
+          "old-3",
+          "old-4",
+          "old-5",
+          "old-6"
+        ],
+        "parent": "fork",
+        "editor": "edit me",
+        "append": {
+          "type": "branch_summary",
+          "fromId": "fork",
+          "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint\n\n<read-files>\ncafé.rs\nprior.rs\n</read-files>\n\n<modified-files>\nchanged.rs\nlegacy.rs\n</modified-files>",
+          "details": {
+            "readFiles": [
+              "café.rs",
+              "prior.rs"
+            ],
+            "modifiedFiles": [
+              "changed.rs",
+              "legacy.rs"
+            ]
+          },
+          "fromHook": false,
+          "parentId": "fork"
+        }
+      }
+    },
+    "below": {
+      "source": "below",
+      "old_leaf": "old-2",
+      "target": "destination",
+      "budget": 10,
+      "summarize": true,
+      "expected": {
+        "selected": [
+          "old-0",
+          "old-1",
+          "old-2"
+        ],
+        "parent": "fork",
+        "editor": "custom target",
+        "append": {
+          "type": "branch_summary",
+          "fromId": "fork",
+          "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+          "details": {
+            "readFiles": [],
+            "modifiedFiles": []
+          },
+          "fromHook": false,
+          "parentId": "fork"
+        }
+      }
+    },
+    "priced": {
+      "source": "priced",
+      "old_leaf": "old-2",
+      "target": "destination",
+      "budget": 15,
+      "summarize": true,
+      "expected": {
+        "selected": [
+          "old-0",
+          "old-1",
+          "old-2"
+        ],
+        "parent": "destination",
+        "editor": null,
+        "append": {
+          "type": "branch_summary",
+          "fromId": "destination",
+          "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+          "details": {
+            "readFiles": [],
+            "modifiedFiles": []
+          },
+          "fromHook": false,
+          "parentId": "destination"
+        }
+      }
+    },
+    "custom_text": {
+      "source": "custom_text",
+      "old_leaf": "old-3",
+      "target": "destination",
+      "budget": 3,
+      "summarize": true,
+      "expected": {
+        "selected": [
+          "old-0",
+          "old-1",
+          "old-2",
+          "old-3"
+        ],
+        "parent": "fork",
+        "editor": "edit me",
+        "append": {
+          "type": "branch_summary",
+          "fromId": "fork",
+          "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+          "details": {
+            "readFiles": [],
+            "modifiedFiles": []
+          },
+          "fromHook": false,
+          "parentId": "fork"
+        }
+      }
+    },
+    "root": {
+      "old_leaf": "old",
+      "target": "root",
+      "budget": 50,
+      "summarize": true,
+      "expected": {
+        "selected": [
+          "answer",
+          "old"
+        ],
+        "parent": null,
+        "editor": "edit root",
+        "append": {
+          "type": "branch_summary",
+          "fromId": "root",
+          "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+          "details": {
+            "readFiles": [],
+            "modifiedFiles": []
+          },
+          "fromHook": false,
+          "parentId": null
+        },
+        "calls": [
+          {
+            "model": "main",
+            "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+            "prompt": "<conversation>\n[Assistant]: common\n\n[User]: departing\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+            "limit": 2048
+          }
+        ]
+      }
+    },
+    "root_without_summary": {
+      "old_leaf": "old",
+      "target": "root",
+      "budget": 50,
+      "summarize": false,
+      "expected": {
+        "selected": [
+          "answer",
+          "old"
+        ],
+        "parent": null,
+        "editor": "edit root",
+        "append": null,
+        "calls": []
+      }
+    },
+    "assistant_without_summary": {
+      "old_leaf": "old",
+      "target": "answer",
+      "budget": 50,
+      "summarize": false,
+      "expected": {
+        "selected": [
+          "old"
+        ],
+        "parent": "answer",
+        "editor": null,
+        "append": null,
+        "calls": []
+      }
+    },
+    "descendant": {
+      "old_leaf": "old",
+      "target": "descendant",
+      "budget": 50,
+      "summarize": true,
+      "expected": {
+        "selected": [],
+        "parent": "old",
+        "editor": "forward",
+        "append": null,
+        "calls": []
+      }
+    },
+    "same_leaf": {
+      "old_leaf": "old",
+      "target": "old",
+      "budget": 50,
+      "summarize": true,
+      "expected": {
+        "selected": [],
+        "parent": "old",
+        "editor": null,
+        "append": null,
+        "calls": []
+      }
+    },
+    "unknown": {
+      "old_leaf": "old",
+      "target": "absent",
+      "budget": 50,
+      "summarize": true,
+      "expected": {
+        "error": "unknown target"
+      }
+    }
+  }
+}

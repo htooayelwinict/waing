@@ -1,0 +1,40 @@
+[
+  {
+    "requests": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\nearly PASSWORD=[REDACTED] {tail}{tail}{tail}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n...[user content compacted: 328 chars omitted]...\n{tail}\n\n[ASSISTANT]\nlatest answer\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nCheckpoint fact"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nCheckpoint fact",
+    "tokensBefore": 1036,
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 219,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": []
+    }
+  },
+  {
+    "requests": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\nThe operator supplied this optional focus: migration plan\n\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\nearly PASSWORD=[REDACTED] {tail}{tail}{tail}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n...[user content compacted: 328 chars omitted]...\n{tail}\n\n[ASSISTANT]\nlatest answer\n</bounded-history>\n",
+      "Repair the candidate checkpoint below.\n\nReturn a standalone checkpoint with every required heading exactly once and in\nthe listed order. Remove private reasoning, credentials, secret values, wrapper\ntext, and end markers. Preserve only durable facts. The absolute maximum is\n4096 estimated tokens. Return only the repaired body.\n\nRequired headings:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\n<candidate-checkpoint>\nIncomplete draft\n</candidate-checkpoint>\n"
+    ],
+    "replies": [
+      "Incomplete draft",
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nCheckpoint fact"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nCheckpoint fact",
+    "tokensBefore": 1036,
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 219,
+      "repairCount": 1,
+      "targetTokens": 4096,
+      "readFiles": [],
+      "modifiedFiles": []
+    }
+  }
+]

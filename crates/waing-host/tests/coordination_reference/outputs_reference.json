@@ -1,0 +1,29 @@
+[
+  {
+    "path": "a",
+    "sha256": "d67e2e944994496c8d8ec76eed0cf9f09679448d584b532bebf941852a37f5ed",
+    "mode": 493,
+    "base_sha256": "cae662172fd450bb0cd710a769079c05bfc5d8e35efa6576edc7d0377afdd4a2",
+    "base_mode": 420,
+    "byte_length": 7,
+    "artifact_id": "artifact_d67e2e944994496c8d8ec76eed0cf9f09679448d584b532bebf941852a37f5ed"
+  },
+  {
+    "path": "b",
+    "sha256": null,
+    "mode": null,
+    "base_sha256": "6197595503f01ee2a34e403fe08d2e1d9d0c14cf1cdfc2b74739895dc9a15a04",
+    "base_mode": 420,
+    "byte_length": 0,
+    "artifact_id": null
+  },
+  {
+    "path": "c",
+    "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437",
+    "mode": 420,
+    "base_sha256": null,
+    "base_mode": null,
+    "byte_length": 3,
+    "artifact_id": "artifact_11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+  }
+]

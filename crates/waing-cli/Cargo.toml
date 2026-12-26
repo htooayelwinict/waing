@@ -1,0 +1,43 @@
+[package]
+name = "waing-cli"
+version = "3.3.2"
+edition = "2024"
+publish = false
+default-run = "waing"
+
+[[bin]]
+name = "waing"
+path = "src/main.rs"
+required-features = ["standard"]
+
+[[bin]]
+name = "waing-bots"
+path = "src/personal.rs"
+required-features = ["bots-only"]
+
+[features]
+extensions = ["waing-host/extensions"]
+default = ["standard"]
+standard = ["waing-host/local-mcp"]
+bots-only = []
+google-bots = ["bots-only"]
+# A remote listener already serving this profile cannot opt a personal
+# client into dispatch. The archive selects both halves explicitly.
+remote-bots = ["bots-only"]
+
+[dependencies]
+sha2 = "0.10"
+bots-wire = { path = "../bots-wire" }
+waing-host = { path = "../waing-host", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+getrandom = "0.4"
+libc = "0.2"
+rusqlite = { version = "0.38", features = ["bundled"] }
+tempfile = "3"
+
+[dev-dependencies]
+rusqlite = { version = "0.38", features = ["hooks"] }
+
+[package.metadata]
+edition_name = "standard"

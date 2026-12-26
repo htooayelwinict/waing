@@ -1,0 +1,48 @@
+{
+  "name": "tmux",
+  "description": "Manage named, detached tmux sessions for development servers, watchers, REPLs, test loops, and long builds. Actions: start, send literal input, capture recent output, list Waing sessions, and stop.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "start",
+          "send",
+          "capture",
+          "list",
+          "stop"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "description": "Logical tmux session name or exact resolved name returned by this tool"
+      },
+      "command": {
+        "type": "string",
+        "description": "Command for a detached new session"
+      },
+      "cwd": {
+        "type": "string",
+        "description": "Directory for start; defaults to the workspace"
+      },
+      "input": {
+        "type": "string",
+        "description": "Literal keys for send"
+      },
+      "enter": {
+        "type": "boolean",
+        "description": "Send Enter after literal input; defaults to true"
+      },
+      "lines": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2000
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  }
+}

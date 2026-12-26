@@ -1,0 +1,133 @@
+{
+  "version": [
+    1,
+    0
+  ],
+  "kind": "independent examples, first two share admission",
+  "actor": "owner",
+  "session": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "generation": 1,
+  "exchanges": [
+    {
+      "request": {
+        "method": "submit",
+        "operation": "op1",
+        "kind": "prompt",
+        "payload": "hello"
+      },
+      "response": {
+        "operation": "op1",
+        "status": "admitted",
+        "cursor": 1
+      }
+    },
+    {
+      "request": {
+        "method": "submit",
+        "operation": "op1",
+        "kind": "prompt",
+        "payload": "other"
+      },
+      "response": {
+        "operation": "op1",
+        "error": "operation_conflict"
+      }
+    },
+    {
+      "request": {
+        "method": "lookup",
+        "operation": "op1"
+      },
+      "response": {
+        "operation": "op1",
+        "status": "terminal",
+        "result": "done",
+        "cursor": 3
+      }
+    },
+    {
+      "request": {
+        "method": "events",
+        "operation": "op1",
+        "after": 0
+      },
+      "response": {
+        "operation": "op1",
+        "events": [
+          [
+            1,
+            "accepted"
+          ],
+          [
+            2,
+            "running"
+          ],
+          [
+            3,
+            "settled"
+          ]
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "resume",
+        "operation": "op1",
+        "after": 0,
+        "snapshot": "s1"
+      },
+      "response": {
+        "operation": "op1",
+        "error": "gap",
+        "snapshot": "s2"
+      }
+    },
+    {
+      "request": {
+        "method": "decide",
+        "operation": "op1",
+        "decision": "d1",
+        "allow": true,
+        "policy_revision": 1
+      },
+      "response": {
+        "operation": "op1",
+        "error": "revoked"
+      }
+    },
+    {
+      "request": {
+        "method": "decision",
+        "operation": "op1",
+        "decision": "d1"
+      },
+      "response": {
+        "operation": "op1",
+        "status": "rejected"
+      }
+    },
+    {
+      "request": {
+        "method": "cancel",
+        "operation": "op1",
+        "turn": "t1"
+      },
+      "response": {
+        "operation": "op1",
+        "status": "requested",
+        "exit_observed": false
+      }
+    },
+    {
+      "request": {
+        "method": "close",
+        "operation": "op1"
+      },
+      "response": {
+        "operation": "op1",
+        "error": "closing",
+        "retryable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "scenario": "cancel",
+ "mode": "print",
+ "exit": -2,
+ "requests": 1,
+ "inputs": [
+  2
+ ],
+ "stdout": []
+}

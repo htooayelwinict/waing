@@ -1,0 +1,142 @@
+{
+  "amazon-bedrock": [
+    "https://aws.amazon.com/bedrock/",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html"
+  ],
+  "ant-ling": [
+    "https://www.ant-ling.com/",
+    "https://developer.ant-ling.com/en/docs/models/"
+  ],
+  "anthropic": [
+    "https://www.anthropic.com/",
+    "https://platform.claude.com/docs/en/models/overview"
+  ],
+  "azure-openai-responses": [
+    "https://azure.microsoft.com/en-us/products/ai-foundry/models/openai",
+    "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+  ],
+  "cerebras": [
+    "https://www.cerebras.ai/",
+    "https://inference-docs.cerebras.ai/models/overview"
+  ],
+  "cloudflare-ai-gateway": [
+    "https://www.cloudflare.com/products/ai-gateway/",
+    "https://developers.cloudflare.com/ai-gateway/"
+  ],
+  "cloudflare-workers-ai": [
+    "https://www.cloudflare.com/products/workers-ai/",
+    "https://developers.cloudflare.com/workers-ai/models/"
+  ],
+  "deepseek": [
+    "https://www.deepseek.com/",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ],
+  "fireworks": [
+    "https://fireworks.ai/",
+    "https://fireworks.ai/models"
+  ],
+  "github-copilot": [
+    "https://github.com/features/copilot",
+    "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+  ],
+  "google": [
+    "https://ai.google.dev/",
+    "https://ai.google.dev/gemini-api/docs/models"
+  ],
+  "google-vertex": [
+    "https://cloud.google.com/products/gemini-enterprise-agent-platform",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models"
+  ],
+  "groq": [
+    "https://groq.com/",
+    "https://console.groq.com/docs/models"
+  ],
+  "huggingface": [
+    "https://huggingface.co/",
+    "https://huggingface.co/inference/models"
+  ],
+  "kimi-coding": [
+    "https://www.kimi.com/code",
+    "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+  ],
+  "minimax": [
+    "https://www.minimax.io/",
+    "https://platform.minimax.io/docs/guides/models-intro"
+  ],
+  "minimax-cn": [
+    "https://www.minimax.cn/",
+    "https://platform.minimax.cn/docs/guides/models-intro"
+  ],
+  "mistral": [
+    "https://mistral.ai/",
+    "https://docs.mistral.ai/models"
+  ],
+  "moonshotai": [
+    "https://www.moonshot.ai/",
+    "https://platform.kimi.ai/docs/models"
+  ],
+  "moonshotai-cn": [
+    "https://www.moonshot.cn/",
+    "https://platform.kimi.com/docs/models"
+  ],
+  "nvidia": [
+    "https://build.nvidia.com/",
+    "https://build.nvidia.com/models"
+  ],
+  "openai": [
+    "https://openai.com/",
+    "https://developers.openai.com/api/docs/models"
+  ],
+  "openai-codex": [
+    "https://openai.com/codex/",
+    "https://learn.chatgpt.com/docs/models"
+  ],
+  "opencode": [
+    "https://opencode.ai/zen",
+    "https://opencode.ai/v2/docs/console/models/"
+  ],
+  "opencode-go": [
+    "https://opencode.ai/go",
+    "https://opencode.ai/v2/docs/console/go/"
+  ],
+  "openrouter": [
+    "https://openrouter.ai/",
+    "https://openrouter.ai/models"
+  ],
+  "together": [
+    "https://www.together.ai/",
+    "https://docs.together.ai/docs/serverless/models"
+  ],
+  "vercel-ai-gateway": [
+    "https://vercel.com/ai-gateway",
+    "https://vercel.com/ai-gateway/models"
+  ],
+  "xai": [
+    "https://x.ai/",
+    "https://docs.x.ai/developers/models"
+  ],
+  "xiaomi": [
+    "https://platform.xiaomimimo.com/",
+    "https://mimo.mi.com/docs"
+  ],
+  "xiaomi-token-plan-ams": [
+    "https://platform.xiaomimimo.com/",
+    "https://mimo.mi.com/docs"
+  ],
+  "xiaomi-token-plan-cn": [
+    "https://platform.xiaomimimo.com/",
+    "https://mimo.mi.com/docs"
+  ],
+  "xiaomi-token-plan-sgp": [
+    "https://platform.xiaomimimo.com/",
+    "https://mimo.mi.com/docs"
+  ],
+  "zai": [
+    "https://z.ai/",
+    "https://docs.z.ai/guides/overview/pricing"
+  ],
+  "zai-coding-cn": [
+    "https://bigmodel.cn/",
+    "https://docs.bigmodel.cn/cn/coding-plan/overview"
+  ]
+}

@@ -1,0 +1,4095 @@
+{
+ "cases": [
+  {
+   "name": "number strings",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "limit": "100.0",
+    "offset": "3",
+    "path": "src/file.py"
+   },
+   "answer": {
+    "ok": {
+     "limit": 100,
+     "offset": 3,
+     "path": "src/file.py"
+    }
+   }
+  },
+  {
+   "name": "offset five",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "offset": "5",
+    "path": "a.txt"
+   },
+   "answer": {
+    "ok": {
+     "offset": 5,
+     "path": "a.txt"
+    }
+   }
+  },
+  {
+   "name": "missing path",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "offset": 5
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read: missing required property 'path'\n\nReceived arguments:\n{\n  \"offset\": 5\n}"
+   }
+  },
+  {
+   "name": "integer fraction refused",
+   "tool": "take",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "count"
+    ]
+   },
+   "arguments": {
+    "count": "42.1"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"take\":\n  - take.count: expected integer\n\nReceived arguments:\n{\n  \"count\": \"42.1\"\n}"
+   }
+  },
+  {
+   "name": "integer string",
+   "tool": "take",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "count"
+    ]
+   },
+   "arguments": {
+    "count": "42.0"
+   },
+   "answer": {
+    "ok": {
+     "count": 42
+    }
+   }
+  },
+  {
+   "name": "envelope",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "edits": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ]
+   },
+   "arguments": {
+    "path": "notes.md"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit: missing required property 'edits'\n\nReceived arguments:\n{\n  \"path\": \"notes.md\"\n}"
+   }
+  },
+  {
+   "name": "write missing content",
+   "tool": "write",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to write (relative or absolute)"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content to write to the file"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   },
+   "arguments": {
+    "path": "docs/protocol_probe.md"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"write\":\n  - write: missing required property 'content'\n\nReceived arguments:\n{\n  \"path\": \"docs/protocol_probe.md\"\n}"
+   }
+  },
+  {
+   "name": "write missing path keeps markup",
+   "tool": "write",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to write (relative or absolute)"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content to write to the file"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   },
+   "arguments": {
+    "content": "# Probe\n\n`<function name=\"write\"><parameter name=\"path\">x</parameter></function>`"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"write\":\n  - write: missing required property 'path'\n\nReceived arguments:\n{\n  \"content\": \"# Probe\\n\\n`<function name=\\\"write\\\"><parameter name=\\\"path\\\">x</parameter></function>`\"\n}"
+   }
+  },
+  {
+   "name": "write empty content",
+   "tool": "write",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to write (relative or absolute)"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content to write to the file"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   },
+   "arguments": {
+    "content": "",
+    "path": "docs/probe.md"
+   },
+   "answer": {
+    "ok": {
+     "content": "",
+     "path": "docs/probe.md"
+    }
+   }
+  },
+  {
+   "name": "write extra field",
+   "tool": "write",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to write (relative or absolute)"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content to write to the file"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   },
+   "arguments": {
+    "content": "x",
+    "path": "NOTES.md",
+    "timeout": "\n- EOF"
+   },
+   "answer": {
+    "ok": {
+     "content": "x",
+     "path": "NOTES.md",
+     "timeout": "\n- EOF"
+    }
+   }
+  },
+  {
+   "name": "write both missing",
+   "tool": "write",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to write (relative or absolute)"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content to write to the file"
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   },
+   "arguments": {},
+   "answer": {
+    "error": "Validation failed for tool \"write\":\n  - write: missing required property 'path'\n\nReceived arguments:\n{}"
+   }
+  },
+  {
+   "name": "enum",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "enum": [
+       "staging"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "production"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'production' is not one of ['staging']\n\nReceived arguments:\n{\n  \"value\": \"production\"\n}"
+   }
+  },
+  {
+   "name": "minimum",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": -5
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: -5 is less than the minimum of 1\n\nReceived arguments:\n{\n  \"value\": -5\n}"
+   }
+  },
+  {
+   "name": "const",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "const": "safe"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "unsafe"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'safe' was expected\n\nReceived arguments:\n{\n  \"value\": \"unsafe\"\n}"
+   }
+  },
+  {
+   "name": "additional schema",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "x": "bad"
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value.x: expected integer\n\nReceived arguments:\n{\n  \"value\": {\n    \"x\": \"bad\"\n  }\n}"
+   }
+  },
+  {
+   "name": "action branch error",
+   "tool": "task",
+   "schema": {
+    "type": "object",
+    "oneOf": [
+     {
+      "properties": {
+       "action": {
+        "const": "create"
+       },
+       "acceptance": {
+        "type": "array"
+       }
+      },
+      "required": [
+       "action",
+       "acceptance"
+      ]
+     },
+     {
+      "properties": {
+       "action": {
+        "const": "close"
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "action",
+       "id"
+      ]
+     }
+    ]
+   },
+   "arguments": {
+    "acceptance": "[\"Read alpha.py\"]",
+    "action": "create"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"task\":\n  - task.acceptance: expected array but received it as a JSON string; pass the value itself, not a quoted string\n\nReceived arguments:\n{\n  \"acceptance\": \"[\\\"Read alpha.py\\\"]\",\n  \"action\": \"create\"\n}"
+   }
+  },
+  {
+   "name": "action unknown",
+   "tool": "task",
+   "schema": {
+    "type": "object",
+    "oneOf": [
+     {
+      "properties": {
+       "action": {
+        "const": "create"
+       },
+       "acceptance": {
+        "type": "array"
+       }
+      },
+      "required": [
+       "action",
+       "acceptance"
+      ]
+     },
+     {
+      "properties": {
+       "action": {
+        "const": "close"
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "action",
+       "id"
+      ]
+     }
+    ]
+   },
+   "arguments": {
+    "action": "invented"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"task\":\n  - task: {'action': 'invented'} is not valid under any of the given schemas\n\nReceived arguments:\n{\n  \"action\": \"invented\"\n}"
+   }
+  },
+  {
+   "name": "action valid",
+   "tool": "task",
+   "schema": {
+    "type": "object",
+    "oneOf": [
+     {
+      "properties": {
+       "action": {
+        "const": "create"
+       },
+       "acceptance": {
+        "type": "array"
+       }
+      },
+      "required": [
+       "action",
+       "acceptance"
+      ]
+     },
+     {
+      "properties": {
+       "action": {
+        "const": "close"
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "action",
+       "id"
+      ]
+     }
+    ]
+   },
+   "arguments": {
+    "acceptance": [
+     "Read alpha.py"
+    ],
+    "action": "create"
+   },
+   "answer": {
+    "ok": {
+     "acceptance": [
+      "Read alpha.py"
+     ],
+     "action": "create"
+    }
+   }
+  },
+  {
+   "name": "arguments null",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": null,
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read: missing required property 'path'\n\nReceived arguments:\nnull"
+   }
+  },
+  {
+   "name": "arguments string",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": "a.txt",
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read: expected object\n\nReceived arguments:\n\"a.txt\""
+   }
+  },
+  {
+   "name": "arguments list",
+   "tool": "ls",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Directory to list (default cwd)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of entries to return (default: 500)"
+     }
+    },
+    "required": []
+   },
+   "arguments": [
+    "a"
+   ],
+   "answer": {
+    "error": "Validation failed for tool \"ls\":\n  - ls: expected object\n\nReceived arguments:\n[\n  \"a\"\n]"
+   }
+  },
+  {
+   "name": "ls empty",
+   "tool": "ls",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Directory to list (default cwd)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of entries to return (default: 500)"
+     }
+    },
+    "required": []
+   },
+   "arguments": {},
+   "answer": {
+    "ok": {}
+   }
+  },
+  {
+   "name": "ls limit string",
+   "tool": "ls",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Directory to list (default cwd)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of entries to return (default: 500)"
+     }
+    },
+    "required": []
+   },
+   "arguments": {
+    "limit": " 7 "
+   },
+   "answer": {
+    "ok": {
+     "limit": 7
+    }
+   }
+  },
+  {
+   "name": "ls limit word",
+   "tool": "ls",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Directory to list (default cwd)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of entries to return (default: 500)"
+     }
+    },
+    "required": []
+   },
+   "arguments": {
+    "limit": "seven"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"ls\":\n  - ls.limit: expected number\n\nReceived arguments:\n{\n  \"limit\": \"seven\"\n}"
+   }
+  },
+  {
+   "name": "path number",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "path": 5
+   },
+   "answer": {
+    "ok": {
+     "path": "5"
+    }
+   }
+  },
+  {
+   "name": "path bool",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "path": true
+   },
+   "answer": {
+    "ok": {
+     "path": "true"
+    }
+   }
+  },
+  {
+   "name": "path null",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "path": null
+   },
+   "answer": {
+    "ok": {
+     "path": ""
+    }
+   }
+  },
+  {
+   "name": "path list",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "path": [
+     "a.txt"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read.path: expected string\n\nReceived arguments:\n{\n  \"path\": [\n    \"a.txt\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "byte limit low",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "byte_limit": 0,
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read.byte_limit: 0 is less than the minimum of 1\n\nReceived arguments:\n{\n  \"byte_limit\": 0,\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "byte limit high",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "byte_limit": "60000",
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read.byte_limit: 60000 is greater than the maximum of 51200\n\nReceived arguments:\n{\n  \"byte_limit\": \"60000\",\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "byte offset negative",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "byte_offset": -1,
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read.byte_offset: -1 is less than the minimum of 0\n\nReceived arguments:\n{\n  \"byte_offset\": -1,\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "grep booleans",
+   "tool": "grep",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "type": "string",
+      "description": "Search pattern (regex or literal string)"
+     },
+     "path": {
+      "type": "string",
+      "description": "Directory or file to search (default: current directory)"
+     },
+     "glob": {
+      "type": "string",
+      "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+     },
+     "ignoreCase": {
+      "type": "boolean",
+      "description": "Case-insensitive search (default: false)"
+     },
+     "literal": {
+      "type": "boolean",
+      "description": "Treat pattern as literal string instead of regex (default: false)"
+     },
+     "context": {
+      "type": "number",
+      "description": "Number of lines to show before and after each match (default: 0)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of matches to return (default: 100)"
+     }
+    },
+    "required": [
+     "pattern"
+    ]
+   },
+   "arguments": {
+    "ignoreCase": "true",
+    "literal": 0,
+    "pattern": "x"
+   },
+   "answer": {
+    "ok": {
+     "ignoreCase": true,
+     "literal": false,
+     "pattern": "x"
+    }
+   }
+  },
+  {
+   "name": "grep boolean word",
+   "tool": "grep",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "type": "string",
+      "description": "Search pattern (regex or literal string)"
+     },
+     "path": {
+      "type": "string",
+      "description": "Directory or file to search (default: current directory)"
+     },
+     "glob": {
+      "type": "string",
+      "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+     },
+     "ignoreCase": {
+      "type": "boolean",
+      "description": "Case-insensitive search (default: false)"
+     },
+     "literal": {
+      "type": "boolean",
+      "description": "Treat pattern as literal string instead of regex (default: false)"
+     },
+     "context": {
+      "type": "number",
+      "description": "Number of lines to show before and after each match (default: 0)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of matches to return (default: 100)"
+     }
+    },
+    "required": [
+     "pattern"
+    ]
+   },
+   "arguments": {
+    "ignoreCase": "yes",
+    "pattern": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"grep\":\n  - grep.ignoreCase: expected boolean\n\nReceived arguments:\n{\n  \"ignoreCase\": \"yes\",\n  \"pattern\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "grep context",
+   "tool": "grep",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "type": "string",
+      "description": "Search pattern (regex or literal string)"
+     },
+     "path": {
+      "type": "string",
+      "description": "Directory or file to search (default: current directory)"
+     },
+     "glob": {
+      "type": "string",
+      "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+     },
+     "ignoreCase": {
+      "type": "boolean",
+      "description": "Case-insensitive search (default: false)"
+     },
+     "literal": {
+      "type": "boolean",
+      "description": "Treat pattern as literal string instead of regex (default: false)"
+     },
+     "context": {
+      "type": "number",
+      "description": "Number of lines to show before and after each match (default: 0)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of matches to return (default: 100)"
+     }
+    },
+    "required": [
+     "pattern"
+    ]
+   },
+   "arguments": {
+    "context": true,
+    "pattern": "x"
+   },
+   "answer": {
+    "ok": {
+     "context": 1,
+     "pattern": "x"
+    }
+   }
+  },
+  {
+   "name": "edit valid",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": [
+     {
+      "newText": "b",
+      "oldText": "a"
+     }
+    ],
+    "path": "a.txt"
+   },
+   "answer": {
+    "ok": {
+     "edits": [
+      {
+       "newText": "b",
+       "oldText": "a"
+      }
+     ],
+     "path": "a.txt"
+    }
+   }
+  },
+  {
+   "name": "edit empty",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": [],
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit.edits: expected array length >= 1\n\nReceived arguments:\n{\n  \"edits\": [],\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "edit string edits",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": "[{\"oldText\":\"a\",\"newText\":\"b\"}]",
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit.edits: expected array but received it as a JSON string; pass the value itself, not a quoted string\n\nReceived arguments:\n{\n  \"edits\": \"[{\\\"oldText\\\":\\\"a\\\",\\\"newText\\\":\\\"b\\\"}]\",\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "edit object edits",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": "{\"oldText\":\"a\"}",
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit.edits: expected array\n\nReceived arguments:\n{\n  \"edits\": \"{\\\"oldText\\\":\\\"a\\\"}\",\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "edit item missing",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": [
+     {
+      "newText": "b",
+      "oldText": "a"
+     },
+     {
+      "oldText": "c"
+     }
+    ],
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit.edits[1]: missing required property 'newText'\n\nReceived arguments:\n{\n  \"edits\": [\n    {\n      \"newText\": \"b\",\n      \"oldText\": \"a\"\n    },\n    {\n      \"oldText\": \"c\"\n    }\n  ],\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "edit item number",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": [
+     {
+      "newText": 1,
+      "oldText": 2.5
+     }
+    ],
+    "path": "a.txt"
+   },
+   "answer": {
+    "ok": {
+     "edits": [
+      {
+       "newText": "1",
+       "oldText": "2.5"
+      }
+     ],
+     "path": "a.txt"
+    }
+   }
+  },
+  {
+   "name": "edit item wrong",
+   "tool": "edit",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to edit (relative or absolute)"
+     },
+     "edits": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldText": {
+         "type": "string",
+         "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+        },
+        "newText": {
+         "type": "string",
+         "description": "Replacement text for this targeted edit."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "path",
+     "edits"
+    ],
+    "additionalProperties": false
+   },
+   "arguments": {
+    "edits": [
+     "x"
+    ],
+    "path": "a.txt"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"edit\":\n  - edit.edits[0]: expected object\n\nReceived arguments:\n{\n  \"edits\": [\n    \"x\"\n  ],\n  \"path\": \"a.txt\"\n}"
+   }
+  },
+  {
+   "name": "number null",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": null
+   },
+   "answer": {
+    "ok": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "name": "number bool",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": false
+   },
+   "answer": {
+    "ok": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "name": "number fraction",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "2.5"
+   },
+   "answer": {
+    "ok": {
+     "value": 2.5
+    }
+   }
+  },
+  {
+   "name": "number exponent",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "1e3"
+   },
+   "answer": {
+    "ok": {
+     "value": 1000
+    }
+   }
+  },
+  {
+   "name": "number infinite",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "inf"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected number\n\nReceived arguments:\n{\n  \"value\": \"inf\"\n}"
+   }
+  },
+  {
+   "name": "number nan",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "nan"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected number\n\nReceived arguments:\n{\n  \"value\": \"nan\"\n}"
+   }
+  },
+  {
+   "name": "number blank",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "  "
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected number\n\nReceived arguments:\n{\n  \"value\": \"  \"\n}"
+   }
+  },
+  {
+   "name": "number underscore",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "1_000"
+   },
+   "answer": {
+    "ok": {
+     "value": 1000
+    }
+   }
+  },
+  {
+   "name": "number signed",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "+4"
+   },
+   "answer": {
+    "ok": {
+     "value": 4
+    }
+   }
+  },
+  {
+   "name": "number hex",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "0x10"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected number\n\nReceived arguments:\n{\n  \"value\": \"0x10\"\n}"
+   }
+  },
+  {
+   "name": "integer float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 3.0
+   },
+   "answer": {
+    "ok": {
+     "value": 3.0
+    }
+   }
+  },
+  {
+   "name": "integer fraction",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 3.5
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected integer\n\nReceived arguments:\n{\n  \"value\": 3.5\n}"
+   }
+  },
+  {
+   "name": "integer null",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": null
+   },
+   "answer": {
+    "ok": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "name": "integer bool",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": true
+   },
+   "answer": {
+    "ok": {
+     "value": 1
+    }
+   }
+  },
+  {
+   "name": "boolean null",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": null
+   },
+   "answer": {
+    "ok": {
+     "value": false
+    }
+   }
+  },
+  {
+   "name": "boolean one",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1
+   },
+   "answer": {
+    "ok": {
+     "value": true
+    }
+   }
+  },
+  {
+   "name": "boolean two",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 2
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected boolean\n\nReceived arguments:\n{\n  \"value\": 2\n}"
+   }
+  },
+  {
+   "name": "boolean capital",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "True"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected boolean\n\nReceived arguments:\n{\n  \"value\": \"True\"\n}"
+   }
+  },
+  {
+   "name": "string null",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": null
+   },
+   "answer": {
+    "ok": {
+     "value": ""
+    }
+   }
+  },
+  {
+   "name": "string bool",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": true
+   },
+   "answer": {
+    "ok": {
+     "value": "true"
+    }
+   }
+  },
+  {
+   "name": "string int",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 12
+   },
+   "answer": {
+    "ok": {
+     "value": "12"
+    }
+   }
+  },
+  {
+   "name": "string float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1.5
+   },
+   "answer": {
+    "ok": {
+     "value": "1.5"
+    }
+   }
+  },
+  {
+   "name": "string whole float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 2.0
+   },
+   "answer": {
+    "ok": {
+     "value": "2.0"
+    }
+   }
+  },
+  {
+   "name": "string large float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1e+22
+   },
+   "answer": {
+    "ok": {
+     "value": "1e+22"
+    }
+   }
+  },
+  {
+   "name": "string small float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1e-05
+   },
+   "answer": {
+    "ok": {
+     "value": "1e-05"
+    }
+   }
+  },
+  {
+   "name": "null empty",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": ""
+   },
+   "answer": {
+    "ok": {
+     "value": null
+    }
+   }
+  },
+  {
+   "name": "null zero",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 0
+   },
+   "answer": {
+    "ok": {
+     "value": null
+    }
+   }
+  },
+  {
+   "name": "null false",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": false
+   },
+   "answer": {
+    "ok": {
+     "value": null
+    }
+   }
+  },
+  {
+   "name": "null word",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected null\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "union member kept",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "string",
+       "number"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "5"
+   },
+   "answer": {
+    "ok": {
+     "value": "5"
+    }
+   }
+  },
+  {
+   "name": "union coerced",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "number",
+       "boolean"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "5"
+   },
+   "answer": {
+    "ok": {
+     "value": 5
+    }
+   }
+  },
+  {
+   "name": "union refused",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "number",
+       "boolean"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected number or boolean\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "anyOf coerced",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "true"
+   },
+   "answer": {
+    "ok": {
+     "value": true
+    }
+   }
+  },
+  {
+   "name": "anyOf first",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "7"
+   },
+   "answer": {
+    "ok": {
+     "value": 7
+    }
+   }
+  },
+  {
+   "name": "anyOf none",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'x' is not valid under any of the given schemas\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "oneOf coerced",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "oneOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "false"
+   },
+   "answer": {
+    "ok": {
+     "value": false
+    }
+   }
+  },
+  {
+   "name": "oneOf both",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "oneOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 3
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 3 is valid under each of {'type': 'integer'}, {'type': 'number'}\n\nReceived arguments:\n{\n  \"value\": 3\n}"
+   }
+  },
+  {
+   "name": "allOf",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "allOf": [
+       {
+        "type": "number"
+       },
+       {
+        "minimum": 3
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "2"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 2 is less than the minimum of 3\n\nReceived arguments:\n{\n  \"value\": \"2\"\n}"
+   }
+  },
+  {
+   "name": "nested items",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     "1",
+     2,
+     "x"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value[2]: expected integer\n\nReceived arguments:\n{\n  \"value\": [\n    \"1\",\n    2,\n    \"x\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "nested object",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "n": "4",
+     "other": "5"
+    }
+   },
+   "answer": {
+    "ok": {
+     "value": {
+      "n": 4,
+      "other": "5"
+     }
+    }
+   }
+  },
+  {
+   "name": "stringified array hint",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "[1, 2]"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array but received it as a JSON string; pass the value itself, not a quoted string\n\nReceived arguments:\n{\n  \"value\": \"[1, 2]\"\n}"
+   }
+  },
+  {
+   "name": "stringified object hint",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": " {\"a\": 1}"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected object but received it as a JSON string; pass the value itself, not a quoted string\n\nReceived arguments:\n{\n  \"value\": \" {\\\"a\\\": 1}\"\n}"
+   }
+  },
+  {
+   "name": "stringified other",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "{\"a\": 1}"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array\n\nReceived arguments:\n{\n  \"value\": \"{\\\"a\\\": 1}\"\n}"
+   }
+  },
+  {
+   "name": "stringified invalid",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "[1, 2"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array\n\nReceived arguments:\n{\n  \"value\": \"[1, 2\"\n}"
+   }
+  },
+  {
+   "name": "maximum",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number",
+      "maximum": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 2.5
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 2.5 is greater than the maximum of 2\n\nReceived arguments:\n{\n  \"value\": 2.5\n}"
+   }
+  },
+  {
+   "name": "exclusive minimum",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "exclusiveMinimum": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 2
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 2 is less than or equal to the minimum of 2\n\nReceived arguments:\n{\n  \"value\": 2\n}"
+   }
+  },
+  {
+   "name": "exclusive maximum",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "exclusiveMaximum": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 2
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 2 is greater than or equal to the maximum of 2\n\nReceived arguments:\n{\n  \"value\": 2\n}"
+   }
+  },
+  {
+   "name": "multiple",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "multipleOf": 3
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 7
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 7 is not a multiple of 3\n\nReceived arguments:\n{\n  \"value\": 7\n}"
+   }
+  },
+  {
+   "name": "multiple float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "multipleOf": 0.5
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1.25
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 1.25 is not a multiple of 0.5\n\nReceived arguments:\n{\n  \"value\": 1.25\n}"
+   }
+  },
+  {
+   "name": "multiple ok",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "multipleOf": 0.5
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1.5
+   },
+   "answer": {
+    "ok": {
+     "value": 1.5
+    }
+   }
+  },
+  {
+   "name": "min items one",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "minItems": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": []
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array length >= 1\n\nReceived arguments:\n{\n  \"value\": []\n}"
+   }
+  },
+  {
+   "name": "min items",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "minItems": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array length >= 2\n\nReceived arguments:\n{\n  \"value\": [\n    1\n  ]\n}"
+   }
+  },
+  {
+   "name": "max items",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "maxItems": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     "b"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array length <= 1\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    \"b\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "max items zero",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "maxItems": 0
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     null
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array length <= 0\n\nReceived arguments:\n{\n  \"value\": [\n    null\n  ]\n}"
+   }
+  },
+  {
+   "name": "unique",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "uniqueItems": true
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     1.0
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: [1, 1.0] has non-unique elements\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    1.0\n  ]\n}"
+   }
+  },
+  {
+   "name": "unique bool",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "uniqueItems": true
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     true
+    ]
+   },
+   "answer": {
+    "ok": {
+     "value": [
+      1,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "name": "min length one",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": ""
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: '' should be non-empty\n\nReceived arguments:\n{\n  \"value\": \"\"\n}"
+   }
+  },
+  {
+   "name": "min length",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "minLength": 3
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "é"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'é' is too short\n\nReceived arguments:\n{\n  \"value\": \"é\"\n}"
+   }
+  },
+  {
+   "name": "max length",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "maxLength": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "雪🙂!"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: '雪🙂!' is too long\n\nReceived arguments:\n{\n  \"value\": \"雪🙂!\"\n}"
+   }
+  },
+  {
+   "name": "max length ok",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "maxLength": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "雪🙂"
+   },
+   "answer": {
+    "ok": {
+     "value": "雪🙂"
+    }
+   }
+  },
+  {
+   "name": "enum mixed",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       1,
+       "a",
+       null,
+       true,
+       [
+        1
+       ],
+       {
+        "k": 2.5
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": false
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: False is not one of [1, 'a', None, True, [1], {'k': 2.5}]\n\nReceived arguments:\n{\n  \"value\": false\n}"
+   }
+  },
+  {
+   "name": "enum number equal",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       1
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1.0
+   },
+   "answer": {
+    "ok": {
+     "value": 1.0
+    }
+   }
+  },
+  {
+   "name": "enum bool not number",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       1
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": true
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: True is not one of [1]\n\nReceived arguments:\n{\n  \"value\": true\n}"
+   }
+  },
+  {
+   "name": "const object",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "const": {
+       "a": [
+        1,
+        "it's"
+       ]
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "a": [
+      1
+     ]
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: {'a': [1, \"it's\"]} was expected\n\nReceived arguments:\n{\n  \"value\": {\n    \"a\": [\n      1\n    ]\n  }\n}"
+   }
+  },
+  {
+   "name": "additional refused",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "a": {}
+    },
+    "additionalProperties": false
+   },
+   "arguments": {
+    "a": 1,
+    "b": 2
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: Additional properties are not allowed ('b' was unexpected)\n\nReceived arguments:\n{\n  \"a\": 1,\n  \"b\": 2\n}"
+   }
+  },
+  {
+   "name": "additional refused two",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "a": {}
+    },
+    "additionalProperties": false
+   },
+   "arguments": {
+    "b": 2,
+    "c": 3
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: Additional properties are not allowed ('b', 'c' were unexpected)\n\nReceived arguments:\n{\n  \"b\": 2,\n  \"c\": 3\n}"
+   }
+  },
+  {
+   "name": "required order",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "required": [
+     "z",
+     "a"
+    ]
+   },
+   "arguments": {},
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: missing required property 'z'\n\nReceived arguments:\n{}"
+   }
+  },
+  {
+   "name": "min properties",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "minProperties": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "a": 1
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: {'a': 1} does not have enough properties\n\nReceived arguments:\n{\n  \"value\": {\n    \"a\": 1\n  }\n}"
+   }
+  },
+  {
+   "name": "min properties one",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "minProperties": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {}
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: {} should be non-empty\n\nReceived arguments:\n{\n  \"value\": {}\n}"
+   }
+  },
+  {
+   "name": "max properties",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "maxProperties": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: {'a': 1, 'b': 2} has too many properties\n\nReceived arguments:\n{\n  \"value\": {\n    \"a\": 1,\n    \"b\": 2\n  }\n}"
+   }
+  },
+  {
+   "name": "not",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "not": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'x' should not be valid under {'type': 'string'}\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "if then",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "if": {
+       "type": "string"
+      },
+      "then": {
+       "minLength": 2
+      },
+      "else": {
+       "minimum": 5
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'x' is too short\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "if else",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "if": {
+       "type": "string"
+      },
+      "then": {
+       "minLength": 2
+      },
+      "else": {
+       "minimum": 5
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 1 is less than the minimum of 5\n\nReceived arguments:\n{\n  \"value\": 1\n}"
+   }
+  },
+  {
+   "name": "prefix items",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     "a",
+     "b"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value[1]: expected number\n\nReceived arguments:\n{\n  \"value\": [\n    \"a\",\n    \"b\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "items false",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "prefixItems": [
+       {}
+      ],
+      "items": false
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: Expected at most 1 item but found 2 extra: [2, 3]\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    2,\n    3\n  ]\n}"
+   }
+  },
+  {
+   "name": "items false one",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "prefixItems": [
+       {},
+       {}
+      ],
+      "items": false
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: Expected at most 2 items but found 1 extra: 3\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    2,\n    3\n  ]\n}"
+   }
+  },
+  {
+   "name": "contains",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "contains": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     2
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: [1, 2] does not contain items matching the given schema\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    2\n  ]\n}"
+   }
+  },
+  {
+   "name": "contains few",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "contains": {
+       "type": "string"
+      },
+      "minContains": 2
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1,
+     "a"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: Too few items match the given schema (expected at least 2 but only 1 matched)\n\nReceived arguments:\n{\n  \"value\": [\n    1,\n    \"a\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "contains many",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "contains": {
+       "type": "string"
+      },
+      "maxContains": 1
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     "a",
+     "b"
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: Too many items match the given schema (expected at most 1)\n\nReceived arguments:\n{\n  \"value\": [\n    \"a\",\n    \"b\"\n  ]\n}"
+   }
+  },
+  {
+   "name": "dependent required",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "dependentRequired": {
+       "a": [
+        "b"
+       ]
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "a": 1
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'b' is a dependency of 'a'\n\nReceived arguments:\n{\n  \"value\": {\n    \"a\": 1\n  }\n}"
+   }
+  },
+  {
+   "name": "dependent schemas",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "dependentSchemas": {
+       "a": {
+        "required": [
+         "b"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "a": 1
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: missing required property 'b'\n\nReceived arguments:\n{\n  \"value\": {\n    \"a\": 1\n  }\n}"
+   }
+  },
+  {
+   "name": "property names",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "propertyNames": {
+       "maxLength": 1
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "ab": 1
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'ab' is too long\n\nReceived arguments:\n{\n  \"value\": {\n    \"ab\": 1\n  }\n}"
+   }
+  },
+  {
+   "name": "false schema",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": false
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: False schema does not allow 1\n\nReceived arguments:\n{\n  \"value\": 1\n}"
+   }
+  },
+  {
+   "name": "true schema",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": true
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 1
+   },
+   "answer": {
+    "ok": {
+     "value": 1
+    }
+   }
+  },
+  {
+   "name": "ref",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "$ref": "#/$defs/n"
+     }
+    },
+    "$defs": {
+     "n": {
+      "type": "integer",
+      "minimum": 2
+     }
+    }
+   },
+   "arguments": {
+    "value": "1"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected integer\n\nReceived arguments:\n{\n  \"value\": \"1\"\n}"
+   }
+  },
+  {
+   "name": "ref ok",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "$ref": "#/$defs/n"
+     }
+    },
+    "$defs": {
+     "n": {
+      "type": "integer",
+      "minimum": 2
+     }
+    }
+   },
+   "arguments": {
+    "value": 3
+   },
+   "answer": {
+    "ok": {
+     "value": 3
+    }
+   }
+  },
+  {
+   "name": "type list",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "array",
+       "object"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "[1]"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array or object but received it as a JSON string; pass the value itself, not a quoted string\n\nReceived arguments:\n{\n  \"value\": \"[1]\"\n}"
+   }
+  },
+  {
+   "name": "type integer whole float",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer",
+      "minimum": 5
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": 4.0
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 4.0 is less than the minimum of 5\n\nReceived arguments:\n{\n  \"value\": 4.0\n}"
+   }
+  },
+  {
+   "name": "first error by path",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "b": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "z"
+    ]
+   },
+   "arguments": {
+    "a": [],
+    "b": []
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: missing required property 'z'\n\nReceived arguments:\n{\n  \"a\": [],\n  \"b\": []\n}"
+   }
+  },
+  {
+   "name": "first error by message",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "minLength": 3,
+      "enum": [
+       "abc"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "x"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'x' is not one of ['abc']\n\nReceived arguments:\n{\n  \"value\": \"x\"\n}"
+   }
+  },
+  {
+   "name": "deep path",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "n": {
+         "type": "array",
+         "items": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     {
+      "n": [
+       true,
+       "maybe"
+      ]
+     }
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value[0].n[1]: expected boolean\n\nReceived arguments:\n{\n  \"value\": [\n    {\n      \"n\": [\n        true,\n        \"maybe\"\n      ]\n    }\n  ]\n}"
+   }
+  },
+  {
+   "name": "repr quotes",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       "a"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "it's \"x\"\n\ttab\\"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'it\\'s \"x\"\\n\\ttab\\\\' is not one of ['a']\n\nReceived arguments:\n{\n  \"value\": \"it's \\\"x\\\"\\n\\ttab\\\\\"\n}"
+   }
+  },
+  {
+   "name": "repr single quote",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       "a"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "it's"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: \"it's\" is not one of ['a']\n\nReceived arguments:\n{\n  \"value\": \"it's\"\n}"
+   }
+  },
+  {
+   "name": "repr control",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       "a"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "\u0001é雪"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: '\\x01\\x7f\\x85é雪' is not one of ['a']\n\nReceived arguments:\n{\n  \"value\": \"\\u0001é雪\"\n}"
+   }
+  },
+  {
+   "name": "repr floats",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       "a"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": [
+     1.0,
+     2.5,
+     1e+22,
+     1e-07,
+     -0.0,
+     12345678901234567890
+    ]
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: [1.0, 2.5, 1e+22, 1e-07, -0.0, 12345678901234567890] is not one of ['a']\n\nReceived arguments:\n{\n  \"value\": [\n    1.0,\n    2.5,\n    1e+22,\n    1e-07,\n    -0.0,\n    12345678901234567890\n  ]\n}"
+   }
+  },
+  {
+   "name": "received unicode",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "雪 \u0001 \" \\ "
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: expected array\n\nReceived arguments:\n{\n  \"value\": \"雪 \\u0001 \\\" \\\\ \"\n}"
+   }
+  },
+  {
+   "name": "received nested",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "required": [
+     "z"
+    ]
+   },
+   "arguments": {
+    "a": [],
+    "b": {},
+    "c": [
+     1,
+     {
+      "d": null
+     }
+    ],
+    "e": 1.5,
+    "f": 1e+22
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check: missing required property 'z'\n\nReceived arguments:\n{\n  \"a\": [],\n  \"b\": {},\n  \"c\": [\n    1,\n    {\n      \"d\": null\n    }\n  ],\n  \"e\": 1.5,\n  \"f\": 1e+22\n}"
+   }
+  },
+  {
+   "name": "empty schema",
+   "tool": "any",
+   "schema": {},
+   "arguments": {
+    "a": "1"
+   },
+   "answer": {
+    "ok": {
+     "a": "1"
+    }
+   }
+  }
+ ],
+ "order": [
+  {
+   "name": "received order",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "offset": 5,
+    "limit": 2
+   },
+   "answer": {
+    "error": "Validation failed for tool \"read\":\n  - read: missing required property 'path'\n\nReceived arguments:\n{\n  \"offset\": 5,\n  \"limit\": 2\n}"
+   }
+  },
+  {
+   "name": "repr order",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "enum": [
+       "a"
+      ]
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "b": 1,
+     "a": 2
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: {'b': 1, 'a': 2} is not one of ['a']\n\nReceived arguments:\n{\n  \"value\": {\n    \"b\": 1,\n    \"a\": 2\n  }\n}"
+   }
+  },
+  {
+   "name": "coerced order",
+   "tool": "read",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to read (relative or absolute)"
+     },
+     "offset": {
+      "type": "number",
+      "description": "Line number to start reading from (1-indexed)"
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of lines to read"
+     },
+     "byte_offset": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Byte offset to start reading from (0-indexed). Do not combine with offset/limit."
+     },
+     "byte_limit": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 51200,
+      "description": "Maximum bytes to read. Do not combine with offset/limit."
+     }
+    },
+    "required": [
+     "path"
+    ]
+   },
+   "arguments": {
+    "path": "a.txt",
+    "offset": "5"
+   },
+   "answer": {
+    "ok": {
+     "path": "a.txt",
+     "offset": 5
+    }
+   }
+  }
+ ],
+ "pending": [
+  {
+   "name": "pattern",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "pattern": "^[a-z]+$"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": "NOT-LOWER"
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value: 'NOT-LOWER' does not match '^[a-z]+$'\n\nReceived arguments:\n{\n  \"value\": \"NOT-LOWER\"\n}"
+   }
+  },
+  {
+   "name": "pattern properties",
+   "tool": "check",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "patternProperties": {
+       "^n": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "arguments": {
+    "value": {
+     "n1": "x"
+    }
+   },
+   "answer": {
+    "error": "Validation failed for tool \"check\":\n  - check.value.n1: expected integer\n\nReceived arguments:\n{\n  \"value\": {\n    \"n1\": \"x\"\n  }\n}"
+   }
+  }
+ ]
+}

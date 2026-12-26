@@ -1,0 +1,113 @@
+{
+  "row": [
+    "finalized",
+    "{\"base\":\"base\",\"files\":[]}",
+    "dbc486505edcaee47e99ebf94e5c66bd172518d8768c23c4c4471c42a378aba4",
+    "succeeded",
+    1,
+    "succeeded",
+    "idle",
+    "report",
+    "accepted_report",
+    2,
+    0
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "workspace": {
+        "type": "string",
+        "minLength": 1
+      },
+      "base": {
+        "type": "string",
+        "minLength": 1
+      },
+      "output_revision": {
+        "type": "string",
+        "minLength": 1
+      },
+      "blockers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "changed_files": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "uncertainty": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "outcome": {
+        "type": "string",
+        "enum": [
+          "succeeded",
+          "failed"
+        ]
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    "required": [
+      "artifacts",
+      "base",
+      "blockers",
+      "changed_files",
+      "checks",
+      "outcome",
+      "output_revision",
+      "summary",
+      "uncertainty",
+      "workspace"
+    ],
+    "additionalProperties": false
+  }
+}

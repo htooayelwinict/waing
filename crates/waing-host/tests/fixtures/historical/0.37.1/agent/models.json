@@ -1,0 +1,48 @@
+{
+  "providers": {
+    "opencode-go": {
+      "headers": {
+        "x-opencode-session": "cd1a4e9a282945ee85dcb9c93e24b844",
+        "x-opencode-client": "waing",
+        "User-Agent": "waing-telegram-bridge/0.1"
+      }
+    },
+    "opencode": {
+      "headers": {
+        "x-opencode-session": "cd1a4e9a282945ee85dcb9c93e24b844",
+        "x-opencode-client": "waing",
+        "User-Agent": "waing-telegram-bridge/0.1"
+      }
+    },
+    "amazon-bedrock": {
+      "models": [
+        {
+          "id": "global.xai.grok-4.6",
+          "name": "Grok 4.6 (Amazon Bedrock)",
+          "api": "openai-completions",
+          "baseUrl": "https://bedrock-runtime.ap-southeast-1.amazonaws.com/openai/v1",
+          "contextWindow": 500000,
+          "maxTokens": 16384,
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ]
+        }
+      ]
+    },
+    "fixture": {
+      "baseUrl": "http://127.0.0.1:53456/v1",
+      "api": "openai-completions",
+      "apiKey": "synthetic-fixture-key",
+      "models": [
+        {
+          "id": "fixture-model",
+          "name": "Fixture",
+          "contextWindow": 32000,
+          "maxTokens": 1024
+        }
+      ]
+    }
+  }
+}

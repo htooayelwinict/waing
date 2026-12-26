@@ -1,0 +1,498 @@
+{
+ "empty": {
+  "objects": [
+   [
+    "index",
+    "one_active_task",
+    "attempts",
+    "CREATE UNIQUE INDEX one_active_task ON attempts(task_id)\n WHERE state IN ('reserved','starting','active','waiting_reply','waiting_approval','reported','outcome_unknown')"
+   ],
+   [
+    "index",
+    "one_active_worker",
+    "attempts",
+    "CREATE UNIQUE INDEX one_active_worker ON attempts(worker_id)\n WHERE state IN ('reserved','starting','active','waiting_reply','waiting_approval','reported','outcome_unknown')"
+   ],
+   [
+    "index",
+    "owned_runs",
+    "runs",
+    "CREATE INDEX owned_runs ON runs(owner_session_id,created_sequence)"
+   ],
+   [
+    "index",
+    "owned_workers",
+    "workers",
+    "CREATE INDEX owned_workers ON workers(run_id,created_sequence)"
+   ],
+   [
+    "index",
+    "recipient_deliveries",
+    "deliveries",
+    "CREATE INDEX recipient_deliveries ON deliveries(recipient_id,created_sequence)"
+   ],
+   [
+    "index",
+    "sqlite_autoindex_active_checkpoints_1",
+    "active_checkpoints",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_approvals_1",
+    "approvals",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_artifacts_1",
+    "artifacts",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_attempts_1",
+    "attempts",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_decisions_1",
+    "decisions",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_deliveries_1",
+    "deliveries",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_grants_1",
+    "grants",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_handoffs_1",
+    "handoffs",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_handoffs_2",
+    "handoffs",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_integrations_1",
+    "integrations",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_messages_1",
+    "messages",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_messages_2",
+    "messages",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_ownership_1",
+    "ownership",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_questions_1",
+    "questions",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_reports_1",
+    "reports",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_reports_2",
+    "reports",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_requests_1",
+    "requests",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_run_verification_1",
+    "run_verification",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_runs_1",
+    "runs",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_task_dependency_inputs_1",
+    "task_dependency_inputs",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_task_inputs_1",
+    "task_inputs",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_tasks_1",
+    "tasks",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_view_progress_1",
+    "view_progress",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_wake_batches_1",
+    "wake_batches",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_wake_events_1",
+    "wake_events",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_wakes_1",
+    "wakes",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_wakes_2",
+    "wakes",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_workers_1",
+    "workers",
+    null
+   ],
+   [
+    "index",
+    "sqlite_autoindex_workspace_leases_1",
+    "workspace_leases",
+    null
+   ],
+   [
+    "index",
+    "unique_preparation",
+    "runs",
+    "CREATE UNIQUE INDEX unique_preparation ON runs(owner_session_id,preparation_id) WHERE preparation_id IS NOT NULL"
+   ],
+   [
+    "index",
+    "workspace_review_leases",
+    "workspace_leases",
+    "CREATE INDEX workspace_review_leases ON workspace_leases(workspace)"
+   ],
+   [
+    "table",
+    "active_checkpoints",
+    "active_checkpoints",
+    "CREATE TABLE active_checkpoints (\n attempt_id TEXT NOT NULL, checkpoint_id TEXT NOT NULL, elapsed REAL NOT NULL,\n PRIMARY KEY(attempt_id,checkpoint_id)\n)"
+   ],
+   [
+    "table",
+    "approvals",
+    "approvals",
+    "CREATE TABLE approvals (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, attempt_id TEXT NOT NULL,\n state TEXT NOT NULL, body TEXT NOT NULL, decision TEXT,\n created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "artifacts",
+    "artifacts",
+    "CREATE TABLE artifacts (\n id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, byte_length INTEGER NOT NULL,\n created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "attempts",
+    "attempts",
+    "CREATE TABLE attempts (\n dispatch_authorized INTEGER NOT NULL DEFAULT 0,\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id),\n task_id TEXT NOT NULL REFERENCES tasks(id), worker_id TEXT NOT NULL REFERENCES workers(id),\n task_revision INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'reserved',\n capability_hash TEXT, host_epoch INTEGER NOT NULL DEFAULT 0,\n input_accepted INTEGER NOT NULL DEFAULT 0, input_started INTEGER NOT NULL DEFAULT 0,\n watermark INTEGER NOT NULL DEFAULT 0, active_seconds REAL NOT NULL DEFAULT 0,\n created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "decisions",
+    "decisions",
+    "CREATE TABLE decisions (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, message_id TEXT NOT NULL,\n actor TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL\n)"
+   ],
+   [
+    "table",
+    "deliveries",
+    "deliveries",
+    "CREATE TABLE deliveries (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id), message_id TEXT,\n recipient_id TEXT NOT NULL, kind TEXT NOT NULL, processed_decision_id TEXT,\n acknowledged_at REAL, created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "grants",
+    "grants",
+    "CREATE TABLE grants (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, body TEXT NOT NULL, consumed INTEGER NOT NULL DEFAULT 0\n)"
+   ],
+   [
+    "table",
+    "handoffs",
+    "handoffs",
+    "CREATE TABLE handoffs (\n id TEXT PRIMARY KEY, owner_session_id TEXT NOT NULL, request_id TEXT NOT NULL,\n state TEXT NOT NULL, body TEXT NOT NULL, created_sequence INTEGER NOT NULL DEFAULT 0, UNIQUE(owner_session_id,request_id)\n)"
+   ],
+   [
+    "table",
+    "integrations",
+    "integrations",
+    "CREATE TABLE integrations (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, target TEXT NOT NULL, state TEXT NOT NULL, body TEXT NOT NULL\n)"
+   ],
+   [
+    "table",
+    "messages",
+    "messages",
+    "CREATE TABLE messages (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id), attempt_id TEXT,\n sender TEXT NOT NULL, recipient TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL,\n reply_to TEXT, created_sequence INTEGER NOT NULL UNIQUE\n)"
+   ],
+   [
+    "table",
+    "ownership",
+    "ownership",
+    "CREATE TABLE ownership (\n resource_kind TEXT NOT NULL, resource_id TEXT NOT NULL,\n run_id TEXT NOT NULL REFERENCES runs(id), attempt_id TEXT NOT NULL REFERENCES attempts(id),\n PRIMARY KEY(resource_kind,resource_id)\n)"
+   ],
+   [
+    "table",
+    "questions",
+    "questions",
+    "CREATE TABLE questions (\n id TEXT PRIMARY KEY REFERENCES messages(id), attempt_id TEXT NOT NULL REFERENCES attempts(id),\n state TEXT NOT NULL DEFAULT 'pending', reply_id TEXT\n)"
+   ],
+   [
+    "table",
+    "reports",
+    "reports",
+    "CREATE TABLE reports (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, attempt_id TEXT NOT NULL UNIQUE,\n state TEXT NOT NULL DEFAULT 'candidate', body TEXT NOT NULL, watermark INTEGER NOT NULL,\n output_manifest TEXT, output_digest TEXT, created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "requests",
+    "requests",
+    "CREATE TABLE requests (\n run_id TEXT NOT NULL, request_id TEXT NOT NULL, operation TEXT NOT NULL,\n payload_digest TEXT NOT NULL, receipt_json TEXT NOT NULL,\n PRIMARY KEY(run_id,request_id)\n)"
+   ],
+   [
+    "table",
+    "run_verification",
+    "run_verification",
+    "CREATE TABLE run_verification (run_id TEXT PRIMARY KEY, body TEXT NOT NULL)"
+   ],
+   [
+    "table",
+    "runs",
+    "runs",
+    "CREATE TABLE runs (\n id TEXT PRIMARY KEY, owner_session_id TEXT NOT NULL, goal TEXT NOT NULL,\n preparation_id TEXT,\n state TEXT NOT NULL DEFAULT 'planning', epoch INTEGER NOT NULL DEFAULT 1,\n capability_hash TEXT, envelope TEXT NOT NULL, authority TEXT NOT NULL DEFAULT '{}',\n source_message_id TEXT, attempt_count INTEGER NOT NULL DEFAULT 0,\n wake_count INTEGER NOT NULL DEFAULT 0, created_sequence INTEGER NOT NULL,\n lease_until REAL NOT NULL DEFAULT 0\n)"
+   ],
+   [
+    "table",
+    "sequences",
+    "sequences",
+    "CREATE TABLE sequences (id INTEGER PRIMARY KEY AUTOINCREMENT)"
+   ],
+   [
+    "table",
+    "sqlite_sequence",
+    "sqlite_sequence",
+    "CREATE TABLE sqlite_sequence(name,seq)"
+   ],
+   [
+    "table",
+    "task_dependency_inputs",
+    "task_dependency_inputs",
+    "CREATE TABLE task_dependency_inputs (\n task_id TEXT NOT NULL, revision INTEGER NOT NULL, dependency_id TEXT NOT NULL,\n dependency_revision INTEGER NOT NULL, report_id TEXT NOT NULL, output_digest TEXT NOT NULL,\n PRIMARY KEY(task_id,revision,dependency_id)\n)"
+   ],
+   [
+    "table",
+    "task_inputs",
+    "task_inputs",
+    "CREATE TABLE task_inputs (\n task_id TEXT NOT NULL REFERENCES tasks(id), revision INTEGER NOT NULL,\n payload_digest TEXT NOT NULL, state TEXT NOT NULL, body TEXT NOT NULL,\n PRIMARY KEY(task_id,revision)\n)"
+   ],
+   [
+    "table",
+    "tasks",
+    "tasks",
+    "CREATE TABLE tasks (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id), spec TEXT NOT NULL,\n revision INTEGER NOT NULL DEFAULT 1, state TEXT NOT NULL DEFAULT 'pending',\n active_attempt_id TEXT, attempt_count INTEGER NOT NULL DEFAULT 0,\n accepted_report_id TEXT, output_digest TEXT, created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "view_progress",
+    "view_progress",
+    "CREATE TABLE view_progress (run_id TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY(run_id,kind))"
+   ],
+   [
+    "table",
+    "wake_batches",
+    "wake_batches",
+    "CREATE TABLE wake_batches (\n wake_id TEXT PRIMARY KEY REFERENCES wakes(id), body TEXT NOT NULL\n)"
+   ],
+   [
+    "table",
+    "wake_events",
+    "wake_events",
+    "CREATE TABLE wake_events (\n run_id TEXT NOT NULL, message_id TEXT NOT NULL, wake_id TEXT NOT NULL REFERENCES wakes(id),\n PRIMARY KEY(run_id,message_id)\n)"
+   ],
+   [
+    "table",
+    "wakes",
+    "wakes",
+    "CREATE TABLE wakes (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, batch_id TEXT NOT NULL,\n state TEXT NOT NULL DEFAULT 'pending', UNIQUE(run_id,batch_id)\n)"
+   ],
+   [
+    "table",
+    "workers",
+    "workers",
+    "CREATE TABLE workers (\n id TEXT PRIMARY KEY, run_id TEXT REFERENCES runs(id), workspace TEXT NOT NULL,\n state TEXT NOT NULL DEFAULT 'unstarted', host_epoch INTEGER NOT NULL DEFAULT 0,\n identity TEXT NOT NULL DEFAULT '{}', session_id TEXT, snapshot TEXT NOT NULL DEFAULT '{}',\n disposition TEXT, shutdown_confirmed INTEGER NOT NULL DEFAULT 0, created_sequence INTEGER NOT NULL\n)"
+   ],
+   [
+    "table",
+    "workspace_leases",
+    "workspace_leases",
+    "CREATE TABLE workspace_leases (\n id TEXT PRIMARY KEY, run_id TEXT NOT NULL, worker_id TEXT, report_id TEXT,\n workspace TEXT NOT NULL, kind TEXT NOT NULL\n)"
+   ]
+  ],
+  "user_version": 4,
+  "journal_mode": "wal",
+  "directory_mode": 448,
+  "file_mode": 384
+ },
+ "rows": {
+  "runs": [
+   {
+    "id": "<run:0>",
+    "owner_session_id": "parent",
+    "goal": "Review fixture",
+    "preparation_id": "user-0",
+    "state": "running",
+    "epoch": 1,
+    "capability_hash": "<sha256>",
+    "envelope": "{\"active_timeout_seconds\":1800,\"max_attempts\":12,\"max_attempts_per_task\":4,\"max_parent_wakes\":24,\"max_workers\":2}",
+    "authority": "{\"source\":\"user\",\"supervision_requested\":true}",
+    "source_message_id": "user-1",
+    "attempt_count": 0,
+    "wake_count": 0,
+    "created_sequence": 1,
+    "lease_until": "<now+60>"
+   },
+   {
+    "id": "<run:1>",
+    "owner_session_id": "o'wner",
+    "goal": "Second run",
+    "preparation_id": null,
+    "state": "planning",
+    "epoch": 2,
+    "capability_hash": "<sha256>",
+    "envelope": "{\"active_timeout_seconds\":1800,\"max_attempts\":5,\"max_attempts_per_task\":4,\"max_parent_wakes\":24,\"max_workers\":3}",
+    "authority": "{}",
+    "source_message_id": null,
+    "attempt_count": 0,
+    "wake_count": 0,
+    "created_sequence": 5,
+    "lease_until": "<now+60>"
+   }
+  ],
+  "tasks": [
+   {
+    "id": "<task:0>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Report evidence\",\"Second\"],\"dependencies\":[],\"instructions\":\"Inspect \\u00e9 fixture\",\"role\":\"reader\",\"title\":\"Review\"}",
+    "revision": 1,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 2
+   },
+   {
+    "id": "<task:1>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Done\"],\"dependencies\":[\"<task:0>\"],\"instructions\":\"Edit it\",\"role\":\"worker\",\"title\":\"Change\"}",
+    "revision": 1,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 3
+   }
+  ],
+  "workers": [
+   {
+    "id": "<worker:0>",
+    "run_id": "<run:0>",
+    "workspace": "<workspace>",
+    "state": "unstarted",
+    "host_epoch": 0,
+    "identity": "{}",
+    "session_id": null,
+    "snapshot": "{}",
+    "disposition": null,
+    "shutdown_confirmed": 0,
+    "created_sequence": 4
+   }
+  ],
+  "requests": [
+   {
+    "run_id": "<run:0>",
+    "request_id": "req-1",
+    "operation": "create_task",
+    "payload_digest": "<sha256>",
+    "receipt_json": "\"<task:0>\""
+   },
+   {
+    "run_id": "<run:0>",
+    "request_id": "req-2",
+    "operation": "create_worker",
+    "payload_digest": "<sha256>",
+    "receipt_json": "\"<worker:0>\""
+   }
+  ],
+  "sequences": [
+   {
+    "id": 1
+   },
+   {
+    "id": 2
+   },
+   {
+    "id": 3
+   },
+   {
+    "id": 4
+   },
+   {
+    "id": 5
+   }
+  ]
+ }
+}

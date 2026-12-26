@@ -1,0 +1,97 @@
+{
+  "artifacts": {},
+  "diagnostics": [],
+  "packages": [
+    {
+      "path": "packages/fixture-package-ef59892ee6",
+      "scope": "global",
+      "source": "/private/tmp/waing-historical/fixture-package",
+      "version": "1.0.0"
+    }
+  ],
+  "sessions": [
+    {
+      "cwd": "/private/tmp/waing-historical/project-a",
+      "entries": [
+        "7aa3b010",
+        "b6bb6060",
+        "12a06fc5",
+        "c45479e0",
+        "882f4743",
+        "41f6561a",
+        "e07667c8",
+        "0e8b24df"
+      ],
+      "header": {
+        "cwd": "/private/tmp/waing-historical/project-a",
+        "id": "c5fa77a5be3e44ff8ccef567c6ebdf36",
+        "timestamp": "2026-12-18T05:46:23.700942Z",
+        "type": "session",
+        "version": 3
+      },
+      "id": "c5fa77a5be3e44ff8ccef567c6ebdf36",
+      "leaf": "0e8b24df",
+      "messages": [
+        {
+          "role": "user",
+          "text": "hello from 3.3.2"
+        },
+        {
+          "role": "assistant",
+          "text": "Fixture reply to: hello from 3.3.2"
+        },
+        {
+          "role": "user",
+          "text": "please list the files"
+        },
+        {
+          "role": "assistant",
+          "text": "<call read {\"path\": \"notes.txt\"}>"
+        },
+        {
+          "role": "toolResult",
+          "text": "historical project\n"
+        },
+        {
+          "role": "assistant",
+          "text": "The project holds notes.txt."
+        }
+      ],
+      "path": "sessions/--private-tmp-waing-historical-project-a--/2026-12-18T05-46-23-571884Z_c5fa77a5be3e44ff8ccef567c6ebdf36.jsonl"
+    },
+    {
+      "cwd": "/private/tmp/waing-historical/project-b",
+      "entries": [
+        "9d045b15",
+        "dff77ebd",
+        "78038ab0",
+        "84dedd4d"
+      ],
+      "header": {
+        "cwd": "/private/tmp/waing-historical/project-b",
+        "id": "f278c1d7a01440dc8de94ac4ff06af2d",
+        "timestamp": "2026-12-18T05:46:26.856114Z",
+        "type": "session",
+        "version": 3
+      },
+      "id": "f278c1d7a01440dc8de94ac4ff06af2d",
+      "leaf": "84dedd4d",
+      "messages": [
+        {
+          "role": "user",
+          "text": "a second project"
+        },
+        {
+          "role": "assistant",
+          "text": "Fixture reply to: a second project"
+        }
+      ],
+      "path": "sessions/--private-tmp-waing-historical-project-b--/2026-12-18T05-46-26-695877Z_f278c1d7a01440dc8de94ac4ff06af2d.jsonl"
+    }
+  ],
+  "settings": {
+    "packages": [
+      "/private/tmp/waing-historical/fixture-package"
+    ]
+  }
+}

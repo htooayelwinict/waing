@@ -1,0 +1,74 @@
+{
+  "name": "process",
+  "description": "Inspect or control commands returned by bash with status=running. Wait for required results; poll with the exact nextCursor for interactive or incremental output; write raw input or a submitted line, resize a PTY, interrupt, terminate, kill, or list current-workspace jobs.",
+  "parameters": {
+    "type": "object",
+    "description": "Control one process session returned by bash. Choose one action and supply only fields valid for it; start commands with bash, not process.",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "poll",
+          "wait",
+          "write",
+          "write_raw",
+          "resize",
+          "interrupt",
+          "terminate",
+          "kill",
+          "list"
+        ],
+        "description": "Process operation to perform"
+      },
+      "session_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact process session ID"
+      },
+      "cursor": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Exact nextCursor from the last result"
+      },
+      "input": {
+        "type": "string",
+        "description": "Input for write or write_raw. write accepts one line without a newline and appends Enter; write_raw sends the text exactly, including control characters or newlines"
+      },
+      "eof": {
+        "type": "boolean",
+        "description": "Close pipe stdin after writing; invalid for PTY sessions"
+      },
+      "yield_time_ms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 30000,
+        "description": "Short observation delay for poll/write/control; never use with wait"
+      },
+      "wait_time_ms": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 60000,
+        "description": "Terminal-state wait deadline; valid only for wait and never a command timeout"
+      },
+      "max_bytes": {
+        "type": "integer",
+        "minimum": 1024,
+        "maximum": 51200
+      },
+      "rows": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 200
+      },
+      "cols": {
+        "type": "integer",
+        "minimum": 20,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  }
+}

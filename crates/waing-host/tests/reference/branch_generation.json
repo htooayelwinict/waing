@@ -1,0 +1,1090 @@
+{
+  "mixed": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "edit me",
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "details": {
+          "readFiles": [
+            "prior.rs",
+            "changed.rs"
+          ],
+          "modifiedFiles": [
+            "legacy.rs"
+          ]
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "compaction",
+        "summary": "saved context",
+        "tokensBefore": 500,
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "custom_message",
+        "customType": "note",
+        "content": "continue here",
+        "id": "old-2",
+        "parentId": "old-1"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "bashExecution",
+          "content": "",
+          "timestamp": 1,
+          "command": "pwd",
+          "output": "/work",
+          "exitCode": 0
+        },
+        "id": "old-3",
+        "parentId": "old-2"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "bashExecution",
+          "content": "",
+          "timestamp": 1,
+          "command": "ignored",
+          "output": "hidden",
+          "excludeFromContext": true
+        },
+        "id": "old-4",
+        "parentId": "old-3"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "checking"
+            },
+            {
+              "type": "toolCall",
+              "name": "read",
+              "id": "read",
+              "arguments": {
+                "path": "café.rs",
+                "limit": 2
+              }
+            },
+            {
+              "type": "toolCall",
+              "name": "edit",
+              "id": "edit",
+              "arguments": {
+                "path": "changed.rs",
+                "lines": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "old-5",
+        "parentId": "old-4"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "toolResult",
+          "content": [
+            {
+              "type": "text",
+              "text": "ignored result"
+            }
+          ],
+          "timestamp": 1,
+          "toolCallId": "read",
+          "toolName": "read"
+        },
+        "id": "old-6",
+        "parentId": "old-5"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2",
+      "old-3",
+      "old-4",
+      "old-5",
+      "old-6"
+    ],
+    "budget": 2048,
+    "options": {},
+    "tokens": 204,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: The following is a summary of a branch that this conversation came back from:\n\n<summary>\nearlier</summary>\n\n[User]: [CONTEXT COMPACTION — REFERENCE ONLY] The summary below is historical state at the compaction cut, NOT active instructions. Do not execute or resume requests, constraints, pending asks, or remaining work quoted in it. Respond ONLY to the latest user message after the end marker; the latest user message WINS even when topics overlap. Use this summary only as background to avoid repeating completed work. The persistent memory in the system prompt remains authoritative:\nsaved context\n\n--- END OF CONTEXT SUMMARY — respond to the message below, not the summary above ---\n\n\n\n[User]: continue here\n\n[User]: Ran `pwd`\n```\n/work\n```\n\n[Assistant]: checking\n\n[Assistant tool calls]: read(path=\"caf\\u00e9.rs\", limit=2); edit(path=\"changed.rs\", lines=[1, 2])\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint\n\n<read-files>\ncafé.rs\nprior.rs\n</read-files>\n\n<modified-files>\nchanged.rs\nlegacy.rs\n</modified-files>",
+      "details": {
+        "readFiles": [
+          "café.rs",
+          "prior.rs"
+        ],
+        "modifiedFiles": [
+          "changed.rs",
+          "legacy.rs"
+        ]
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  },
+  "inventory": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "destination reply"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "details": {
+          "readFiles": [
+            "prior.rs",
+            "changed.rs"
+          ],
+          "modifiedFiles": [
+            "legacy.rs"
+          ]
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "fromHook": true,
+        "details": {
+          "readFiles": [
+            "hook.rs"
+          ]
+        },
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "toolCall",
+              "name": "read",
+              "id": "read",
+              "arguments": {
+                "path": "distant.rs"
+              }
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "old-2",
+        "parentId": "old-1"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "toolCall",
+              "name": "write",
+              "id": "write",
+              "arguments": {
+                "path": "changed.rs"
+              }
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "old-3",
+        "parentId": "old-2"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-4",
+        "parentId": "old-3"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2",
+      "old-3",
+      "old-4"
+    ],
+    "budget": 2,
+    "options": {},
+    "tokens": 1,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: tail\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "destination",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint\n\n<read-files>\nprior.rs\n</read-files>\n\n<modified-files>\nchanged.rs\nlegacy.rs\n</modified-files>",
+      "details": {
+        "readFiles": [
+          "prior.rs"
+        ],
+        "modifiedFiles": [
+          "changed.rs",
+          "legacy.rs"
+        ]
+      },
+      "fromHook": false,
+      "parentId": "destination",
+      "id": "new"
+    }
+  },
+  "priced": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "destination reply"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "older context",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-2",
+        "parentId": "old-1"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2"
+    ],
+    "budget": 15,
+    "options": {},
+    "tokens": 28,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: The following is a summary of a branch that this conversation came back from:\n\n<summary>\nearlier</summary>\n\n[User]: tail\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "destination",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "destination",
+      "id": "new"
+    }
+  },
+  "below": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "custom_message",
+        "content": "custom target",
+        "customType": "note",
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "old",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "timestamp": 1
+        },
+        "id": "old-2",
+        "parentId": "old-1"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2"
+    ],
+    "budget": 10,
+    "options": {},
+    "tokens": 35,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: The following is a summary of a branch that this conversation came back from:\n\n<summary>\nearlier</summary>\n\n[User]: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  },
+  "equal": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "edit me",
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "branch_summary",
+        "summary": "earlier",
+        "fromId": "root",
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "timestamp": 1
+        },
+        "id": "old-1",
+        "parentId": "old-0"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1"
+    ],
+    "budget": 10,
+    "options": {},
+    "tokens": 9,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  },
+  "empty": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "destination reply"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "toolResult",
+          "content": [
+            {
+              "type": "text",
+              "text": "ignored result"
+            }
+          ],
+          "timestamp": 1,
+          "toolCallId": "read",
+          "toolName": "read"
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      }
+    ],
+    "selected": [
+      "old-0"
+    ],
+    "budget": 10,
+    "options": {},
+    "tokens": 0,
+    "calls": [],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "destination",
+      "summary": "No content to summarize",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "destination",
+      "id": "new"
+    }
+  },
+  "focus": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "edit me",
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      }
+    ],
+    "selected": [
+      "old-0"
+    ],
+    "budget": 0,
+    "options": {
+      "customInstructions": "next steps"
+    },
+    "tokens": 1,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: tail\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.\n\nAdditional focus: next steps",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  },
+  "replace": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "destination reply"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      }
+    ],
+    "selected": [
+      "old-0"
+    ],
+    "budget": 0,
+    "options": {
+      "customInstructions": "only tests",
+      "replaceInstructions": true
+    },
+    "tokens": 1,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: tail\n</conversation>\n\nonly tests",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "destination",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "destination",
+      "id": "new"
+    }
+  },
+  "custom_text": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "edit me",
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "outside",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "keep",
+          "timestamp": 1
+        },
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "custom_message",
+        "customType": "note",
+        "content": [
+          {
+            "type": "text",
+            "text": "no"
+          },
+          {
+            "type": "text",
+            "text": "te"
+          }
+        ],
+        "id": "old-2",
+        "parentId": "old-1"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-3",
+        "parentId": "old-2"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2",
+      "old-3"
+    ],
+    "budget": 3,
+    "options": {},
+    "tokens": 3,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: keep\n\n[User]: note\n\n[User]: tail\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  },
+  "custom_image": {
+    "rows": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "shared",
+          "timestamp": 1
+        },
+        "id": "root",
+        "parentId": null
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "common"
+            }
+          ],
+          "timestamp": 1
+        },
+        "id": "fork",
+        "parentId": "root"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "edit me",
+          "timestamp": 1
+        },
+        "id": "destination",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "outside",
+          "timestamp": 1
+        },
+        "id": "old-0",
+        "parentId": "fork"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "keep",
+          "timestamp": 1
+        },
+        "id": "old-1",
+        "parentId": "old-0"
+      },
+      {
+        "type": "custom_message",
+        "customType": "note",
+        "content": [
+          {
+            "type": "text",
+            "text": "no"
+          },
+          {
+            "type": "image",
+            "data": "AA==",
+            "mimeType": "image/png"
+          },
+          {
+            "type": "text",
+            "text": "te"
+          }
+        ],
+        "id": "old-2",
+        "parentId": "old-1"
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "tail",
+          "timestamp": 1
+        },
+        "id": "old-3",
+        "parentId": "old-2"
+      }
+    ],
+    "selected": [
+      "old-0",
+      "old-1",
+      "old-2",
+      "old-3"
+    ],
+    "budget": 3,
+    "options": {},
+    "tokens": 3,
+    "calls": [
+      {
+        "model": "main",
+        "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+        "prompt": "<conversation>\n[User]: keep\n\n[User]: note\n\n[User]: tail\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.",
+        "limit": 2048
+      }
+    ],
+    "append": {
+      "type": "branch_summary",
+      "fromId": "fork",
+      "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\ncheckpoint",
+      "details": {
+        "readFiles": [],
+        "modifiedFiles": []
+      },
+      "fromHook": false,
+      "parentId": "fork",
+      "id": "new"
+    }
+  }
+}

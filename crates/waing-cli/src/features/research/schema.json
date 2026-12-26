@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "recent",
+        "discover",
+        "start",
+        "status",
+        "follow_up",
+        "attend",
+        "resume",
+        "cancel",
+        "query",
+        "export"
+      ]
+    },
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "For start, reuse the same complete request sent to discover; do not split or shorten it."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "product",
+        "general"
+      ]
+    },
+    "discovery_id": {
+      "type": "string",
+      "pattern": "^discovery-[0-9a-f]{32}$"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "Use only for URLs literally supplied by the user, never URLs returned by discover.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidate_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "description": "After discover, copy exactly the returned candidate IDs into one start call.",
+      "items": {
+        "type": "string",
+        "pattern": "^candidate-[0-9a-f]{32}$"
+      }
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "wait_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "With status, wait for the run to change instead of polling."
+    },
+    "target_id": {
+      "type": "string",
+      "pattern": "^target-[0-9a-f]{32}$",
+      "description": "With attend, only when several pages are waiting."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "capture",
+        "capture_own_browser"
+      ],
+      "description": "With attend: the user says the page is done, or asks to take it from their own browser. Only the user leaves a page out, by quitting its window."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run-[0-9a-f]{32}$",
+      "description": "Copy the exact run ID returned by start for status and query calls."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^\\S+$",
+      "description": "Use exactly one keyword for one decision fact, such as price or warranty."
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "markdown",
+        "json",
+        "csv"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

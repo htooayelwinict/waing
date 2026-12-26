@@ -1,0 +1,29 @@
+{
+  "name": "coordination-worker",
+  "description": "Run a bounded task with scoped tools. In native runs submit an explicit coordination_message report; legacy runs retain final_response transport.",
+  "modelRole": "worker",
+  "allowedTools": [
+    "read",
+    "grep",
+    "find",
+    "ls",
+    "bash",
+    "process",
+    "edit",
+    "write",
+    "mcp"
+  ],
+  "allowedEffects": [
+    "read",
+    "write",
+    "execute",
+    "network"
+  ],
+  "canSpawn": false,
+  "maxDepth": 1,
+  "skills": [],
+  "context": [],
+  "defaultTimeoutSeconds": 300,
+  "artifactPolicy": "declared",
+  "resultTransport": "final_response"
+}

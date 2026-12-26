@@ -1,0 +1,321 @@
+{
+  "prompt": {
+    "model": "faux-model",
+    "clock_ms": 1700000000000,
+    "input": "hello",
+    "events": [
+      "agent_start",
+      "turn_start",
+      "message_start",
+      "message_end",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "turn_end",
+      "agent_end"
+    ],
+    "requests": [
+      [
+        "user"
+      ]
+    ],
+    "decisions": [],
+    "effects": [],
+    "executions": 0,
+    "persisted": [],
+    "messages": [
+      [
+        "user",
+        null,
+        "hello"
+      ],
+      [
+        "assistant",
+        "stop",
+        [
+          "done"
+        ]
+      ]
+    ],
+    "error": null
+  },
+  "continuation": {
+    "model": "faux-model",
+    "clock_ms": 1700000000000,
+    "input": "hello",
+    "events": [
+      "agent_start",
+      "turn_start",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "turn_end",
+      "agent_end"
+    ],
+    "requests": [
+      [
+        "user"
+      ]
+    ],
+    "decisions": [],
+    "effects": [],
+    "executions": 0,
+    "persisted": [],
+    "messages": [
+      [
+        "assistant",
+        "stop",
+        [
+          "done"
+        ]
+      ]
+    ],
+    "error": null
+  },
+  "approval": {
+    "model": "faux-model",
+    "clock_ms": 1700000000000,
+    "input": "hello",
+    "events": [
+      "agent_start",
+      "turn_start",
+      "message_start",
+      "message_end",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "tool_execution_start",
+      "tool_execution_end",
+      "message_start",
+      "message_end",
+      "turn_end",
+      "turn_start",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "turn_end",
+      "agent_end"
+    ],
+    "requests": [
+      [
+        "user"
+      ],
+      [
+        "user",
+        "assistant",
+        "toolResult"
+      ]
+    ],
+    "decisions": [
+      "allow"
+    ],
+    "effects": [
+      [
+        "call_1",
+        {}
+      ]
+    ],
+    "executions": 1,
+    "persisted": [],
+    "messages": [
+      [
+        "user",
+        null,
+        "hello"
+      ],
+      [
+        "assistant",
+        "toolUse",
+        [
+          null
+        ]
+      ],
+      [
+        "toolResult",
+        null,
+        [
+          "ok"
+        ]
+      ],
+      [
+        "assistant",
+        "stop",
+        [
+          "done"
+        ]
+      ]
+    ],
+    "error": null
+  },
+  "denial": {
+    "model": "faux-model",
+    "clock_ms": 1700000000000,
+    "input": "hello",
+    "events": [
+      "agent_start",
+      "turn_start",
+      "message_start",
+      "message_end",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "tool_execution_start",
+      "tool_execution_end",
+      "message_start",
+      "message_end",
+      "turn_end",
+      "turn_start",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "turn_end",
+      "agent_end"
+    ],
+    "requests": [
+      [
+        "user"
+      ],
+      [
+        "user",
+        "assistant",
+        "toolResult"
+      ]
+    ],
+    "decisions": [
+      "deny"
+    ],
+    "effects": [],
+    "executions": 0,
+    "persisted": [],
+    "messages": [
+      [
+        "user",
+        null,
+        "hello"
+      ],
+      [
+        "assistant",
+        "toolUse",
+        [
+          null
+        ]
+      ],
+      [
+        "toolResult",
+        null,
+        [
+          "denied"
+        ]
+      ],
+      [
+        "assistant",
+        "stop",
+        [
+          "done"
+        ]
+      ]
+    ],
+    "error": "denied"
+  },
+  "cancel": {
+    "model": "faux-model",
+    "clock_ms": 1700000000000,
+    "input": "hello",
+    "events": [
+      "agent_start",
+      "turn_start",
+      "message_start",
+      "message_end",
+      "message_start",
+      "message_update",
+      "message_update",
+      "message_update",
+      "message_end",
+      "tool_execution_start",
+      "tool_execution_end",
+      "message_start",
+      "message_end",
+      "turn_end",
+      "agent_end"
+    ],
+    "requests": [
+      [
+        "user"
+      ]
+    ],
+    "decisions": [
+      "allow"
+    ],
+    "effects": [
+      [
+        "call_1",
+        {}
+      ]
+    ],
+    "executions": 1,
+    "persisted": [],
+    "messages": [
+      [
+        "user",
+        null,
+        "hello"
+      ],
+      [
+        "assistant",
+        "toolUse",
+        [
+          null
+        ]
+      ],
+      [
+        "toolResult",
+        null,
+        [
+          "Operation aborted"
+        ]
+      ]
+    ],
+    "error": "cancelled"
+  },
+  "restart": {
+    "input": "hello",
+    "events": [
+      "accepted",
+      "running",
+      "settled",
+      "readback"
+    ],
+    "persisted": [
+      [
+        1,
+        "op1",
+        "accepted"
+      ],
+      [
+        2,
+        "op1",
+        "running"
+      ],
+      [
+        3,
+        "op1",
+        "settled"
+      ]
+    ],
+    "result": "done",
+    "executions": 1,
+    "error": null
+  }
+}

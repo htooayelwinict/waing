@@ -1,0 +1,18 @@
+{
+  "reference": "stablyai-orca 3036a454f60e16560d92ad4f272aac81b6c072ce; planned source expectations, not executed evidence",
+  "cases": [
+    {"name":"item-list","source":"src/cli/bots/bot-items.ts#L138-L250","request":{"action":"item.list"},"valid":true,"semantics":"bot-scoped read; host actor binding required"},
+    {"name":"item-show","source":"src/cli/bots/bot-items.ts#L138-L250","request":{"action":"item.show","itemId":"42"},"valid":true,"semantics":"read does not acknowledge mail"},
+    {"name":"item-reassign","source":"src/cli/bots/bot-items.ts#L138-L250","request":{"action":"item.reassign","itemId":"42","expectedVersion":7,"to":"bot:Iris"},"valid":true,"semantics":"one versioned reassignment; old delivery stays pinned"},
+    {"name":"item-reassign-stale","source":"src/cli/bots/bot-items.ts#L138-L250","request":{"action":"item.reassign","itemId":"42","to":"bot:Iris"},"valid":false,"semantics":"missing expectedVersion rejected"},
+    {"name":"status","source":"src/main/runtime/rpc/methods/orchestration/messaging/bot-status-note.ts#L119-L157","request":{"action":"send","type":"status","to":"bot:Iris","subject":"Progress","body":"Waiting on totals"},"valid":true,"semantics":"note only; zero recipients and no wake"},
+    {"name":"question","source":"src/main/runtime/rpc/methods/orchestration/messaging/send-methods.ts#L44-L56","request":{"action":"send","type":"question","to":"bot:Iris","subject":"Check totals","body":"Does the summary include refunds?"},"valid":true,"semantics":"stable message ID; recipient and thread pinned"},
+    {"name":"handoff","source":"src/main/runtime/rpc/methods/orchestration/messaging/send-methods.ts#L44-L56","request":{"action":"send","type":"handoff","to":"bot:Iris","subject":"Take over","body":"Continue the checked Item."},"valid":true,"semantics":"requests action; one delivery after authorized reassignment"},
+    {"name":"inbox","source":"src/main/runtime/rpc/methods/orchestration/messaging/message-methods.ts#L20-L49","request":{"action":"inbox"},"valid":true,"semantics":"history read does not acknowledge delivery"},
+    {"name":"check","source":"src/main/runtime/rpc/methods/orchestration/messaging/check-methods.ts#L36-L57","request":{"action":"check"},"valid":true,"semantics":"delivery acknowledgement is authenticated recipient-only"},
+    {"name":"reply","source":"src/main/runtime/rpc/methods/orchestration/messaging/reply-method.ts#L49-L64","request":{"action":"reply","id":"q","body":"Yes, refunds are included."},"valid":true,"semantics":"correlates original request; each distinct reply wakes asker once"},
+    {"name":"reply-forged-recipient","source":"src/main/runtime/rpc/methods/orchestration/messaging/reply-method.ts#L49-L64","request":{"action":"reply","id":"q","body":"Yes","to":"bot:Elsewhere"},"valid":false,"semantics":"recipient may not be supplied"},
+    {"name":"preamble","source":"src/main/bots/bot-preamble.ts#L132-L133","request":{"action":"send","type":"question","to":"bot:Iris","subject":"Scope","body":"Use only this Item."},"valid":true,"semantics":"intended participant receives routed request"},
+    {"name":"waiting-status","source":"src/main/runtime/rpc/methods/orchestration/messaging/bot-status-waiting-ask.ts#L1-L3","request":{"action":"send","type":"status","to":"bot:Iris","subject":"Progress","body":"Still working"},"valid":true,"semantics":"open ask blocks status to asker for 24h or item closure"}
+  ]
+}

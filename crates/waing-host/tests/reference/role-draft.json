@@ -1,0 +1,268 @@
+[
+  {
+    "schema": {
+      "$defs": {
+        "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      },
+      "properties": {
+        "score": {
+          "$ref": "#/$defs/score"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "unevaluatedProperties": false
+    },
+    "valid": true,
+    "outputs": [
+      [
+        {
+          "score": 1
+        },
+        true
+      ],
+      [
+        {
+          "score": 0
+        },
+        false
+      ],
+      [
+        {
+          "score": 3,
+          "other": true
+        },
+        false
+      ],
+      [
+        {
+          "score": "1"
+        },
+        false
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "type": "object",
+      "patternProperties": {
+        "^key_[a-z]+$": {
+          "pattern": "^ok$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "valid": true,
+    "outputs": [
+      [
+        {
+          "key_a": "ok"
+        },
+        true
+      ],
+      [
+        {
+          "key_2": "ok"
+        },
+        false
+      ],
+      [
+        {
+          "key_a": "no"
+        },
+        false
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "oneOf": [
+        {
+          "const": {
+            "verdict": "ok"
+          }
+        },
+        {
+          "enum": [
+            9007199254740993
+          ]
+        }
+      ]
+    },
+    "valid": true,
+    "outputs": [
+      [
+        {
+          "verdict": "ok"
+        },
+        true
+      ],
+      [
+        {
+          "verdict": "no"
+        },
+        false
+      ],
+      [
+        9007199254740993,
+        true
+      ],
+      [
+        9007199254740992,
+        false
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "prefixItems": [
+        {
+          "type": "string"
+        }
+      ],
+      "contains": {
+        "type": "integer"
+      },
+      "minContains": 2,
+      "uniqueItems": true
+    },
+    "valid": true,
+    "outputs": [
+      [
+        [
+          "a",
+          1,
+          2
+        ],
+        true
+      ],
+      [
+        [
+          "a",
+          1,
+          1
+        ],
+        false
+      ],
+      [
+        [
+          "a",
+          true,
+          1
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "if": {
+        "type": "integer"
+      },
+      "then": {
+        "multipleOf": 3
+      },
+      "else": {
+        "not": {
+          "type": "boolean"
+        }
+      }
+    },
+    "valid": true,
+    "outputs": [
+      [
+        3,
+        true
+      ],
+      [
+        5,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        "x",
+        true
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "allOf": [
+        {
+          "required": [
+            "ok"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "ok": [
+          "id"
+        ]
+      }
+    },
+    "valid": true,
+    "outputs": [
+      [
+        {},
+        false
+      ],
+      [
+        {
+          "ok": true
+        },
+        false
+      ],
+      [
+        {
+          "id": 1,
+          "ok": false
+        },
+        true
+      ]
+    ]
+  },
+  {
+    "schema": {
+      "anyOf": []
+    },
+    "valid": false
+  },
+  {
+    "schema": {
+      "properties": {
+        "optional": {
+          "oneOf": [
+            {
+              "minimum": "bad"
+            }
+          ]
+        }
+      }
+    },
+    "valid": false
+  },
+  {
+    "schema": {
+      "pattern": "["
+    },
+    "valid": false
+  },
+  {
+    "schema": {
+      "$defs": {
+        "bad": {
+          "type": "notatype"
+        }
+      }
+    },
+    "valid": false
+  }
+]

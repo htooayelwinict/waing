@@ -1,0 +1,13 @@
+{
+ "scenario": "refused",
+ "mode": "print",
+ "exit": 0,
+ "requests": 2,
+ "inputs": [
+  2,
+  4
+ ],
+ "stdout": [
+  "I could not run echo."
+ ]
+}

@@ -1,0 +1,446 @@
+[
+  [
+    [
+      "--help"
+    ],
+    0,
+    "usage: waing coordination [-h] {status,peek} ...\n\npositional arguments:\n  {status,peek}\n\noptions:\n  -h, --help     show this help message and exit\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "-h"
+    ],
+    0,
+    "usage: waing coordination status [-h] --run RUN [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --run RUN\n  --json\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "--help"
+    ],
+    0,
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\n\noptions:\n  -h, --help       show this help message and exit\n  --worker WORKER\n  --json\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--ru=missing",
+      "--j"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "--wo",
+      "missing",
+      "--js"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: the following arguments are required: action\n"
+  ],
+  [
+    [
+      "status"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: the following arguments are required: --run\n"
+  ],
+  [
+    [
+      "peek",
+      "--worker"
+    ],
+    2,
+    "",
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\nwaing coordination peek: error: argument --worker: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--worker",
+      "x"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: the following arguments are required: --run\n"
+  ],
+  [
+    [
+      "missing"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument action: invalid choice: 'missing' (choose from status, peek)\n"
+  ],
+  [
+    [
+      "--bad"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: the following arguments are required: action\n"
+  ],
+  [
+    [
+      "peek",
+      "--worker=w",
+      "--bad",
+      "x"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: unrecognized arguments: --bad x\n"
+  ],
+  [
+    [
+      "status",
+      "--run=r",
+      "--json=false"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --json: ignored explicit argument 'false'\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "--help"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "peek",
+      "--wo=w",
+      "--help"
+    ],
+    0,
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\n\noptions:\n  -h, --help       show this help message and exit\n  --worker WORKER\n  --json\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--run=a",
+      "--run=b"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "--he"
+    ],
+    0,
+    "usage: waing coordination [-h] {status,peek} ...\n\npositional arguments:\n  {status,peek}\n\noptions:\n  -h, --help     show this help message and exit\n",
+    ""
+  ],
+  [
+    [
+      "--bad",
+      "status",
+      "--run=x"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: unrecognized arguments: --bad\n"
+  ],
+  [
+    [
+      "peek",
+      "--worker",
+      "--json"
+    ],
+    2,
+    "",
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\nwaing coordination peek: error: argument --worker: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--run=r",
+      "--",
+      "--json"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: unrecognized arguments: -- --json\n"
+  ],
+  [
+    [
+      "--help=x",
+      "status",
+      "--help"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument -h/--help: ignored explicit argument 'x'\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-inf"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "-hh"
+    ],
+    0,
+    "usage: waing coordination [-h] {status,peek} ...\n\npositional arguments:\n  {status,peek}\n\noptions:\n  -h, --help     show this help message and exit\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "-hh"
+    ],
+    0,
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\n\noptions:\n  -h, --help       show this help message and exit\n  --worker WORKER\n  --json\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--help=x"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument -h/--help: ignored explicit argument 'x'\n"
+  ],
+  [
+    [
+      "-hx"
+    ],
+    0,
+    "usage: waing coordination [-h] {status,peek} ...\n\npositional arguments:\n  {status,peek}\n\noptions:\n  -h, --help     show this help message and exit\n",
+    ""
+  ],
+  [
+    [
+      "-h=x"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument -h/--help: ignored explicit argument 'x'\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-1e3"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-1."
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-.5"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-1"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "--worker=-inf"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "--he=abc"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument -h/--help: ignored explicit argument 'abc'\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-NaN"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-１２"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "--worker",
+      "-١٢"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-.२"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "peek",
+      "--worker",
+      "-𝟙.３"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-²"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "peek",
+      "--worker",
+      "-Ⅳ"
+    ],
+    2,
+    "",
+    "usage: waing coordination peek [-h] --worker WORKER [--json]\nwaing coordination peek: error: argument --worker: expected one argument\n"
+  ],
+  [
+    [
+      "status",
+      "--run",
+      "-𐵀"
+    ],
+    2,
+    "",
+    "usage: waing coordination status [-h] --run RUN [--json]\nwaing coordination status: error: argument --run: expected one argument\n"
+  ],
+  [
+    [
+      "--",
+      "status",
+      "--run",
+      "missing"
+    ],
+    1,
+    "{\"error\": \"coordination_record_unavailable\"}\n",
+    ""
+  ],
+  [
+    [
+      "-１２"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument action: invalid choice: '-１２' (choose from status, peek)\n"
+  ],
+  [
+    [
+      "-١٢"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument action: invalid choice: '-١٢' (choose from status, peek)\n"
+  ],
+  [
+    [
+      "-.२"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument action: invalid choice: '-.२' (choose from status, peek)\n"
+  ],
+  [
+    [
+      "-𝟙.３"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: argument action: invalid choice: '-𝟙.３' (choose from status, peek)\n"
+  ],
+  [
+    [
+      "-1e3"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: the following arguments are required: action\n"
+  ],
+  [
+    [
+      "-inf"
+    ],
+    2,
+    "",
+    "usage: waing coordination [-h] {status,peek} ...\nwaing coordination: error: the following arguments are required: action\n"
+  ]
+]

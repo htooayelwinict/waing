@@ -1,0 +1,1101 @@
+{
+  "tools": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Checking",
+            "text_signature": null,
+            "type": "text"
+          },
+          {
+            "id": "a",
+            "name": "read",
+            "arguments": {
+              "z": [
+                2,
+                {
+                  "x": true,
+                  "a": null
+                }
+              ],
+              "path": "雪.txt"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          },
+          {
+            "id": "b",
+            "name": "bash",
+            "arguments": {
+              "command": "echo ok > 'log file' | tee -a 雪.txt > /dev/null"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "read",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "tool_call_id": "b",
+        "tool_name": "bash",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nChecking\n[TOOL CALLS]\nread({\"path\": \"雪.txt\", \"z\": [2, {\"a\": null, \"x\": true}]})\nbash({\"command\": \"echo ok > 'log file' | tee -a 雪.txt > /dev/null\"})\n\n[TOOL RESULT read a]\nok\n\n[TOOL RESULT bash b]\nok\n\n[ASSISTANT]\nDone\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\n\n<read-files>stale</read-files>\n\n<modified-files>old</modified-files>"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\n\n<modified-files>\nlog file\n雪.txt\n</modified-files>",
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 229,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": [
+        "log file",
+        "雪.txt"
+      ]
+    },
+    "tokens": 789,
+    "reason": null,
+    "note": null
+  },
+  "request": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Checking",
+            "text_signature": null,
+            "type": "text"
+          },
+          {
+            "id": "a",
+            "name": "read",
+            "arguments": {
+              "z": [
+                2,
+                {
+                  "x": true,
+                  "a": null
+                }
+              ],
+              "path": "雪.txt"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          },
+          {
+            "id": "b",
+            "name": "bash",
+            "arguments": {
+              "command": "echo ok > 'log file' | tee -a 雪.txt > /dev/null"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "read",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "tool_call_id": "b",
+        "tool_name": "bash",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nChecking\n[TOOL CALLS]\nread({\"path\": \"雪.txt\", \"z\": [2, {\"a\": null, \"x\": true}]})\nbash({\"command\": \"echo ok > 'log file' | tee -a 雪.txt > /dev/null\"})\n\n[TOOL RESULT read a]\nok\n\n[TOOL RESULT bash b]\nok\n\n[ASSISTANT]\nDone\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\n\n<modified-files>\nlog file\n雪.txt\n</modified-files>",
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 229,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": [
+        "log file",
+        "雪.txt"
+      ]
+    },
+    "tokens": 789,
+    "reason": null,
+    "note": null
+  },
+  "custom": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Checking",
+            "text_signature": null,
+            "type": "text"
+          },
+          {
+            "id": "a",
+            "name": "read",
+            "arguments": {
+              "z": [
+                2,
+                {
+                  "x": true,
+                  "a": null
+                }
+              ],
+              "path": "雪.txt"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          },
+          {
+            "id": "b",
+            "name": "bash",
+            "arguments": {
+              "command": "echo ok > 'log file' | tee -a 雪.txt > /dev/null"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "custom_type": "hint",
+        "content": "Useful context",
+        "display": true,
+        "details": null,
+        "timestamp": 1,
+        "role": "custom"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "read",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "tool_call_id": "b",
+        "tool_name": "bash",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nChecking\n[TOOL CALLS]\nread({\"path\": \"雪.txt\", \"z\": [2, {\"a\": null, \"x\": true}]})\nbash({\"command\": \"echo ok > 'log file' | tee -a 雪.txt > /dev/null\"})\n\n[CUSTOM CONTEXT]\nUseful context\n\n[TOOL RESULT read a]\nok\n\n[TOOL RESULT bash b]\nok\n\n[ASSISTANT]\nDone\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\n\n<modified-files>\nlog file\n雪.txt\n</modified-files>",
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 229,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": [
+        "log file",
+        "雪.txt"
+      ]
+    },
+    "tokens": 793,
+    "reason": null,
+    "note": null
+  },
+  "context": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "custom_type": "hint",
+        "content": "Useful context",
+        "display": true,
+        "details": null,
+        "timestamp": 1,
+        "role": "custom"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[CUSTOM CONTEXT]\nUseful context\n\n[ASSISTANT]\nDone\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts",
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 216,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": []
+    },
+    "tokens": 755,
+    "reason": null,
+    "note": null
+  },
+  "tags": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nDone\n</bounded-history>\n"
+    ],
+    "replies": [
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\n\n<read-files>stale</read-files>\n\n<modified-files>old</modified-files>"
+    ],
+    "summary": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts",
+    "details": {
+      "deepStrategy": "generational-v1",
+      "handoffTokens": 216,
+      "repairCount": 0,
+      "targetTokens": 2048,
+      "readFiles": [],
+      "modifiedFiles": []
+    },
+    "tokens": 751,
+    "reason": null,
+    "note": null
+  },
+  "user": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      }
+    ],
+    "prompts": [],
+    "replies": [],
+    "summary": null,
+    "details": null,
+    "tokens": 750,
+    "reason": "unanswered_user",
+    "note": "Deep checkpoint refused because the latest user message has no completed answer."
+  },
+  "aborted": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "partial",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "aborted",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [],
+    "replies": [],
+    "summary": null,
+    "details": null,
+    "tokens": 752,
+    "reason": "aborted_assistant",
+    "note": "Deep checkpoint refused because the latest assistant response was aborted."
+  },
+  "error": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "failed",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "error",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [],
+    "replies": [],
+    "summary": null,
+    "details": null,
+    "tokens": 752,
+    "reason": "errored_assistant",
+    "note": "Deep checkpoint refused because the latest assistant response failed."
+  },
+  "pending": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Checking",
+            "text_signature": null,
+            "type": "text"
+          },
+          {
+            "id": "a",
+            "name": "read",
+            "arguments": {
+              "z": [
+                2,
+                {
+                  "x": true,
+                  "a": null
+                }
+              ],
+              "path": "雪.txt"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          },
+          {
+            "id": "b",
+            "name": "bash",
+            "arguments": {
+              "command": "echo ok > 'log file' | tee -a 雪.txt > /dev/null"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [],
+    "replies": [],
+    "summary": null,
+    "details": null,
+    "tokens": 784,
+    "reason": "unmatched_tool_call",
+    "note": "Deep checkpoint refused because a tool call is unfinished."
+  },
+  "unfinished": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Checking",
+            "text_signature": null,
+            "type": "text"
+          },
+          {
+            "id": "a",
+            "name": "read",
+            "arguments": {
+              "z": [
+                2,
+                {
+                  "x": true,
+                  "a": null
+                }
+              ],
+              "path": "雪.txt"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          },
+          {
+            "id": "b",
+            "name": "bash",
+            "arguments": {
+              "command": "echo ok > 'log file' | tee -a 雪.txt > /dev/null"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "read",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "tool_call_id": "b",
+        "tool_name": "bash",
+        "content": [
+          {
+            "text": "ok",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      }
+    ],
+    "prompts": [],
+    "replies": [],
+    "summary": null,
+    "details": null,
+    "tokens": 788,
+    "reason": "unfinished_tool_turn",
+    "note": "Deep checkpoint refused because the latest tool turn has no final assistant response."
+  },
+  "invalid": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nDone\n</bounded-history>\n",
+      "Repair the candidate checkpoint below.\n\nReturn a standalone checkpoint with every required heading exactly once and in\nthe listed order. Remove private reasoning, credentials, secret values, wrapper\ntext, and end markers. Preserve only durable facts. The absolute maximum is\n4096 estimated tokens. Return only the repaired body.\n\nRequired headings:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\n<candidate-checkpoint>\nbad\n</candidate-checkpoint>\n"
+    ],
+    "replies": [
+      "bad",
+      "invalid"
+    ],
+    "summary": null,
+    "details": null,
+    "tokens": 751,
+    "reason": "invalid_structure",
+    "note": "Deep checkpoint validation rejected an invalid handoff; the original context was preserved."
+  },
+  "budget": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nDone\n</bounded-history>\n",
+      "Repair the candidate checkpoint below.\n\nReturn a standalone checkpoint with every required heading exactly once and in\nthe listed order. Remove private reasoning, credentials, secret values, wrapper\ntext, and end markers. Preserve only durable facts. The absolute maximum is\n4096 estimated tokens. Return only the repaired body.\n\nRequired headings:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\n<candidate-checkpoint>\nbad\n</candidate-checkpoint>\n"
+    ],
+    "replies": [
+      "bad",
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts{oversize}"
+    ],
+    "summary": null,
+    "details": null,
+    "tokens": 751,
+    "reason": "over_budget",
+    "note": "Deep checkpoint remained over its absolute budget; the original context was preserved."
+  },
+  "secret": {
+    "rows": [
+      {
+        "content": "{question}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "text": "Done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompts": [
+      "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{question}\n\n[ASSISTANT]\nDone\n</bounded-history>\n",
+      "Repair the candidate checkpoint below.\n\nReturn a standalone checkpoint with every required heading exactly once and in\nthe listed order. Remove private reasoning, credentials, secret values, wrapper\ntext, and end markers. Preserve only durable facts. The absolute maximum is\n4096 estimated tokens. Return only the repaired body.\n\nRequired headings:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\n<candidate-checkpoint>\nbad\n</candidate-checkpoint>\n"
+    ],
+    "replies": [
+      "bad",
+      "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts\nPASSWORD=synthetic,tail"
+    ],
+    "summary": null,
+    "details": null,
+    "tokens": 751,
+    "reason": "secret_present",
+    "note": "Deep checkpoint validation rejected secret-shaped output; the original context was preserved."
+  }
+}

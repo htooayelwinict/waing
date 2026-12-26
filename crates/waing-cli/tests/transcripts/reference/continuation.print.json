@@ -1,0 +1,12 @@
+{
+ "scenario": "continuation",
+ "mode": "print",
+ "exit": 0,
+ "requests": 1,
+ "inputs": [
+  4
+ ],
+ "stdout": [
+  "7."
+ ]
+}

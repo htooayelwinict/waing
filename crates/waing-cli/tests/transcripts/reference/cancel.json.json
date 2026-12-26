@@ -1,0 +1,12 @@
+{
+ "scenario": "cancel",
+ "mode": "json",
+ "exit": -2,
+ "requests": 1,
+ "inputs": [
+  2
+ ],
+ "stdout": [
+  "{\"type\":\"session\",\"schemaVersion\":1,\"sessionId\":\"63e0599d980e4a13830636db1747a32c\",\"cwd\":\"/work\",\"model\":{\"provider\":\"openai\",\"id\":\"gpt-5.4\"}}"
+ ]
+}

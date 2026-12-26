@@ -1,0 +1,22 @@
+{
+  "providers": {
+    "fixture-demo": {
+      "api": "openai-completions",
+      "baseUrl": "https://example.invalid/v1",
+      "apiKey": "fixture-only",
+      "headers": {
+        "X-Count": 17,
+        "X-Empty": null,
+        "X-Nested": {"z": "demo", "a": [false, null]},
+        "X-Stage": true
+      },
+      "models": [
+        {"id": "primary", "headers": {"X-Stage": "model"}},
+        {"id": "sibling"}
+      ],
+      "modelOverrides": {
+        "primary": {"headers": {"X-Stage": "override"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "waing-code"
+version = "3.3.2"
+edition = "2024"
+publish = false
+
+[features]
+extensions = ["dep:waing-extensions"]
+default = ["mcp"]
+mcp = ["dep:waing-connectors", "waing-connectors/mcp", "waing-connectors/local-config"]
+google = ["dep:waing-connectors", "waing-connectors/google"]
+
+[dependencies]
+waing-extensions = { path = "../waing-extensions", optional = true, default-features = false, features = ["core"] }
+waing-connectors = { path = "../waing-connectors", optional = true, default-features = false }
+waing-core = { path = "../waing-core" }
+# Draft 2020-12 role contracts. No HTTP or file retrieval.
+jsonschema = { version = "=0.66.1", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+rusqlite = { version = "0.38", features = ["bundled"] }
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+# Reads pyproject.toml package manifests. Parsing only, no writer.
+toml = { version = "=1.2.3", default-features = false, features = ["std", "parse", "serde"] }
+
+tempfile = "3"
+indexmap = "=2.15.0"
+yaml-rust2 = { version = "=0.10.4", default-features = false }
+
+[dev-dependencies]
+rustix = { version = "1.1.6", features = ["event"] }
+rusqlite = { version = "0.38", features = ["hooks"] }

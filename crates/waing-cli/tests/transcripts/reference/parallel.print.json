@@ -1,0 +1,13 @@
+{
+ "scenario": "parallel",
+ "mode": "print",
+ "exit": 0,
+ "requests": 2,
+ "inputs": [
+  2,
+  6
+ ],
+ "stdout": [
+  "The note says seven."
+ ]
+}

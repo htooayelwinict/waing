@@ -1,0 +1,15 @@
+{
+ "scenario": "terminate",
+ "mode": "rpc",
+ "exit": -15,
+ "requests": 1,
+ "inputs": [
+  2
+ ],
+ "stdout": [
+  "{\"id\":\"p1\",\"event\":{\"type\":\"agent_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"type\":\"turn_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"Wait for me.\",\"textSignature\":null,\"type\":\"text\"}],\"timestamp\":1797574603921,\"role\":\"user\"},\"type\":\"message_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"Wait for me.\",\"textSignature\":null,\"type\":\"text\"}],\"timestamp\":1797574603921,\"role\":\"user\"},\"type\":\"message_end\"}}"
+ ]
+}

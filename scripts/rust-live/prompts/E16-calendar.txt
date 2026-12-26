@@ -1,0 +1,2 @@
+Find three 30-minute openings shared by me and participant@example.invalid. Check {from} through {to} inclusive, from 09:00 to 10:00 UTC each day. Choose the earliest three distinct weekdays with availability and the earliest shared opening on each, in chronological order. Do not book anything. Use ISO dates for from and to, 30m for duration, 09:00-10:00 for hours and the guest address in with.
+Return only a JSON array of objects with "date" (YYYY-MM-DD), "start" and "end" (both HH:MM in UTC). Use only openings returned by the calendar.

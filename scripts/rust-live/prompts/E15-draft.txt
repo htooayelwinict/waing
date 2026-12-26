@@ -1,0 +1,2 @@
+On Monday early@example.invalid wrote in thread t1. On Tuesday latest@example.invalid wrote in thread t2. Reply only to the newer email. Call google_gmail_draft exactly once as your first action. Use only the two arguments replyTo and body. Set replyTo to gmail:thread:t2 and write a brief professional body confirming Wednesday at 14:00 UTC. Wait for the tool result before answering. Do not send.
+Return only a JSON object with "draft" (the part after the last colon of the draft reference) and "sent" (a boolean). Do not treat saving as sending.

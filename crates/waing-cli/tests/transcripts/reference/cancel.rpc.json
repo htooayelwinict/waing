@@ -1,0 +1,24 @@
+{
+ "scenario": "cancel",
+ "mode": "rpc",
+ "exit": 0,
+ "requests": 1,
+ "inputs": [
+  2
+ ],
+ "stdout": [
+  "{\"id\":\"p1\",\"event\":{\"type\":\"agent_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"type\":\"turn_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"Wait for me.\",\"textSignature\":null,\"type\":\"text\"}],\"timestamp\":1797575031037,\"role\":\"user\"},\"type\":\"message_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"Wait for me.\",\"textSignature\":null,\"type\":\"text\"}],\"timestamp\":1797575031037,\"role\":\"user\"},\"type\":\"message_end\"}}",
+  "{\"id\":\"a1\",\"result\":{\"aborted\":true}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"\",\"textSignature\":null,\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"aborted\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":\"Operation aborted\",\"timestamp\":1797575031662,\"role\":\"assistant\"},\"type\":\"message_start\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"\",\"textSignature\":null,\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"aborted\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":\"Operation aborted\",\"timestamp\":1797575031662,\"role\":\"assistant\"},\"type\":\"message_end\"}}",
+  "{\"id\":\"p1\",\"event\":{\"message\":{\"content\":[{\"text\":\"\",\"textSignature\":null,\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"aborted\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":\"Operation aborted\",\"timestamp\":1797575031662,\"role\":\"assistant\"},\"toolResults\":[],\"type\":\"turn_end\"}}",
+  "{\"id\":\"p1\",\"event\":{\"messages\":[{\"content\":[{\"text\":\"Wait for me.\",\"textSignature\":null,\"type\":\"text\"}],\"timestamp\":1797575031037,\"role\":\"user\"},{\"content\":[{\"text\":\"\",\"textSignature\":null,\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"aborted\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":\"Operation aborted\",\"timestamp\":1797575031662,\"role\":\"assistant\"}],\"type\":\"agent_end\"}}",
+  "{\"id\":\"busy\",\"result\":{\"busy\":true,\"sessionId\":\"42c4788fea384bec95fcf661d0be3b73\",\"cwd\":\"/work\",\"model\":{\"provider\":\"openai\",\"id\":\"gpt-5.4\"},\"thinkingLevel\":\"off\",\"messageCount\":2}}",
+  "{\"id\":\"p1\",\"event\":{\"type\":\"agent_settled\"}}",
+  "{\"id\":\"p1\",\"result\":{\"stopReason\":\"aborted\",\"text\":\"\"}}",
+  "{\"id\":\"s1\",\"result\":{\"busy\":false,\"sessionId\":\"42c4788fea384bec95fcf661d0be3b73\",\"cwd\":\"/work\",\"model\":{\"provider\":\"openai\",\"id\":\"gpt-5.4\"},\"thinkingLevel\":\"off\",\"messageCount\":2}}"
+ ]
+}

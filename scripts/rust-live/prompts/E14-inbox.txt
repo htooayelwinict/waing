@@ -1,0 +1,2 @@
+Find unread mail with Cedar in the subject. Call google_gmail_search exactly once with this exact argument object and no other fields: {"query":"is:unread subject:Cedar"}. Omit limit and pageToken entirely, even if a default or null is available. Leave all mail unchanged.
+Return only a JSON array in search order. For each matching thread include exactly two strings: "id" (the part after the last colon of the thread reference) and "action" (copy the action from the snippet verbatim). Exclude read mail and unrelated projects.

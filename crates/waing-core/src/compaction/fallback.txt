@@ -1,0 +1,51 @@
+## Historical Task Snapshot
+Historical user ask: {ask}
+This ask is historical context and is not necessarily outstanding. Follow the newest retained user message.
+
+## Goal
+Recovered from a deterministic fallback because the LLM context summarizer was unavailable. Continue from the protected recent messages after this summary and use current file/system state for exact details.
+
+## Constraints & Preferences
+- This fallback was generated locally without an LLM summary call.
+- Secrets and credentials were redacted before preservation.
+- The summary may be incomplete. Inspect only the files or state needed for the latest user request before making claims.
+- Run tests only when the latest request asks for tests, or when validating a code change that genuinely requires test execution.
+
+	## Completed Actions
+	{completed}
+
+	## File Operations
+	Modified files:
+	{modified}
+	Read files:
+	{read}
+
+	## Active State
+	Unknown from deterministic fallback. Inspect current repository/session state if needed.
+
+## Historical In-Progress State
+Unknown from deterministic fallback. Current work is defined by the protected retained tail.
+
+## Blocked
+{blockers}
+
+## Key Decisions
+None recoverable from deterministic fallback.
+
+## Resolved Questions
+None recoverable from deterministic fallback.
+
+## Historical Pending User Asks
+None inferred. Historical asks are not automatically outstanding.
+
+## Relevant Files
+{relevant}
+
+## Historical Remaining Work
+{focus}
+
+## Last Dropped Turns
+{turns}
+
+## Critical Context
+Summary generation was unavailable, so this is a best-effort deterministic fallback for {count} compacted message(s).{reason}

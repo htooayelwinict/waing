@@ -1,0 +1,10 @@
+{/* ModelRegistry.create with in-memory auth and a local file */
+ "providers":{
+   "cerebras":{"models":[{"id":"short-window","api":"openai-completions","baseUrl":"https://example.invalid","contextWindow":32000,"maxTokens":4096}]},
+   "custom-demo":{"api":"openai-completions","baseUrl":"https://example.invalid","apiKey":"DEMO_ENV",
+      "models":[{"id":"demo","input":["text","image"],"reasoning":true,"context_window":22222,"max_tokens":2000,
+        "cost":{"input":3,"cache_read":1},"headers":{"X-Test":"first"},"thinking_level_map":{"low":"small"}},{"id":"defaults"}],
+      "model_overrides":{"demo":{"maxTokens":3333,"headers":{"X-Other":"second"},"cost":{"output":4},"thinkingLevelMap":{"high":"big"}}}},
+   // An override without a model list preserves siblings.
+   "openai":{"modelOverrides":{"gpt-4o":{"contextWindow":90123,"maxTokens":99}}}
+ }}

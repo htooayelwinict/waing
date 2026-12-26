@@ -1,0 +1,241 @@
+[
+  {
+    "case": "empty",
+    "args": {
+      "action": "list"
+    },
+    "text": "No tmux sessions started by this tool in this workspace. Handoffs are never listed here: use handoff list.",
+    "details": {
+      "action": "list",
+      "sessions": []
+    }
+  },
+  {
+    "case": "mixed",
+    "args": {
+      "action": "list"
+    },
+    "text": "@PREFIX@dev\n@PREFIX@two\n1 handoff session is running. This tool does not manage handoffs and this list says nothing about them: use handoff list and handoff stop.",
+    "details": {
+      "action": "list",
+      "sessions": [
+        "@PREFIX@dev",
+        "@PREFIX@two"
+      ],
+      "handoffSessions": 1
+    }
+  },
+  {
+    "case": "handoff",
+    "args": {
+      "action": "list"
+    },
+    "text": "No tmux sessions started by this tool in this workspace. Handoffs are never listed here: use handoff list.\n2 handoff sessions are running. This tool does not manage handoffs and this list says nothing about them: use handoff list and handoff stop.",
+    "details": {
+      "action": "list",
+      "sessions": [],
+      "handoffSessions": 2
+    }
+  },
+  {
+    "case": "start",
+    "args": {
+      "action": "start",
+      "name": "dev",
+      "command": "true",
+      "cwd": "link"
+    },
+    "text": "Started durable tmux session. Logical name: dev. Resolved native name: @PREFIX@dev. Output remains capturable after command exit; stop the session explicitly.",
+    "details": {
+      "action": "start",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "cwd": "@ROOT@/a b"
+    }
+  },
+  {
+    "case": "send",
+    "args": {
+      "action": "send",
+      "name": "@PREFIX@dev",
+      "input": "hello"
+    },
+    "text": "Sent input to tmux session @PREFIX@dev.",
+    "details": {
+      "action": "send",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "enter": true
+    }
+  },
+  {
+    "case": "literal",
+    "args": {
+      "action": "send",
+      "name": "dev",
+      "input": "hello",
+      "enter": false
+    },
+    "text": "Sent input to tmux session @PREFIX@dev.",
+    "details": {
+      "action": "send",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "enter": false
+    }
+  },
+  {
+    "case": "stop",
+    "args": {
+      "action": "stop",
+      "name": "@PREFIX@dev"
+    },
+    "text": "Stopped tmux session @PREFIX@dev.",
+    "details": {
+      "action": "stop",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "alreadyAbsent": false
+    }
+  },
+  {
+    "case": "absent",
+    "args": {
+      "action": "stop",
+      "name": "@PREFIX@dev"
+    },
+    "text": "No tmux session named dev or @PREFIX@dev exists.",
+    "details": {
+      "action": "stop",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "alreadyAbsent": true
+    }
+  },
+  {
+    "case": "foreign",
+    "args": {
+      "action": "stop",
+      "name": "dev"
+    },
+    "text": "No session @PREFIX@dev is managed by this tool. tmux session dev exists but was not started by this tool, so it was not stopped and is still running. This tool only manages sessions it started.",
+    "details": {
+      "action": "stop",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "alreadyAbsent": true,
+      "unmanagedSessionWithSameName": true
+    }
+  },
+  {
+    "case": "plain",
+    "args": {
+      "action": "capture",
+      "name": "@PREFIX@dev"
+    },
+    "text": "hello\n",
+    "details": {
+      "action": "capture",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "lines": 200
+    }
+  },
+  {
+    "case": "blank",
+    "args": {
+      "action": "capture",
+      "name": "dev"
+    },
+    "text": "(no tmux output)",
+    "details": {
+      "action": "capture",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "lines": 200
+    }
+  },
+  {
+    "case": "lines",
+    "args": {
+      "action": "capture",
+      "name": "dev",
+      "lines": 2
+    },
+    "text": "雪\nlast",
+    "details": {
+      "action": "capture",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "lines": 2,
+      "truncation": {
+        "content": "雪\nlast",
+        "truncated": true,
+        "truncatedBy": "lines",
+        "totalLines": 3,
+        "totalBytes": 13,
+        "outputLines": 2,
+        "outputBytes": 8,
+        "lastLinePartial": false,
+        "firstLineExceedsLimit": false,
+        "maxLines": 2,
+        "maxBytes": 51200
+      }
+    }
+  },
+  {
+    "case": "bytes",
+    "args": {
+      "action": "capture",
+      "name": "dev",
+      "lines": 2000
+    },
+    "text": "end",
+    "details": {
+      "action": "capture",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "lines": 2000,
+      "truncation": {
+        "content": "end",
+        "truncated": true,
+        "truncatedBy": "bytes",
+        "totalLines": 2,
+        "totalBytes": 110005,
+        "outputLines": 1,
+        "outputBytes": 3,
+        "lastLinePartial": false,
+        "firstLineExceedsLimit": false,
+        "maxLines": 2000,
+        "maxBytes": 51200
+      }
+    }
+  },
+  {
+    "case": "partial",
+    "args": {
+      "action": "capture",
+      "name": "dev"
+    },
+    "text": "@PARTIAL@",
+    "details": {
+      "action": "capture",
+      "name": "dev",
+      "sessionName": "@PREFIX@dev",
+      "lines": 200,
+      "truncation": {
+        "content": "@PARTIAL@",
+        "truncated": true,
+        "truncatedBy": "bytes",
+        "totalLines": 1,
+        "totalBytes": 120000,
+        "outputLines": 1,
+        "outputBytes": 51198,
+        "lastLinePartial": true,
+        "firstLineExceedsLimit": false,
+        "maxLines": 200,
+        "maxBytes": 51200
+      }
+    }
+  }
+]

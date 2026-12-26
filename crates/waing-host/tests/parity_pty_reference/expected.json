@@ -1,0 +1,42 @@
+{
+  "input_is_echoed_and_read_in_order": {
+    "output": "tty\nhello\ngot=hello\n",
+    "state": "exited",
+    "exit_code": 0
+  },
+  "control_sequences_are_removed_from_output": {
+    "output": "red\n\nplain\n",
+    "state": "exited",
+    "exit_code": 0
+  },
+  "raw_bytes_reach_the_child_unchanged": {
+    "output": "READY\n1b5b4103\n",
+    "state": "exited",
+    "exit_code": 0
+  },
+  "interrupt_byte_is_delivered_by_the_terminal": {
+    "output": "READY\n^Ccaught\n",
+    "state": "exited",
+    "exit_code": 5
+  },
+  "resize_reaches_the_child": {
+    "output": "READY\n\n40 120\n",
+    "state": "exited",
+    "exit_code": 0
+  },
+  "timeout_stops_a_terminal_command": {
+    "output": "start\n",
+    "state": "timed_out",
+    "exit_code": -15
+  },
+  "terminate_stops_a_terminal_command": {
+    "output": "start\n",
+    "state": "terminated",
+    "exit_code": -15
+  },
+  "multibyte_output_keeps_whole_characters": {
+    "output": "a😀b\n",
+    "state": "exited",
+    "exit_code": 0
+  }
+}

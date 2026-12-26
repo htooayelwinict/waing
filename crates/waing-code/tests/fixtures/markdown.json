@@ -1,0 +1,753 @@
+[
+  {
+    "case": "empty",
+    "text": "",
+    "width": 20,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      ""
+    ]
+  },
+  {
+    "case": "paragraph",
+    "text": "one two three\n\nlast",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "one two",
+      "three",
+      "",
+      "last"
+    ]
+  },
+  {
+    "case": "headings",
+    "text": "# Heading\n  ### Subheading\n####### Plain",
+    "width": 42,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "Heading",
+      "Subheading",
+      "####### Plain"
+    ]
+  },
+  {
+    "case": "inline",
+    "text": "A **strong** *italic* _word_ ~~gone~~ `x_y` snake_case",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "A strong italic word gone x_y snake_case"
+    ]
+  },
+  {
+    "case": "nested",
+    "text": "**see `x` now** ~~and *me*~~",
+    "width": 48,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "see x now and me"
+    ]
+  },
+  {
+    "case": "links",
+    "text": "[Guide](https://example.com/a) + [next](page.md)",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "Guide (https://example.com/a) + next (page.md)"
+    ]
+  },
+  {
+    "case": "unordered",
+    "text": " - bullet words here\n* second\n+ third",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "• bullet",
+      "  words here",
+      "• second",
+      "• third"
+    ]
+  },
+  {
+    "case": "ordered",
+    "text": "10) first entry here\n11. again",
+    "width": 14,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "10. first",
+      "    entry here",
+      "11. again"
+    ]
+  },
+  {
+    "case": "quote",
+    "text": "> a b c\n> quoted **text**",
+    "width": 27,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ a b c",
+      "│ quoted text"
+    ]
+  },
+  {
+    "case": "rules",
+    "text": "___\n***\n----",
+    "width": 13,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "─────────────",
+      "─────────────",
+      "─────────────"
+    ]
+  },
+  {
+    "case": "code",
+    "text": "```rust\nfn main() {\n    run();\n}\n```\nDone",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ fn main() {",
+      "│ run();",
+      "│ }",
+      "Done"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ +++ new",
+      "│ --- old",
+      "│ +added",
+      "│ -removed",
+      "│ context"
+    ]
+  },
+  {
+    "case": "open",
+    "text": "before\n```py\nprint('雪')",
+    "width": 24,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "before",
+      "│ print('雪')"
+    ]
+  },
+  {
+    "case": "empty-fence",
+    "text": "```",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ "
+    ]
+  },
+  {
+    "case": "wrapped-code",
+    "text": "```\nlong_word_with_no_spaces\n```",
+    "width": 10,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ long_wor",
+      "  d_with_n",
+      "  o_spaces"
+    ]
+  },
+  {
+    "case": "table",
+    "text": "| a | b |\n| :--- | ---: |\n| 1 | 雪 |\n| 2 | a |",
+    "width": 30,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "| a | b  |",
+      "| 1 | 雪 |",
+      "| 2 | a  |"
+    ]
+  },
+  {
+    "case": "stack",
+    "text": "| Name | Value |\n| --- | --- |\n| One | two words |\n| B | c |",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "Name: One",
+      "Value: two",
+      "       words",
+      "",
+      "Name: B",
+      "Value: c"
+    ]
+  },
+  {
+    "case": "unicode",
+    "text": "猫 雪 émoji 🧭",
+    "width": 8,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "猫 雪",
+      "émoji 🧭"
+    ]
+  },
+  {
+    "case": "narrow",
+    "text": "> pine\n- oak",
+    "width": 2,
+    "theme": "Signal Glass",
+    "mode": "none",
+    "lines": [
+      "│ \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "• \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m"
+    ]
+  },
+  {
+    "case": "empty",
+    "text": "",
+    "width": 20,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      ""
+    ]
+  },
+  {
+    "case": "paragraph",
+    "text": "one two three\n\nlast",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;195mone two",
+      "three\u001b[39m",
+      "",
+      "\u001b[38;5;195mlast\u001b[39m"
+    ]
+  },
+  {
+    "case": "headings",
+    "text": "# Heading\n  ### Subheading\n####### Plain",
+    "width": 42,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[1m\u001b[38;5;49mHeading\u001b[39m\u001b[22m",
+      "\u001b[1m\u001b[38;5;49mSubheading\u001b[39m\u001b[22m",
+      "\u001b[38;5;195m####### Plain\u001b[39m"
+    ]
+  },
+  {
+    "case": "inline",
+    "text": "A **strong** *italic* _word_ ~~gone~~ `x_y` snake_case",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;195mA \u001b[39m\u001b[1m\u001b[38;5;195mstrong\u001b[39m\u001b[22m\u001b[38;5;195m \u001b[39m\u001b[3m\u001b[38;5;195mitalic\u001b[39m\u001b[23m\u001b[38;5;195m \u001b[39m\u001b[3m\u001b[38;5;195mword\u001b[39m\u001b[23m\u001b[38;5;195m \u001b[39m\u001b[9m\u001b[38;5;195mgone\u001b[39m\u001b[29m\u001b[38;5;195m \u001b[39m\u001b[38;5;158mx_y\u001b[39m\u001b[38;5;195m snake_case\u001b[39m"
+    ]
+  },
+  {
+    "case": "nested",
+    "text": "**see `x` now** ~~and *me*~~",
+    "width": 48,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[1m\u001b[38;5;195msee \u001b[39m\u001b[38;5;158mx\u001b[39m\u001b[38;5;195m now\u001b[39m\u001b[22m\u001b[38;5;195m \u001b[39m\u001b[9m\u001b[38;5;195mand \u001b[39m\u001b[3m\u001b[38;5;195mme\u001b[39m\u001b[23m\u001b[29m"
+    ]
+  },
+  {
+    "case": "links",
+    "text": "[Guide](https://example.com/a) + [next](page.md)",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;81mGuide\u001b[39m\u001b[38;5;246m (https://example.com/a)\u001b[39m\u001b[38;5;195m + \u001b[39m\u001b[38;5;81mnext\u001b[39m\u001b[38;5;246m (page.md)\u001b[39m"
+    ]
+  },
+  {
+    "case": "unordered",
+    "text": " - bullet words here\n* second\n+ third",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;49m• \u001b[39m\u001b[38;5;195mbullet",
+      "  words here\u001b[39m",
+      "\u001b[38;5;49m• \u001b[39m\u001b[38;5;195msecond\u001b[39m",
+      "\u001b[38;5;49m• \u001b[39m\u001b[38;5;195mthird\u001b[39m"
+    ]
+  },
+  {
+    "case": "ordered",
+    "text": "10) first entry here\n11. again",
+    "width": 14,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;49m10. \u001b[39m\u001b[38;5;195mfirst",
+      "    entry here\u001b[39m",
+      "\u001b[38;5;49m11. \u001b[39m\u001b[38;5;195magain\u001b[39m"
+    ]
+  },
+  {
+    "case": "quote",
+    "text": "> a b c\n> quoted **text**",
+    "width": 27,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;81m│ \u001b[39m\u001b[38;5;109ma b c\u001b[39m",
+      "\u001b[38;5;81m│ \u001b[39m\u001b[38;5;109mquoted \u001b[39m\u001b[1m\u001b[38;5;109mtext\u001b[39m\u001b[22m"
+    ]
+  },
+  {
+    "case": "rules",
+    "text": "___\n***\n----",
+    "width": 13,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m─────────────\u001b[39m",
+      "\u001b[38;5;237m─────────────\u001b[39m",
+      "\u001b[38;5;237m─────────────\u001b[39m"
+    ]
+  },
+  {
+    "case": "code",
+    "text": "```rust\nfn main() {\n    run();\n}\n```\nDone",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158mfn main() {\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;145m    run();\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158m}\u001b[39m",
+      "\u001b[38;5;195mDone\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158m+++ new\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158m--- old\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;85m+added\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;204m-removed\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;145m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "open",
+    "text": "before\n```py\nprint('雪')",
+    "width": 24,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;195mbefore\u001b[39m",
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158mprint('雪')\u001b[39m"
+    ]
+  },
+  {
+    "case": "empty-fence",
+    "text": "```",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m│ \u001b[39m"
+    ]
+  },
+  {
+    "case": "wrapped-code",
+    "text": "```\nlong_word_with_no_spaces\n```",
+    "width": 10,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m│ \u001b[39m\u001b[38;5;158mlong_wor",
+      "  d_with_n",
+      "  o_spaces\u001b[39m"
+    ]
+  },
+  {
+    "case": "table",
+    "text": "| a | b |\n| :--- | ---: |\n| 1 | 雪 |\n| 2 | a |",
+    "width": 30,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;237m| \u001b[39m\u001b[38;5;49ma\u001b[39m\u001b[38;5;237m | \u001b[39m\u001b[38;5;49mb \u001b[39m\u001b[38;5;237m |\u001b[39m",
+      "\u001b[38;5;237m| \u001b[39m\u001b[38;5;195m1\u001b[39m\u001b[38;5;237m | \u001b[39m\u001b[38;5;195m雪\u001b[39m\u001b[38;5;237m |\u001b[39m",
+      "\u001b[38;5;237m| \u001b[39m\u001b[38;5;195m2\u001b[39m\u001b[38;5;237m | \u001b[39m\u001b[38;5;195ma \u001b[39m\u001b[38;5;237m |\u001b[39m"
+    ]
+  },
+  {
+    "case": "stack",
+    "text": "| Name | Value |\n| --- | --- |\n| One | two words |\n| B | c |",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;49mName: \u001b[39m\u001b[38;5;195mOne\u001b[39m",
+      "\u001b[38;5;49mValue: \u001b[39m\u001b[38;5;195mtwo",
+      "       words\u001b[39m",
+      "",
+      "\u001b[38;5;49mName: \u001b[39m\u001b[38;5;195mB\u001b[39m",
+      "\u001b[38;5;49mValue: \u001b[39m\u001b[38;5;195mc\u001b[39m"
+    ]
+  },
+  {
+    "case": "unicode",
+    "text": "猫 雪 émoji 🧭",
+    "width": 8,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;195m猫 雪",
+      "émoji 🧭\u001b[39m"
+    ]
+  },
+  {
+    "case": "narrow",
+    "text": "> pine\n- oak",
+    "width": 2,
+    "theme": "Signal Glass",
+    "mode": "256color",
+    "lines": [
+      "\u001b[38;5;81m│ \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "\u001b[38;5;49m• \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m"
+    ]
+  },
+  {
+    "case": "empty",
+    "text": "",
+    "width": 20,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      ""
+    ]
+  },
+  {
+    "case": "paragraph",
+    "text": "one two three\n\nlast",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;216;255;245mone two",
+      "three\u001b[39m",
+      "",
+      "\u001b[38;2;216;255;245mlast\u001b[39m"
+    ]
+  },
+  {
+    "case": "headings",
+    "text": "# Heading\n  ### Subheading\n####### Plain",
+    "width": 42,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[1m\u001b[38;2;0;240;189mHeading\u001b[39m\u001b[22m",
+      "\u001b[1m\u001b[38;2;0;240;189mSubheading\u001b[39m\u001b[22m",
+      "\u001b[38;2;216;255;245m####### Plain\u001b[39m"
+    ]
+  },
+  {
+    "case": "inline",
+    "text": "A **strong** *italic* _word_ ~~gone~~ `x_y` snake_case",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;216;255;245mA \u001b[39m\u001b[1m\u001b[38;2;216;255;245mstrong\u001b[39m\u001b[22m\u001b[38;2;216;255;245m \u001b[39m\u001b[3m\u001b[38;2;216;255;245mitalic\u001b[39m\u001b[23m\u001b[38;2;216;255;245m \u001b[39m\u001b[3m\u001b[38;2;216;255;245mword\u001b[39m\u001b[23m\u001b[38;2;216;255;245m \u001b[39m\u001b[9m\u001b[38;2;216;255;245mgone\u001b[39m\u001b[29m\u001b[38;2;216;255;245m \u001b[39m\u001b[38;2;185;255;232mx_y\u001b[39m\u001b[38;2;216;255;245m snake_case\u001b[39m"
+    ]
+  },
+  {
+    "case": "nested",
+    "text": "**see `x` now** ~~and *me*~~",
+    "width": 48,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[1m\u001b[38;2;216;255;245msee \u001b[39m\u001b[38;2;185;255;232mx\u001b[39m\u001b[38;2;216;255;245m now\u001b[39m\u001b[22m\u001b[38;2;216;255;245m \u001b[39m\u001b[9m\u001b[38;2;216;255;245mand \u001b[39m\u001b[3m\u001b[38;2;216;255;245mme\u001b[39m\u001b[23m\u001b[29m"
+    ]
+  },
+  {
+    "case": "links",
+    "text": "[Guide](https://example.com/a) + [next](page.md)",
+    "width": 64,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;100;232;255mGuide\u001b[39m\u001b[38;2;120;155;150m (https://example.com/a)\u001b[39m\u001b[38;2;216;255;245m + \u001b[39m\u001b[38;2;100;232;255mnext\u001b[39m\u001b[38;2;120;155;150m (page.md)\u001b[39m"
+    ]
+  },
+  {
+    "case": "unordered",
+    "text": " - bullet words here\n* second\n+ third",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;0;240;189m• \u001b[39m\u001b[38;2;216;255;245mbullet",
+      "  words here\u001b[39m",
+      "\u001b[38;2;0;240;189m• \u001b[39m\u001b[38;2;216;255;245msecond\u001b[39m",
+      "\u001b[38;2;0;240;189m• \u001b[39m\u001b[38;2;216;255;245mthird\u001b[39m"
+    ]
+  },
+  {
+    "case": "ordered",
+    "text": "10) first entry here\n11. again",
+    "width": 14,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;0;240;189m10. \u001b[39m\u001b[38;2;216;255;245mfirst",
+      "    entry here\u001b[39m",
+      "\u001b[38;2;0;240;189m11. \u001b[39m\u001b[38;2;216;255;245magain\u001b[39m"
+    ]
+  },
+  {
+    "case": "quote",
+    "text": "> a b c\n> quoted **text**",
+    "width": 27,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;86;216;255m│ \u001b[39m\u001b[38;2;142;187;179ma b c\u001b[39m",
+      "\u001b[38;2;86;216;255m│ \u001b[39m\u001b[38;2;142;187;179mquoted \u001b[39m\u001b[1m\u001b[38;2;142;187;179mtext\u001b[39m\u001b[22m"
+    ]
+  },
+  {
+    "case": "rules",
+    "text": "___\n***\n----",
+    "width": 13,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m─────────────\u001b[39m",
+      "\u001b[38;2;35;75;71m─────────────\u001b[39m",
+      "\u001b[38;2;35;75;71m─────────────\u001b[39m"
+    ]
+  },
+  {
+    "case": "code",
+    "text": "```rust\nfn main() {\n    run();\n}\n```\nDone",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232mfn main() {\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;156;184;179m    run();\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232m}\u001b[39m",
+      "\u001b[38;2;216;255;245mDone\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232m+++ new\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232m--- old\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;105;255;168m+added\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;255;111;138m-removed\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;156;184;179m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "open",
+    "text": "before\n```py\nprint('雪')",
+    "width": 24,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;216;255;245mbefore\u001b[39m",
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232mprint('雪')\u001b[39m"
+    ]
+  },
+  {
+    "case": "empty-fence",
+    "text": "```",
+    "width": 9,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m│ \u001b[39m"
+    ]
+  },
+  {
+    "case": "wrapped-code",
+    "text": "```\nlong_word_with_no_spaces\n```",
+    "width": 10,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m│ \u001b[39m\u001b[38;2;185;255;232mlong_wor",
+      "  d_with_n",
+      "  o_spaces\u001b[39m"
+    ]
+  },
+  {
+    "case": "table",
+    "text": "| a | b |\n| :--- | ---: |\n| 1 | 雪 |\n| 2 | a |",
+    "width": 30,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;35;75;71m| \u001b[39m\u001b[38;2;0;240;189ma\u001b[39m\u001b[38;2;35;75;71m | \u001b[39m\u001b[38;2;0;240;189mb \u001b[39m\u001b[38;2;35;75;71m |\u001b[39m",
+      "\u001b[38;2;35;75;71m| \u001b[39m\u001b[38;2;216;255;245m1\u001b[39m\u001b[38;2;35;75;71m | \u001b[39m\u001b[38;2;216;255;245m雪\u001b[39m\u001b[38;2;35;75;71m |\u001b[39m",
+      "\u001b[38;2;35;75;71m| \u001b[39m\u001b[38;2;216;255;245m2\u001b[39m\u001b[38;2;35;75;71m | \u001b[39m\u001b[38;2;216;255;245ma \u001b[39m\u001b[38;2;35;75;71m |\u001b[39m"
+    ]
+  },
+  {
+    "case": "stack",
+    "text": "| Name | Value |\n| --- | --- |\n| One | two words |\n| B | c |",
+    "width": 12,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;0;240;189mName: \u001b[39m\u001b[38;2;216;255;245mOne\u001b[39m",
+      "\u001b[38;2;0;240;189mValue: \u001b[39m\u001b[38;2;216;255;245mtwo",
+      "       words\u001b[39m",
+      "",
+      "\u001b[38;2;0;240;189mName: \u001b[39m\u001b[38;2;216;255;245mB\u001b[39m",
+      "\u001b[38;2;0;240;189mValue: \u001b[39m\u001b[38;2;216;255;245mc\u001b[39m"
+    ]
+  },
+  {
+    "case": "unicode",
+    "text": "猫 雪 émoji 🧭",
+    "width": 8,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;216;255;245m猫 雪",
+      "émoji 🧭\u001b[39m"
+    ]
+  },
+  {
+    "case": "narrow",
+    "text": "> pine\n- oak",
+    "width": 2,
+    "theme": "Signal Glass",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;86;216;255m│ \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m",
+      "\u001b[38;2;0;240;189m• \u001b[0m",
+      "  \u001b[0m",
+      "  \u001b[0m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Black Ice",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;25;50;73m│ \u001b[39m\u001b[38;2;188;223;255m+++ new\u001b[39m",
+      "\u001b[38;2;25;50;73m│ \u001b[39m\u001b[38;2;188;223;255m--- old\u001b[39m",
+      "\u001b[38;2;25;50;73m│ \u001b[39m\u001b[38;2;92;229;160m+added\u001b[39m",
+      "\u001b[38;2;25;50;73m│ \u001b[39m\u001b[38;2;255;104;133m-removed\u001b[39m",
+      "\u001b[38;2;25;50;73m│ \u001b[39m\u001b[38;2;145;169;186m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Neon Oni",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;61;36;92m│ \u001b[39m\u001b[38;2;255;181;237m+++ new\u001b[39m",
+      "\u001b[38;2;61;36;92m│ \u001b[39m\u001b[38;2;255;181;237m--- old\u001b[39m",
+      "\u001b[38;2;61;36;92m│ \u001b[39m\u001b[38;2;80;240;165m+added\u001b[39m",
+      "\u001b[38;2;61;36;92m│ \u001b[39m\u001b[38;2;255;66;108m-removed\u001b[39m",
+      "\u001b[38;2;61;36;92m│ \u001b[39m\u001b[38;2;189;159;196m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Blood Circuit",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;81;43;49m│ \u001b[39m\u001b[38;2;255;208;191m+++ new\u001b[39m",
+      "\u001b[38;2;81;43;49m│ \u001b[39m\u001b[38;2;255;208;191m--- old\u001b[39m",
+      "\u001b[38;2;81;43;49m│ \u001b[39m\u001b[38;2;104;220;150m+added\u001b[39m",
+      "\u001b[38;2;81;43;49m│ \u001b[39m\u001b[38;2;255;73;98m-removed\u001b[39m",
+      "\u001b[38;2;81;43;49m│ \u001b[39m\u001b[38;2;182;159;162m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Reactor Gold",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;75;67;31m│ \u001b[39m\u001b[38;2;255;231;143m+++ new\u001b[39m",
+      "\u001b[38;2;75;67;31m│ \u001b[39m\u001b[38;2;255;231;143m--- old\u001b[39m",
+      "\u001b[38;2;75;67;31m│ \u001b[39m\u001b[38;2;155;227;90m+added\u001b[39m",
+      "\u001b[38;2;75;67;31m│ \u001b[39m\u001b[38;2;255;100;90m-removed\u001b[39m",
+      "\u001b[38;2;75;67;31m│ \u001b[39m\u001b[38;2;180;174;145m context\u001b[39m"
+    ]
+  },
+  {
+    "case": "diff",
+    "text": "```diff\n+++ new\n--- old\n+added\n-removed\n context\n```",
+    "width": 32,
+    "theme": "Polar Ghost",
+    "mode": "truecolor",
+    "lines": [
+      "\u001b[38;2;180;198;214m│ \u001b[39m\u001b[38;2;51;78;104m+++ new\u001b[39m",
+      "\u001b[38;2;180;198;214m│ \u001b[39m\u001b[38;2;51;78;104m--- old\u001b[39m",
+      "\u001b[38;2;180;198;214m│ \u001b[39m\u001b[38;2;8;127;91m+added\u001b[39m",
+      "\u001b[38;2;180;198;214m│ \u001b[39m\u001b[38;2;201;42;69m-removed\u001b[39m",
+      "\u001b[38;2;180;198;214m│ \u001b[39m\u001b[38;2;82;107;126m context\u001b[39m"
+    ]
+  }
+]

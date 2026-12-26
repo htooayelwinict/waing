@@ -1,0 +1,162 @@
+{
+  "reference": "waing/ai/validation.py on CPython 3.13.13",
+  "recorded_regressions": [
+    {
+      "name": "inline comment and strict end",
+      "schema": {"properties": {"value": {"pattern": "(?# [)x\\Z"}}},
+      "cases": [
+        {"name": "at the end", "arguments": {"value": "x"}, "answer": {"ok": {"value": "x"}}},
+        {"name": "before final newline", "arguments": {"value": "x\n"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'x\\n' does not match '(?# [)x\\\\Z'\n\nReceived arguments:\n{\n  \"value\": \"x\\n\"\n}"}}
+      ]
+    },
+    {
+      "name": "global ASCII word matching",
+      "schema": {"properties": {"value": {"pattern": "(?a)^\\w+$"}}},
+      "cases": [
+        {"name": "ASCII word", "arguments": {"value": "word_09"}, "answer": {"ok": {"value": "word_09"}}},
+        {"name": "Unicode word", "arguments": {"value": "café"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'café' does not match '(?a)^\\\\w+$'\n\nReceived arguments:\n{\n  \"value\": \"café\"\n}"}}
+      ]
+    }
+  ],
+  "character_modes": [
+    {
+      "name": "mixed case-folding backrefs",
+      "schema": {"properties": {"value": {"pattern": "(?i)^(?P<g>[A-Za-z]+)(?a::(?P=g))(?u::(?P=g))$"}}},
+      "cases": [
+        {"name": "accept 'K:k:K'", "arguments": {"value": "K:k:K"}, "answer": {"ok": {"value": "K:k:K"}}},
+        {"name": "reject 'K:K:k'", "arguments": {"value": "K:K:k"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'K:K:k' does not match '(?i)^(?P<g>[A-Za-z]+)(?a::(?P=g))(?u::(?P=g))$'\n\nReceived arguments:\n{\n  \"value\": \"K:K:k\"\n}"}},
+        {"name": "accept 'Kay:kay:KAY'", "arguments": {"value": "Kay:kay:KAY"}, "answer": {"ok": {"value": "Kay:kay:KAY"}}}
+      ]
+    },
+    {
+      "name": "Unicode lowercasing for backrefs",
+      "schema": {"properties": {"value": {"pattern": "(?i)^(σ)\\1$"}}},
+      "cases": [
+        {"name": "accept 'σΣ'", "arguments": {"value": "σΣ"}, "answer": {"ok": {"value": "σΣ"}}},
+        {"name": "reject 'σς'", "arguments": {"value": "σς"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'σς' does not match '(?i)^(σ)\\\\1$'\n\nReceived arguments:\n{\n  \"value\": \"σς\"\n}"}}
+      ]
+    },
+    {
+      "name": "mixed boundary scopes and literal escape",
+      "schema": {"properties": {"value": {"pattern": "^(?a:\\\\[a-z]\\b)(?u:\\w)$"}}},
+      "cases": [
+        {"name": "accept '\\\\aé'", "arguments": {"value": "\\aé"}, "answer": {"ok": {"value": "\\aé"}}},
+        {"name": "reject '\\\\aB'", "arguments": {"value": "\\aB"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: '\\\\aB' does not match '^(?a:\\\\\\\\[a-z]\\\\b)(?u:\\\\w)$'\n\nReceived arguments:\n{\n  \"value\": \"\\\\aB\"\n}"}}
+      ]
+    },
+    {
+      "name": "nested word boundary scopes",
+      "schema": {"properties": {"value": {"pattern": "^é(?a:\\b)a(?u:\\B)é$"}}},
+      "cases": [
+        {"name": "accept 'éaé'", "arguments": {"value": "éaé"}, "answer": {"ok": {"value": "éaé"}}},
+        {"name": "reject ' a!'", "arguments": {"value": " a!"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: ' a!' does not match '^é(?a:\\\\b)a(?u:\\\\B)é$'\n\nReceived arguments:\n{\n  \"value\": \" a!\"\n}"}}
+      ]
+    },
+    {
+      "name": "ASCII negated category consumes one code point",
+      "schema": {"properties": {"value": {"pattern": "(?a)^\\W{1}$"}}},
+      "cases": [
+        {"name": "accept '😺'", "arguments": {"value": "😺"}, "answer": {"ok": {"value": "😺"}}},
+        {"name": "reject 'éé'", "arguments": {"value": "éé"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'éé' does not match '(?a)^\\\\W{1}$'\n\nReceived arguments:\n{\n  \"value\": \"éé\"\n}"}},
+        {"name": "reject '_'", "arguments": {"value": "_"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: '_' does not match '(?a)^\\\\W{1}$'\n\nReceived arguments:\n{\n  \"value\": \"_\"\n}"}}
+      ]
+    },
+    {
+      "name": "scoped mode restores enclosing classification",
+      "schema": {"properties": {"value": {"pattern": "(?a)^(?u:\\w)\\w$"}}},
+      "cases": [
+        {"name": "accept 'éa'", "arguments": {"value": "éa"}, "answer": {"ok": {"value": "éa"}}},
+        {"name": "reject 'éé'", "arguments": {"value": "éé"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'éé' does not match '(?a)^(?u:\\\\w)\\\\w$'\n\nReceived arguments:\n{\n  \"value\": \"éé\"\n}"}}
+      ]
+    },
+    {
+      "name": "ASCII mode dot consumes a single Unicode scalar",
+      "schema": {"properties": {"value": {"pattern": "(?a)^.$"}}},
+      "cases": [
+        {"name": "precomposed scalar", "arguments": {"value": "é"}, "answer": {"ok": {"value": "é"}}},
+        {"name": "astral scalar", "arguments": {"value": "😺"}, "answer": {"ok": {"value": "😺"}}},
+        {"name": "base and combining mark", "arguments": {"value": "é"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: 'é' does not match '(?a)^.$'\n\nReceived arguments:\n{\n  \"value\": \"é\"\n}"}},
+        {"name": "line feed", "arguments": {"value": "\n"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.value: '\\n' does not match '(?a)^.$'\n\nReceived arguments:\n{\n  \"value\": \"\\n\"\n}"}}
+      ]
+    }
+  ],
+  "schema_controls": [
+    {
+      "name": "nested overlapping property and regex constraints",
+      "schema": {"properties": {"batches": {"type": "array", "items": {"properties": {"x-id": {"type": "integer", "minimum": 2}}, "patternProperties": {"^x-": {"type": "integer", "maximum": 7}, "id$": {"minimum": 4}}, "additionalProperties": false}}}},
+      "cases": [
+        {"name": "coerced declared property", "arguments": {"batches": [{"x-id": "5"}]}, "answer": {"ok": {"batches": [{"x-id": 5}]}}},
+        {"name": "nested minimum", "arguments": {"batches": [{"x-id": "3"}]}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.batches[0].x-id: 3 is less than the minimum of 4\n\nReceived arguments:\n{\n  \"batches\": [\n    {\n      \"x-id\": \"3\"\n    }\n  ]\n}"}},
+        {"name": "nested maximum", "arguments": {"batches": [{"x-id": "8"}]}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.batches[0].x-id: 8 is greater than the maximum of 7\n\nReceived arguments:\n{\n  \"batches\": [\n    {\n      \"x-id\": \"8\"\n    }\n  ]\n}"}},
+        {"name": "unmatched nested key", "arguments": {"batches": [{"tag": "row"}]}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.batches[0]: 'tag' does not match any of the regexes: '^x-', 'id$'\n\nReceived arguments:\n{\n  \"batches\": [\n    {\n      \"tag\": \"row\"\n    }\n  ]\n}"}}
+      ]
+    },
+    {
+      "name": "nested value regex",
+      "schema": {"patternProperties": {"^row-": {"properties": {"code": {"pattern": "^r[0-9]+$"}}}}},
+      "cases": [
+        {"name": "matched nested value", "arguments": {"row-main": {"code": "r12"}}, "answer": {"ok": {"row-main": {"code": "r12"}}}},
+        {"name": "rejected nested value", "arguments": {"row-main": {"code": "a12"}}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.row-main.code: 'a12' does not match '^r[0-9]+$'\n\nReceived arguments:\n{\n  \"row-main\": {\n    \"code\": \"a12\"\n  }\n}"}}
+      ]
+    },
+    {
+      "name": "malformed string pattern under an absent property",
+      "schema": {"properties": {"value": {"pattern": "(?a:\\w"}}},
+      "cases": [
+        {"name": "invalid declaration", "arguments": {}, "answer": {"error": "invalid schema for tool check: '(?a:\\\\w' is not a 'regex'"}}
+      ]
+    },
+    {
+      "name": "malformed property-name pattern",
+      "schema": {"patternProperties": {"(?u:\\w": {}}},
+      "cases": [
+        {"name": "invalid declaration", "arguments": {}, "answer": {"error": "invalid schema for tool check: '(?u:\\\\w' is not a 'regex'"}}
+      ]
+    },
+    {
+      "name": "pattern text inside literal data",
+      "schema": {"const": {"pattern": "(?"}},
+      "cases": [
+        {"name": "literal value", "arguments": {"pattern": "(?"}, "answer": {"ok": {"pattern": "(?"}}}
+      ]
+    },
+    {
+      "name": "Draft 2020-12 additional-property coverage",
+      "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": {"fixed": {}}, "patternProperties": {"^x-": {"type": "integer"}}, "additionalProperties": false},
+      "cases": [
+        {"name": "covered key and named property", "arguments": {"x-id": 5, "fixed": true}, "answer": {"ok": {"x-id": 5, "fixed": true}}},
+        {"name": "uncovered additional key", "arguments": {"x-id": 5, "other": 0}, "answer": {"error": "Validation failed for tool \"check\":\n  - check: 'other' does not match any of the regexes: '^x-'\n\nReceived arguments:\n{\n  \"x-id\": 5,\n  \"other\": 0\n}"}}
+      ]
+    },
+    {
+      "name": "Draft 2020-12 legacy additionalItems admission",
+      "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "properties": {"entries": {"additionalItems": {"pattern": "(?"}}}},
+      "cases": [
+        {"name": "legacy declaration", "arguments": {"entries": []}, "answer": {"ok": {"entries": []}}}
+      ]
+    },
+    {
+      "name": "Draft 7 additional-property coverage",
+      "schema": {"$schema": "http://json-schema.org/draft-07/schema#", "type": "object", "properties": {"fixed": {}}, "patternProperties": {"^x-": {"type": "integer"}}, "additionalProperties": false},
+      "cases": [
+        {"name": "covered key and named property", "arguments": {"x-id": 5, "fixed": true}, "answer": {"ok": {"x-id": 5, "fixed": true}}},
+        {"name": "uncovered additional key", "arguments": {"x-id": 5, "other": 0}, "answer": {"error": "Validation failed for tool \"check\":\n  - check: 'other' does not match any of the regexes: '^x-'\n\nReceived arguments:\n{\n  \"x-id\": 5,\n  \"other\": 0\n}"}}
+      ]
+    },
+    {
+      "name": "Draft 7 legacy additionalItems admission",
+      "schema": {"$schema": "http://json-schema.org/draft-07/schema#", "properties": {"entries": {"additionalItems": {"pattern": "(?"}}}},
+      "cases": [
+        {"name": "legacy declaration", "arguments": {"entries": []}, "answer": {"error": "invalid schema for tool check: '(?' is not a 'regex'"}}
+      ]
+    },
+    {
+      "name": "pattern and additional-property schemas after coercion",
+      "schema": {"type": "object", "patternProperties": {"^x-": {"type": "integer", "minimum": 4}}, "additionalProperties": {"type": "integer", "maximum": 2}},
+      "cases": [
+        {"name": "covered key bypasses additional validation", "arguments": {"x-id": "5", "extra": "2"}, "answer": {"ok": {"x-id": 5, "extra": 2}}},
+        {"name": "uncovered key applies additional validation", "arguments": {"x-id": "5", "extra": "3"}, "answer": {"error": "Validation failed for tool \"check\":\n  - check.extra: 3 is greater than the maximum of 2\n\nReceived arguments:\n{\n  \"x-id\": \"5\",\n  \"extra\": \"3\"\n}"}}
+      ]
+    }
+  ]
+}

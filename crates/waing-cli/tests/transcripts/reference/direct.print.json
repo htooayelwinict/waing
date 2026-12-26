@@ -1,0 +1,12 @@
+{
+ "scenario": "direct",
+ "mode": "print",
+ "exit": 0,
+ "requests": 1,
+ "inputs": [
+  2
+ ],
+ "stdout": [
+  "Hello there."
+ ]
+}

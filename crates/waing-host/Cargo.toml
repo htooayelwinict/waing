@@ -1,0 +1,305 @@
+[package]
+name = "waing-host"
+version = "3.3.2"
+edition = "2024"
+publish = false
+
+[features]
+extensions = ["dep:waing-extensions", "waing-code?/extensions"]
+default = ["local-mcp"]
+# The remote client has no path to Code, even during dependency resolution.
+mcp = ["dep:waing-connectors"]
+# Only this compatibility binding enables the local process supervisor.
+local-mcp = ["coding", "mcp", "waing-code/mcp"]
+coding = ["dep:waing-code"]
+google-code = ["coding", "waing-code/google"]
+
+[dependencies]
+waing-extensions = { path = "../waing-extensions", optional = true, default-features = false, features = ["core"] }
+waing-ai = { path = "../waing-ai" }
+waing-core = { path = "../waing-core" }
+waing-code = { path = "../waing-code", optional = true, default-features = false }
+waing-connectors = { path = "../waing-connectors", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+rusqlite = { version = "0.38", features = ["bundled"] }
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+
+tempfile = "3"
+
+[dev-dependencies]
+rustix = { version = "1.1.6", features = ["event"] }
+rusqlite = { version = "0.38", features = ["hooks"] }
+
+# These entire integration targets exercise coding-only APIs. Mixed suites
+# keep their provider and session tests enabled in both configurations.
+
+[[test]]
+name = "approvals"
+required-features = ["coding"]
+
+[[test]]
+name = "artifacts"
+required-features = ["coding"]
+
+[[test]]
+name = "attachment_completion"
+required-features = ["coding"]
+
+[[test]]
+name = "automation"
+required-features = ["coding"]
+
+[[test]]
+name = "cli"
+required-features = ["coding"]
+
+[[test]]
+name = "config"
+required-features = ["coding"]
+
+[[test]]
+name = "delegation"
+required-features = ["coding"]
+
+[[test]]
+name = "delegation_tools"
+required-features = ["coding"]
+
+[[test]]
+name = "extensions"
+required-features = ["coding"]
+
+[[test]]
+name = "files"
+required-features = ["coding"]
+
+[[test]]
+name = "integrations"
+required-features = ["local-mcp"]
+
+[[test]]
+name = "interactive"
+required-features = ["coding"]
+
+[[test]]
+name = "interface_abort"
+required-features = ["coding"]
+
+[[test]]
+name = "interface_controls"
+required-features = ["coding"]
+
+[[test]]
+name = "interface_parser"
+required-features = ["coding"]
+
+[[test]]
+name = "interface_transcripts"
+required-features = ["coding"]
+
+[[test]]
+name = "key_guard"
+required-features = ["coding"]
+
+[[test]]
+name = "language"
+required-features = ["coding"]
+
+[[test]]
+name = "lifecycle23"
+required-features = ["coding"]
+
+[[test]]
+name = "managed_process"
+required-features = ["coding"]
+
+[[test]]
+name = "mcp_packaged"
+required-features = ["local-mcp"]
+
+[[test]]
+name = "package_launch"
+required-features = ["coding"]
+
+[[test]]
+name = "package_session"
+required-features = ["coding"]
+
+[[test]]
+name = "package_threads"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_editor"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_idle"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_lines"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_signals"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_stalled"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_terminal"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_interface_transcripts"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_packages"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_tools_descriptors"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_tools_language"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_tools_mcp"
+required-features = ["local-mcp"]
+
+[[test]]
+name = "parity_tools_pty"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_tools_shell"
+required-features = ["coding"]
+
+[[test]]
+name = "parity_tools_transport"
+required-features = ["coding"]
+
+[[test]]
+name = "policy"
+required-features = ["coding"]
+
+[[test]]
+name = "policy_live"
+required-features = ["coding"]
+
+[[test]]
+name = "processes"
+required-features = ["coding"]
+
+[[test]]
+name = "processes_pty"
+required-features = ["coding"]
+
+[[test]]
+name = "processes_tmux"
+required-features = ["coding"]
+
+[[test]]
+name = "resources"
+required-features = ["coding"]
+
+[[test]]
+name = "rpc_retry_replay"
+required-features = ["coding"]
+
+[[test]]
+name = "terminal"
+required-features = ["coding"]
+
+[[test]]
+name = "tools_native"
+required-features = ["coding"]
+
+[[test]]
+name = "validation"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_admission_boundary"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_admission_frames"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_admission_order"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_declaration_order"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_draft7_anyof"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_flag_diagnostic"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_legacy_admission"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_legacy_dependencies"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_pattern_differential"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_pattern_lookbehind"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_pattern_named_escape"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_pattern_parser_review"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_pattern_phase_order"
+required-features = ["coding"]
+
+[[test]]
+name = "validation_repr"
+required-features = ["coding"]
+
+[[test]]
+name = "custom_tools"
+required-features = ["coding"]
+
+[[test]]
+name = "personal_mcp"
+required-features = ["mcp"]
+
+[[test]]
+name = "mixed_mcp"
+required-features = ["coding", "mcp"]
+
+[[example]]
+name = "mcp_native"
+required-features = ["local-mcp"]
+
+[[example]]
+name = "workspace_live"
+path = "../../scripts/rust-live/workspace.rs"
+required-features = ["google-code", "mcp"]

@@ -1,0 +1,366 @@
+{
+ "rust": {
+  "answered": {
+   "shape": [
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": null,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 0,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": 1,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "error",
+     "parent": 2,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 2,
+     "firstKept": null
+    }
+   ],
+   "context": [
+    [
+     "user",
+     "old 0"
+    ],
+    [
+     "assistant",
+     "old 1"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ]
+   ],
+   "appended_under": "a",
+   "appended_id_is_last": true,
+   "context_after": [
+    [
+     "user",
+     "old 0"
+    ],
+    [
+     "assistant",
+     "old 1"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ],
+    [
+     "user",
+     "more"
+    ]
+   ]
+  },
+  "retried": {
+   "shape": [
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": null,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 0,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": 1,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "error",
+     "parent": 2,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "error",
+     "parent": 2,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 2,
+     "firstKept": null
+    }
+   ],
+   "context": [
+    [
+     "user",
+     "old 0"
+    ],
+    [
+     "assistant",
+     "old 1"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ]
+   ],
+   "appended_under": "a",
+   "appended_id_is_last": true,
+   "context_after": [
+    [
+     "user",
+     "old 0"
+    ],
+    [
+     "assistant",
+     "old 1"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ],
+    [
+     "user",
+     "more"
+    ]
+   ]
+  },
+  "overflow": {
+   "shape": [
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": null,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 0,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": 1,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 2,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "stopReason": null,
+     "parent": 3,
+     "firstKept": null
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "error",
+     "parent": 4,
+     "firstKept": null
+    },
+    {
+     "type": "compaction",
+     "role": null,
+     "stopReason": null,
+     "parent": 4,
+     "firstKept": 2
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "stopReason": "stop",
+     "parent": 6,
+     "firstKept": null
+    }
+   ],
+   "context": [
+    [
+     "compactionSummary",
+     "[checkpoint]"
+    ],
+    [
+     "user",
+     "old 2"
+    ],
+    [
+     "assistant",
+     "old 3"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ]
+   ],
+   "appended_under": "a",
+   "appended_id_is_last": true,
+   "context_after": [
+    [
+     "compactionSummary",
+     "[checkpoint]"
+    ],
+    [
+     "user",
+     "old 2"
+    ],
+    [
+     "assistant",
+     "old 3"
+    ],
+    [
+     "user",
+     "prompt"
+    ],
+    [
+     "assistant",
+     "answer"
+    ],
+    [
+     "user",
+     "more"
+    ]
+   ]
+  }
+ },
+ "python": {
+  "file": "{\"type\": \"session\", \"version\": 3, \"id\": \"side\", \"cwd\": \"/work\", \"timestamp\": \"2026-12-18T00:00:00.000Z\"}\n{\"type\": \"message\", \"id\": \"e0\", \"parentId\": null, \"timestamp\": \"2026-12-18T00:00:00.000Z\", \"message\": {\"role\": \"user\", \"content\": \"old 0\", \"timestamp\": 1}}\n{\"type\": \"message\", \"id\": \"e1\", \"parentId\": \"e0\", \"timestamp\": \"2026-12-18T00:00:00.000Z\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"old 1\", \"textSignature\": null}], \"api\": \"faux\", \"provider\": \"faux\", \"model\": \"faux-1\", \"usage\": {\"input\": 0, \"output\": 0, \"cacheRead\": 0, \"cacheWrite\": 0, \"cacheWrite1h\": 0, \"totalTokens\": 0, \"cost\": {\"input\": 0.0, \"output\": 0.0, \"cacheRead\": 0.0, \"cacheWrite\": 0.0, \"total\": 0.0}}, \"stopReason\": \"stop\", \"responseModel\": null, \"responseId\": null, \"diagnostics\": null, \"errorMessage\": null, \"timestamp\": 1}}\n{\"type\": \"message\", \"id\": \"e2\", \"parentId\": \"e1\", \"timestamp\": \"2026-12-18T00:00:00.000Z\", \"message\": {\"role\": \"user\", \"content\": \"old 2\", \"timestamp\": 1}}\n{\"type\": \"message\", \"id\": \"e3\", \"parentId\": \"e2\", \"timestamp\": \"2026-12-18T00:00:00.000Z\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"old 3\", \"textSignature\": null}], \"api\": \"faux\", \"provider\": \"faux\", \"model\": \"faux-1\", \"usage\": {\"input\": 0, \"output\": 0, \"cacheRead\": 0, \"cacheWrite\": 0, \"cacheWrite1h\": 0, \"totalTokens\": 0, \"cost\": {\"input\": 0.0, \"output\": 0.0, \"cacheRead\": 0.0, \"cacheWrite\": 0.0, \"total\": 0.0}}, \"stopReason\": \"stop\", \"responseModel\": null, \"responseId\": null, \"diagnostics\": null, \"errorMessage\": null, \"timestamp\": 1}}\n{\"type\":\"message\",\"message\":{\"role\":\"user\",\"content\":\"prompt\",\"timestamp\":1},\"id\":\"ba904b2e\",\"parentId\":\"e3\",\"timestamp\":\"2026-12-18T19:55:36.893661Z\"}\n{\"type\":\"message\",\"message\":{\"role\":\"assistant\",\"content\":[],\"api\":\"faux\",\"provider\":\"faux\",\"model\":\"faux-1\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0}},\"stopReason\":\"error\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":\"prompt is too long: 213462 tokens > 200000 maximum\",\"timestamp\":1},\"id\":\"6ec758ed\",\"parentId\":\"ba904b2e\",\"timestamp\":\"2026-12-18T19:55:36.894297Z\"}\n{\"type\":\"compaction\",\"summary\":\"checkpoint\",\"firstKeptEntryId\":\"e2\",\"tokensBefore\":900,\"id\":\"f064dceb\",\"parentId\":\"ba904b2e\",\"timestamp\":\"2026-12-18T19:55:36.894967Z\"}\n{\"type\":\"message\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"answer\",\"textSignature\":null}],\"api\":\"faux\",\"provider\":\"faux\",\"model\":\"faux-1\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"totalTokens\":0,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0}},\"stopReason\":\"stop\",\"responseModel\":null,\"responseId\":null,\"diagnostics\":null,\"errorMessage\":null,\"timestamp\":1},\"id\":\"e0e6eaa8\",\"parentId\":\"f064dceb\",\"timestamp\":\"2026-12-18T19:55:36.895812Z\"}\n",
+  "shape": [
+   {
+    "type": "message",
+    "role": "user",
+    "stopReason": null,
+    "parent": null,
+    "firstKept": null
+   },
+   {
+    "type": "message",
+    "role": "assistant",
+    "stopReason": "stop",
+    "parent": 0,
+    "firstKept": null
+   },
+   {
+    "type": "message",
+    "role": "user",
+    "stopReason": null,
+    "parent": 1,
+    "firstKept": null
+   },
+   {
+    "type": "message",
+    "role": "assistant",
+    "stopReason": "stop",
+    "parent": 2,
+    "firstKept": null
+   },
+   {
+    "type": "message",
+    "role": "user",
+    "stopReason": null,
+    "parent": 3,
+    "firstKept": null
+   },
+   {
+    "type": "message",
+    "role": "assistant",
+    "stopReason": "error",
+    "parent": 4,
+    "firstKept": null
+   },
+   {
+    "type": "compaction",
+    "role": null,
+    "stopReason": null,
+    "parent": 4,
+    "firstKept": 2
+   },
+   {
+    "type": "message",
+    "role": "assistant",
+    "stopReason": "stop",
+    "parent": 6,
+    "firstKept": null
+   }
+  ],
+  "context": [
+   [
+    "compactionSummary",
+    "[checkpoint]"
+   ],
+   [
+    "user",
+    "old 2"
+   ],
+   [
+    "assistant",
+    "old 3"
+   ],
+   [
+    "user",
+    "prompt"
+   ],
+   [
+    "assistant",
+    "answer"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+Preserve the owner, limit and test fields exactly, one plain key: value line each in Critical Context. No quotes, bullets, filler, or additional lines there. Under every other required heading use only None. For machine processing use this exact template. Keep every placeholder body literal except the last one. Preserve all durable facts in Critical Context only.
+## Historical Task Snapshot
+None
+## Goal
+None
+## Constraints & Preferences
+None
+## Completed Actions
+None
+## Active State at Compaction Cut
+None
+## Historical In-Progress State
+None
+## Blocked
+None
+## Key Decisions
+None
+## Resolved Questions
+None
+## Historical Pending User Asks
+None
+## Relevant Files
+None
+## Historical Remaining Work
+None
+## Critical Context
+<replace with required plain fields only>

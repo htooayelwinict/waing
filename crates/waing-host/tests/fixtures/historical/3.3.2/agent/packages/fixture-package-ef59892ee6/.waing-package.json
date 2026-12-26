@@ -1,0 +1,10 @@
+{
+  "source": {
+    "raw": "/private/tmp/waing-historical/fixture-package",
+    "kind": "local",
+    "location": "/private/tmp/waing-historical/fixture-package",
+    "revision": null
+  },
+  "scope": "global",
+  "version": "1.0.0"
+}

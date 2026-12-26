@@ -1,0 +1,58 @@
+{
+  "summary_requests": [
+    {
+      "model": "faux-model",
+      "system": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+      "limit": 2048,
+      "messages": [
+        {
+          "role": "user",
+          "text": "<conversation>\n[Assistant]: First discarded answer.\n\n[User]: Try a detour.\n\n[Assistant]: Second discarded answer.\n</conversation>\n\nCreate a structured summary of this conversation branch for context when returning later.\n\nUse this EXACT format:\n\n## Goal\n[What was the user trying to accomplish in this branch?]\n\n## Constraints & Preferences\n- [Any constraints, preferences, or requirements mentioned]\n- [Or \"(none)\" if none were mentioned]\n\n## Progress\n### Done\n- [x] [Completed tasks/changes]\n\n### In Progress\n- [ ] [Work that was started but not finished]\n\n### Blocked\n- [Issues preventing progress, if any]\n\n## Key Decisions\n- **[Decision]**: [Brief rationale]\n\n## Next Steps\n1. [What should happen next to continue this work]\n\nKeep each section concise. Preserve exact file paths, function names, and error messages.\n\nAdditional focus: Record the detour's result."
+        }
+      ]
+    }
+  ],
+  "editor_text": "Edit this question.",
+  "preserved_history_prefix": true,
+  "navigation_appended_rows": 1,
+  "saved_summary": {
+    "type": "branch_summary",
+    "parent": "kept_answer",
+    "from": "kept_answer",
+    "summary": "The user explored a different conversation branch before returning here.\nSummary of that exploration:\n\nThe detour verified the expected result.",
+    "details": {
+      "readFiles": [],
+      "modifiedFiles": []
+    },
+    "from_hook": false
+  },
+  "reopened_ancestry": [
+    "kept_user",
+    "kept_answer",
+    "summary"
+  ],
+  "next_user_parent": "summary",
+  "next_requests": [
+    {
+      "model": "faux-model",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Keep this question."
+        },
+        {
+          "role": "assistant",
+          "text": "Keep this answer."
+        },
+        {
+          "role": "user",
+          "text": "The following is a summary of a branch that this conversation came back from:\n\n<summary>\nThe user explored a different conversation branch before returning here.\nSummary of that exploration:\n\nThe detour verified the expected result.</summary>"
+        },
+        {
+          "role": "user",
+          "text": "Revised question."
+        }
+      ]
+    }
+  ]
+}

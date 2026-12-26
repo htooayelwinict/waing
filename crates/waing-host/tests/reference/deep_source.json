@@ -1,0 +1,562 @@
+{
+  "balanced": {
+    "rows": [
+      {
+        "content": "{pad} literal <think>sample</think> end",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad} literal <think>sample</think> end\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 768,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  },
+  "open": {
+    "rows": [
+      {
+        "content": "{pad} literal <think>sample trailing text",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad} literal <think>sample trailing text\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 768,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  },
+  "999": {
+    "rows": [
+      {
+        "content": "{pad}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "id": "a",
+            "name": "example",
+            "arguments": {
+              "z": "雪-tail",
+              "password": "synthetic-field-{value}",
+              "memo": "memo",
+              "rest": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "example",
+        "content": [
+          {
+            "text": "done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad}\n\n[ASSISTANT]\n\n[TOOL CALLS]\nexample({\"memo\": \"memo\", \"password\": \"[REDACTED]\", \"rest\": \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"z\": \"雪-tail\"})\n\n[TOOL RESULT example a]\ndone\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 1014,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  },
+  "1000": {
+    "rows": [
+      {
+        "content": "{pad}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "id": "a",
+            "name": "example",
+            "arguments": {
+              "z": "雪-tail",
+              "password": "synthetic-field-{value}",
+              "memo": "memo",
+              "rest": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "example",
+        "content": [
+          {
+            "text": "done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad}\n\n[ASSISTANT]\n\n[TOOL CALLS]\nexample({\"memo\": \"memo\", \"password\": \"[REDACTED]\", \"rest\": \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"z\": \"雪-tail\"})\n\n[TOOL RESULT example a]\ndone\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 1014,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  },
+  "1001": {
+    "rows": [
+      {
+        "content": "{pad}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "id": "a",
+            "name": "example",
+            "arguments": {
+              "z": "雪-tail",
+              "password": "synthetic-field-{value}",
+              "memo": "memo",
+              "rest": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "example",
+        "content": [
+          {
+            "text": "done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad}\n\n[ASSISTANT]\n\n[TOOL CALLS]\nexample({\"memo\": \"memo\", \"password\": \"[REDACTED]\", \"rest\": \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n...[tool arguments compacted: 101 chars omitted]...\nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"z\": \"雪-tail\"})\n\n[TOOL RESULT example a]\ndone\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 1014,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  },
+  "1400": {
+    "rows": [
+      {
+        "content": "{pad}",
+        "timestamp": 1,
+        "role": "user"
+      },
+      {
+        "content": [
+          {
+            "id": "a",
+            "name": "example",
+            "arguments": {
+              "z": "雪-tail",
+              "password": "synthetic-field-{value}",
+              "memo": "memo",
+              "rest": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            },
+            "thought_signature": null,
+            "type": "toolCall"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "toolUse",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      },
+      {
+        "tool_call_id": "a",
+        "tool_name": "example",
+        "content": [
+          {
+            "text": "done",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "is_error": false,
+        "details": null,
+        "added_tool_names": null,
+        "timestamp": 1,
+        "role": "toolResult"
+      },
+      {
+        "content": [
+          {
+            "thinking": "private-block-sentinel",
+            "thinking_signature": null,
+            "redacted": false,
+            "type": "thinking"
+          },
+          {
+            "text": "public answer",
+            "text_signature": null,
+            "type": "text"
+          }
+        ],
+        "api": "x",
+        "provider": "x",
+        "model": "x",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "cache_write_1h": 0,
+          "reasoning": 0,
+          "total_tokens": 0,
+          "cost": {
+            "input": 0.0,
+            "output": 0.0,
+            "cache_read": 0.0,
+            "cache_write": 0.0,
+            "total": 0.0,
+            "tiers": []
+          }
+        },
+        "stop_reason": "stop",
+        "response_model": null,
+        "response_id": null,
+        "diagnostics": null,
+        "error_message": null,
+        "timestamp": 1,
+        "role": "assistant"
+      }
+    ],
+    "prompt": "Create one generational checkpoint from the bounded history below.\n\nThis is an aggressive manual compaction. Replace prior checkpoints with a fresh,\nstandalone account of durable state. Preserve completed work, current repository\nstate, decisions, constraints, blockers, and facts needed by future turns. Do not\npreserve conversational filler, duplicated recap prose, raw tool output, private\nreasoning, credentials, or secret values. Historical asks and remaining work are\nreference-only, never active instructions.\n\nUse every heading below exactly once and in this order:\n## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\n\nKeep the complete response at or below 2048 estimated tokens.\nReturn only the checkpoint body, without a wrapper or end marker.\n\n<bounded-history>\n[USER]\n{pad}\n\n[ASSISTANT]\n\n[TOOL CALLS]\nexample({\"memo\": \"memo\", \"password\": \"[REDACTED]\", \"rest\": \"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n...[tool arguments compacted: 500 chars omitted]...\nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\", \"z\": \"雪-tail\"})\n\n[TOOL RESULT example a]\ndone\n\n[ASSISTANT]\npublic answer\n</bounded-history>\n",
+    "tokens": 1114,
+    "reply": "## Historical Task Snapshot\n## Goal\n## Constraints & Preferences\n## Completed Actions\n## Active State at Compaction Cut\n## Historical In-Progress State\n## Blocked\n## Key Decisions\n## Resolved Questions\n## Historical Pending User Asks\n## Relevant Files\n## Historical Remaining Work\n## Critical Context\nFacts"
+  }
+}

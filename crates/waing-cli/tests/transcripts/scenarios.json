@@ -1,0 +1,338 @@
+[
+ {
+  "name": "direct",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "prompt": "Say hello.",
+  "replies": [
+   {
+    "text": "Hello there."
+   }
+  ],
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Say hello."
+    },
+    "wait": true
+   },
+   {
+    "id": "s1",
+    "method": "get_state",
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "continuation",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "extra": [
+   "--continue"
+  ],
+  "before": [
+   {
+    "prompt": "Remember the number 7.",
+    "replies": [
+     {
+      "text": "Noted."
+     }
+    ]
+   }
+  ],
+  "prompt": "Which number?",
+  "replies": [
+   {
+    "text": "7."
+   }
+  ],
+  "rpc": [
+   {
+    "id": "s0",
+    "method": "get_state",
+    "wait": true
+   },
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Which number?"
+    },
+    "wait": true
+   },
+   {
+    "id": "c1",
+    "method": "continue",
+    "wait": true
+   },
+   {
+    "id": "s1",
+    "method": "get_state",
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "refused",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "prompt": "Run echo.",
+  "replies": [
+   {
+    "calls": [
+     {
+      "id": "call_1",
+      "name": "bash",
+      "arguments": {
+       "command": "echo hi"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I could not run echo."
+   }
+  ],
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Run echo."
+    },
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "parallel",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "files": {
+   "note.txt": "seven\n"
+  },
+  "prompt": "Read the note and search.",
+  "replies": [
+   {
+    "calls": [
+     {
+      "id": "call_1",
+      "name": "read",
+      "arguments": {
+       "path": "note.txt"
+      }
+     },
+     {
+      "id": "call_2",
+      "name": "grep",
+      "arguments": {
+       "pattern": "seven"
+      }
+     }
+    ]
+   },
+   {
+    "text": "The note says seven."
+   }
+  ],
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Read the note and search."
+    },
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "cancel",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "prompt": "Wait for me.",
+  "replies": [
+   {
+    "hold": true
+   }
+  ],
+  "signal": {
+   "print": {
+    "name": "INT",
+    "after_requests": 1
+   },
+   "json": {
+    "name": "INT",
+    "after_requests": 1
+   }
+  },
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Wait for me."
+    }
+   },
+   {
+    "id": "a1",
+    "method": "abort",
+    "after_requests": 1,
+    "wait": true
+   },
+   {
+    "id": "busy",
+    "method": "get_state",
+    "wait": true
+   },
+   {
+    "id": "s1",
+    "method": "get_state",
+    "after_result": "p1",
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "error",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "prompt": "Fail please.",
+  "replies": [
+   {
+    "status": 400,
+    "error": "bad request"
+   }
+  ],
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Fail please."
+    },
+    "wait": true
+   }
+  ]
+ },
+ {
+  "name": "terminate",
+  "modes": [
+   "print",
+   "json",
+   "rpc"
+  ],
+  "args": [
+   "--provider",
+   "openai",
+   "--model",
+   "gpt-5.4",
+   "--approve",
+   "--tools",
+   "read,bash"
+  ],
+  "prompt": "Wait for me.",
+  "replies": [
+   {
+    "hold": true
+   }
+  ],
+  "signal": {
+   "print": {
+    "name": "TERM",
+    "after_requests": 1
+   },
+   "json": {
+    "name": "TERM",
+    "after_requests": 1
+   }
+  },
+  "rpc": [
+   {
+    "id": "p1",
+    "method": "prompt",
+    "params": {
+     "text": "Wait for me."
+    }
+   },
+   {
+    "signal": "TERM",
+    "after_requests": 1
+   }
+  ]
+ }
+]

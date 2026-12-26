@@ -1,0 +1,572 @@
+[
+ {
+  "name": "openai text then a call",
+  "provider": "openai",
+  "thinking": null,
+  "frames": [
+   {
+    "type": "response.created",
+    "response": {
+     "id": "resp_1"
+    }
+   },
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "message",
+     "id": "msg_1",
+     "role": "assistant",
+     "content": []
+    }
+   },
+   {
+    "type": "response.output_text.delta",
+    "output_index": 0,
+    "delta": "Hel"
+   },
+   {
+    "type": "response.output_text.delta",
+    "output_index": 0,
+    "delta": "lo"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "message",
+     "id": "msg_1",
+     "role": "assistant",
+     "status": "completed",
+     "phase": "final_answer",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Hello"
+      }
+     ]
+    }
+   },
+   {
+    "type": "response.output_item.added",
+    "output_index": 1,
+    "item": {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_1",
+     "name": "read",
+     "arguments": ""
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 1,
+    "delta": "{\"pa"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 1,
+    "delta": "th\":"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 1,
+    "arguments": "{\"path\":\"a\"}"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 1,
+    "item": {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_1",
+     "name": "read",
+     "arguments": "{\"path\":\"a\"}",
+     "status": "completed"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "id": "resp_1",
+     "status": "completed",
+     "output": [
+      {
+       "type": "message",
+       "id": "msg_1",
+       "role": "assistant",
+       "status": "completed",
+       "phase": "final_answer",
+       "content": [
+        {
+         "type": "output_text",
+         "text": "Hello"
+        }
+       ]
+      },
+      {
+       "type": "function_call",
+       "id": "fc_1",
+       "call_id": "call_1",
+       "name": "read",
+       "arguments": "{\"path\":\"a\"}",
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 5,
+      "output_tokens": 7,
+      "total_tokens": 12
+     }
+    }
+   }
+  ],
+  "model": "gpt-5",
+  "events": [
+   {
+    "type": "start",
+    "partial": []
+   },
+   {
+    "type": "text_start",
+    "content_index": 0,
+    "partial": [
+     {
+      "text": "",
+      "text_signature": null,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "text_delta",
+    "content_index": 0,
+    "delta": "Hel",
+    "partial": [
+     {
+      "text": "Hel",
+      "text_signature": null,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "text_delta",
+    "content_index": 0,
+    "delta": "lo",
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": null,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "text_end",
+    "content_index": 0,
+    "content": "Hello",
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "toolcall_start",
+    "content_index": 1,
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     },
+     {
+      "id": "call_1|fc_1",
+      "name": "read",
+      "arguments": {},
+      "thought_signature": null,
+      "type": "toolCall"
+     }
+    ]
+   },
+   {
+    "type": "toolcall_delta",
+    "content_index": 1,
+    "delta": "{\"pa",
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     },
+     {
+      "id": "call_1|fc_1",
+      "name": "read",
+      "arguments": {},
+      "thought_signature": null,
+      "type": "toolCall"
+     }
+    ]
+   },
+   {
+    "type": "toolcall_delta",
+    "content_index": 1,
+    "delta": "th\":",
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     },
+     {
+      "id": "call_1|fc_1",
+      "name": "read",
+      "arguments": {},
+      "thought_signature": null,
+      "type": "toolCall"
+     }
+    ]
+   },
+   {
+    "type": "toolcall_delta",
+    "content_index": 1,
+    "delta": "\"a\"}",
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     },
+     {
+      "id": "call_1|fc_1",
+      "name": "read",
+      "arguments": {
+       "path": "a"
+      },
+      "thought_signature": null,
+      "type": "toolCall"
+     }
+    ]
+   },
+   {
+    "type": "toolcall_end",
+    "content_index": 1,
+    "tool_call": {
+     "id": "call_1|fc_1",
+     "name": "read",
+     "arguments": {
+      "path": "a"
+     },
+     "thought_signature": null,
+     "type": "toolCall"
+    },
+    "partial": [
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     },
+     {
+      "id": "call_1|fc_1",
+      "name": "read",
+      "arguments": {
+       "path": "a"
+      },
+      "thought_signature": null,
+      "type": "toolCall"
+     }
+    ]
+   },
+   {
+    "type": "done"
+   }
+  ],
+  "message": {
+   "content": [
+    {
+     "text": "Hello",
+     "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+     "type": "text"
+    },
+    {
+     "id": "call_1|fc_1",
+     "name": "read",
+     "arguments": {
+      "path": "a"
+     },
+     "thought_signature": null,
+     "type": "toolCall"
+    }
+   ],
+   "stop_reason": "toolUse",
+   "error_message": null
+  }
+ },
+ {
+  "name": "openai reasoning then text",
+  "provider": "openai",
+  "thinking": "high",
+  "frames": [
+   {
+    "type": "response.created",
+    "response": {
+     "id": "resp_2"
+    }
+   },
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "reasoning",
+     "id": "rs_1",
+     "summary": []
+    }
+   },
+   {
+    "type": "response.reasoning_summary_text.delta",
+    "output_index": 0,
+    "delta": "Thi"
+   },
+   {
+    "type": "response.reasoning_summary_text.delta",
+    "output_index": 0,
+    "delta": "nk"
+   },
+   {
+    "type": "response.reasoning_summary_part.done",
+    "output_index": 0
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "reasoning",
+     "id": "rs_1",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "Think"
+      }
+     ]
+    }
+   },
+   {
+    "type": "response.output_item.added",
+    "output_index": 1,
+    "item": {
+     "type": "message",
+     "id": "msg_1",
+     "role": "assistant",
+     "content": []
+    }
+   },
+   {
+    "type": "response.output_text.delta",
+    "output_index": 1,
+    "delta": "Hello"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 1,
+    "item": {
+     "type": "message",
+     "id": "msg_1",
+     "role": "assistant",
+     "status": "completed",
+     "phase": "final_answer",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Hello"
+      }
+     ]
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "id": "resp_2",
+     "status": "completed",
+     "usage": {
+      "input_tokens": 5,
+      "output_tokens": 7,
+      "total_tokens": 12
+     },
+     "output": [
+      {
+       "type": "reasoning",
+       "id": "rs_1",
+       "summary": [
+        {
+         "type": "summary_text",
+         "text": "Think"
+        }
+       ],
+       "encrypted_content": "enc"
+      },
+      {
+       "type": "message",
+       "id": "msg_1",
+       "role": "assistant",
+       "status": "completed",
+       "phase": "final_answer",
+       "content": [
+        {
+         "type": "output_text",
+         "text": "Hello"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "model": "gpt-5",
+  "events": [
+   {
+    "type": "start",
+    "partial": []
+   },
+   {
+    "type": "thinking_start",
+    "content_index": 0,
+    "partial": [
+     {
+      "thinking": "",
+      "thinking_signature": null,
+      "redacted": false,
+      "type": "thinking"
+     }
+    ]
+   },
+   {
+    "type": "thinking_delta",
+    "content_index": 0,
+    "delta": "Thi",
+    "partial": [
+     {
+      "thinking": "Thi",
+      "thinking_signature": null,
+      "redacted": false,
+      "type": "thinking"
+     }
+    ]
+   },
+   {
+    "type": "thinking_delta",
+    "content_index": 0,
+    "delta": "nk",
+    "partial": [
+     {
+      "thinking": "Think",
+      "thinking_signature": null,
+      "redacted": false,
+      "type": "thinking"
+     }
+    ]
+   },
+   {
+    "type": "thinking_delta",
+    "content_index": 0,
+    "delta": "\n\n",
+    "partial": [
+     {
+      "thinking": "Think\n\n",
+      "thinking_signature": null,
+      "redacted": false,
+      "type": "thinking"
+     }
+    ]
+   },
+   {
+    "type": "thinking_end",
+    "content_index": 0,
+    "content": "Think",
+    "partial": [
+     {
+      "thinking": "Think",
+      "thinking_signature": "{\"type\": \"reasoning\", \"id\": \"rs_1\", \"summary\": [{\"type\": \"summary_text\", \"text\": \"Think\"}]}",
+      "redacted": false,
+      "type": "thinking"
+     }
+    ]
+   },
+   {
+    "type": "text_start",
+    "content_index": 1,
+    "partial": [
+     {
+      "thinking": "Think",
+      "thinking_signature": "{\"type\": \"reasoning\", \"id\": \"rs_1\", \"summary\": [{\"type\": \"summary_text\", \"text\": \"Think\"}]}",
+      "redacted": false,
+      "type": "thinking"
+     },
+     {
+      "text": "",
+      "text_signature": null,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "text_delta",
+    "content_index": 1,
+    "delta": "Hello",
+    "partial": [
+     {
+      "thinking": "Think",
+      "thinking_signature": "{\"type\": \"reasoning\", \"id\": \"rs_1\", \"summary\": [{\"type\": \"summary_text\", \"text\": \"Think\"}]}",
+      "redacted": false,
+      "type": "thinking"
+     },
+     {
+      "text": "Hello",
+      "text_signature": null,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "text_end",
+    "content_index": 1,
+    "content": "Hello",
+    "partial": [
+     {
+      "thinking": "Think",
+      "thinking_signature": "{\"type\": \"reasoning\", \"id\": \"rs_1\", \"summary\": [{\"type\": \"summary_text\", \"text\": \"Think\"}]}",
+      "redacted": false,
+      "type": "thinking"
+     },
+     {
+      "text": "Hello",
+      "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "done"
+   }
+  ],
+  "message": {
+   "content": [
+    {
+     "thinking": "Think",
+     "thinking_signature": "{\"type\":\"reasoning\",\"id\":\"rs_1\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"Think\"}],\"encrypted_content\":\"enc\"}",
+     "redacted": false,
+     "type": "thinking"
+    },
+    {
+     "text": "Hello",
+     "text_signature": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"final_answer\"}",
+     "type": "text"
+    }
+   ],
+   "stop_reason": "stop",
+   "error_message": null
+  }
+ }
+]

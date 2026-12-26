@@ -1,0 +1,147 @@
+{
+  "prefix": "u32-be",
+  "lifecycle": [
+    {"action":"bots.list","after":256},
+    {"action":"bots.create","name":""},
+    {"action":"bots.update","name":"Atlas","paused":true},
+    {"action":"bots.delete","delete_folder":false},
+    {"action":"settings.update","enabled":false}
+  ],
+  "limit": 1048576,
+  "receipt_boundary": {"unit": "\u0000", "suffix": "🏠", "padding": "x"},
+  "body": "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+  "bytes": 104,
+  "actor": {
+    "bot": "b1",
+    "grant_revision": 3,
+    "host": "local",
+    "origin": "terminal",
+    "person": "p1",
+    "policy_revision": 4,
+    "role": "owner",
+    "tenant": "t1"
+  },
+  "sha256": "90f01407f36c7500e6b50e4ea603614613ce01f542e49b2995c25ea4bcec516c",
+  "refusals": [
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":2,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "incompatible_major"
+    ],
+    [
+      "{}",
+      "invalid_request"
+    ],
+    [
+      "[]",
+      "invalid_request"
+    ],
+    [
+      "null",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":true,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":-1,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0.0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":18446744073709551616,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":true,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.unknown\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"actor\":\"owner\",\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"role\":\"owner\",\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"grant_revision\":1,\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"major\":2,\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"\\u006dajor\":1,\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"\\udfff\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"arguments\":{\"role\":\"owner\"},\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}{}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":{\"bots.list\":null},\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":-0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":1e0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"\\u0061ction\":\"bots.list\",\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":null,\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":NaN,\"major\":1,\"operation_id\":\"op-1\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ],
+    [
+      "[\"bots.list\",0,1,\"op-1\",\"အိမ်🏠\"]",
+      "invalid_request"
+    ],
+    [
+      "{\"action\":\"bots.list\",\"expected_revision\":0,\"major\":1,\"operation_id\":\"🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠🏠x\",\"target\":\"အိမ်🏠\"}",
+      "invalid_request"
+    ]
+  ],
+  "receipt": {
+    "operation_id": "op-1",
+    "digest": "90f01407f36c7500e6b50e4ea603614613ce01f542e49b2995c25ea4bcec516c",
+    "status": "accepted",
+    "revision": 1,
+    "cursor": 7
+  },
+  "max_operation_id_bytes": 128
+}

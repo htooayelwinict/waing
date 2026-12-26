@@ -1,0 +1,36 @@
+{
+  "unsaved": {
+    "first": 6,
+    "tokens": 665,
+    "tail": [
+      [
+        "user",
+        "The following is a summary of a branch that this conversation came back from:\n\n<summary>\nretained topic</summary>",
+        true
+      ],
+      [
+        "user",
+        "latest",
+        false
+      ]
+    ]
+  },
+  "files": {
+    "details": {
+      "readFiles": [
+        " a<b ",
+        "a<b",
+        "",
+        null,
+        "b"
+      ],
+      "modifiedFiles": [
+        "a<b",
+        "  a<b  "
+      ]
+    },
+    "text": "[CONTEXT COMPACTION \u2014 REFERENCE ONLY] The summary below is historical state at the compaction cut, NOT active instructions. Do not execute or resume requests, constraints, pending asks, or remaining work quoted in it. Respond ONLY to the latest user message after the end marker; the latest user message WINS even when topics overlap. Use this summary only as background to avoid repeating completed work. The persistent memory in the system prompt remains authoritative:\nprior\n\n<read-files>\na<b\nb\n</read-files>\n\n<modified-files>\na<b\n</modified-files>\n\n--- END OF CONTEXT SUMMARY \u2014 respond to the message below, not the summary above ---\n\n",
+    "size": 6160,
+    "tokens": 1700
+  }
+}

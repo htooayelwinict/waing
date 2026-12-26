@@ -1,0 +1,596 @@
+[
+ {
+  "frames": [
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"path\":\"a"
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "b"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "c\",\"opts\":[t"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "rue,{\"n\":1e"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "2,\"x\":n"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "ull},f"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 0,
+    "arguments": "{\"path\":\"abc\",\"opts\":[true,{\"n\":1e2,\"x\":null},false]}"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"path\":\"abc\",\"opts\":[true,{\"n\":1e2,\"x\":null},false]}"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc",
+       "call_id": "id",
+       "name": "read",
+       "arguments": "{\"path\":\"abc\",\"opts\":[true,{\"n\":1e2,\"x\":null},false]}"
+      }
+     ]
+    }
+   }
+  ],
+  "events": [
+   [
+    "toolcall_start",
+    null,
+    {
+     "path": "a"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "b",
+    {
+     "path": "ab"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "c\",\"opts\":[t",
+    {
+     "path": "abc",
+     "opts": [
+      true
+     ]
+    }
+   ],
+   [
+    "toolcall_delta",
+    "rue,{\"n\":1e",
+    {
+     "path": "abc",
+     "opts": [
+      true,
+      {
+       "n": 1
+      }
+     ]
+    }
+   ],
+   [
+    "toolcall_delta",
+    "2,\"x\":n",
+    {
+     "path": "abc",
+     "opts": [
+      true,
+      {
+       "n": 100.0,
+       "x": null
+      }
+     ]
+    }
+   ],
+   [
+    "toolcall_delta",
+    "ull},f",
+    {
+     "path": "abc",
+     "opts": [
+      true,
+      {
+       "n": 100.0,
+       "x": null
+      },
+      false
+     ]
+    }
+   ],
+   [
+    "toolcall_delta",
+    "alse]}",
+    {
+     "path": "abc",
+     "opts": [
+      true,
+      {
+       "n": 100.0,
+       "x": null
+      },
+      false
+     ]
+    }
+   ],
+   [
+    "toolcall_end",
+    null,
+    {
+     "path": "abc",
+     "opts": [
+      true,
+      {
+       "n": 100.0,
+       "x": null
+      },
+      false
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "frames": [
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": ""
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "{\"path\":\"a\\"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "u00"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "e9"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "\\n"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "b\",\"k\":-"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 0,
+    "arguments": "{\"path\":\"a\\u00e9\\nb\",\"k\":-2,\"other\":\"ok\"}"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"path\":\"a\\u00e9\\nb\",\"k\":-2,\"other\":\"ok\"}"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc",
+       "call_id": "id",
+       "name": "read",
+       "arguments": "{\"path\":\"a\\u00e9\\nb\",\"k\":-2,\"other\":\"ok\"}"
+      }
+     ]
+    }
+   }
+  ],
+  "events": [
+   [
+    "toolcall_start",
+    null,
+    {}
+   ],
+   [
+    "toolcall_delta",
+    "{\"path\":\"a\\",
+    {
+     "path": "a"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "u00",
+    {
+     "path": "a"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "e9",
+    {
+     "path": "aé"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "\\n",
+    {
+     "path": "aé\n"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "b\",\"k\":-",
+    {
+     "path": "aé\nb"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "2,\"other\":\"ok\"}",
+    {
+     "path": "aé\nb",
+     "k": -2,
+     "other": "ok"
+    }
+   ],
+   [
+    "toolcall_end",
+    null,
+    {
+     "path": "aé\nb",
+     "k": -2,
+     "other": "ok"
+    }
+   ]
+  ]
+ },
+ {
+  "frames": [
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": ""
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "{\"a\":1,"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "\"b\":[1,2,"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "3],\"s\":\"🚀"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 0,
+    "arguments": "{\"a\":1,\"b\":[1,2,3],\"s\":\"🚀!\"}"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"a\":1,\"b\":[1,2,3],\"s\":\"🚀!\"}"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc",
+       "call_id": "id",
+       "name": "read",
+       "arguments": "{\"a\":1,\"b\":[1,2,3],\"s\":\"🚀!\"}"
+      }
+     ]
+    }
+   }
+  ],
+  "events": [
+   [
+    "toolcall_start",
+    null,
+    {}
+   ],
+   [
+    "toolcall_delta",
+    "{\"a\":1,",
+    {
+     "a": 1
+    }
+   ],
+   [
+    "toolcall_delta",
+    "\"b\":[1,2,",
+    {
+     "a": 1,
+     "b": [
+      1,
+      2
+     ]
+    }
+   ],
+   [
+    "toolcall_delta",
+    "3],\"s\":\"🚀",
+    {
+     "a": 1,
+     "b": [
+      1,
+      2,
+      3
+     ],
+     "s": "🚀"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "!\"}",
+    {
+     "a": 1,
+     "b": [
+      1,
+      2,
+      3
+     ],
+     "s": "🚀!"
+    }
+   ],
+   [
+    "toolcall_end",
+    null,
+    {
+     "a": 1,
+     "b": [
+      1,
+      2,
+      3
+     ],
+     "s": "🚀!"
+    }
+   ]
+  ]
+ },
+ {
+  "frames": [
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": ""
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "{\"path\":\"a"
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": ""
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "b\"}"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 0,
+    "arguments": "{\"path\":\"ab\"}"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"path\":\"ab\"}"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc",
+       "call_id": "id",
+       "name": "read",
+       "arguments": "{\"path\":\"ab\"}"
+      }
+     ]
+    }
+   }
+  ],
+  "events": [
+   [
+    "toolcall_start",
+    null,
+    {}
+   ],
+   [
+    "toolcall_delta",
+    "{\"path\":\"a",
+    {
+     "path": "a"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "",
+    {
+     "path": "a"
+    }
+   ],
+   [
+    "toolcall_delta",
+    "b\"}",
+    {
+     "path": "ab"
+    }
+   ],
+   [
+    "toolcall_end",
+    null,
+    {
+     "path": "ab"
+    }
+   ]
+  ]
+ },
+ {
+  "frames": [
+   {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": ""
+    }
+   },
+   {
+    "type": "response.function_call_arguments.delta",
+    "output_index": 0,
+    "delta": "{\"path\":\"unfinished"
+   },
+   {
+    "type": "response.function_call_arguments.done",
+    "output_index": 0,
+    "arguments": "{\"path\":\"unfinished"
+   },
+   {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc",
+     "call_id": "id",
+     "name": "read",
+     "arguments": "{\"path\":\"unfinished"
+    }
+   },
+   {
+    "type": "response.completed",
+    "response": {
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc",
+       "call_id": "id",
+       "name": "read",
+       "arguments": "{\"path\":\"unfinished"
+      }
+     ]
+    }
+   }
+  ],
+  "events": [
+   [
+    "toolcall_start",
+    null,
+    {}
+   ],
+   [
+    "toolcall_delta",
+    "{\"path\":\"unfinished",
+    {
+     "path": "unfinished"
+    }
+   ],
+   [
+    "toolcall_end",
+    null,
+    {
+     "path": "unfinished"
+    }
+   ]
+  ],
+  "incomplete": true
+ }
+]

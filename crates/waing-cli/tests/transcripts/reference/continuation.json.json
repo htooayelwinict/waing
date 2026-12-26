@@ -1,0 +1,15 @@
+{
+ "scenario": "continuation",
+ "mode": "json",
+ "exit": 0,
+ "requests": 1,
+ "inputs": [
+  4
+ ],
+ "stdout": [
+  "{\"type\":\"session\",\"schemaVersion\":1,\"sessionId\":\"78e8df0519404a369e4299812d8a31b1\",\"cwd\":\"/work\",\"model\":{\"provider\":\"openai\",\"id\":\"gpt-5.4\"}}",
+  "{\"type\":\"message_start\",\"message\":{\"content\":[{\"text\":\"7.\",\"textSignature\":\"{\\\"v\\\":1,\\\"id\\\":\\\"msg_1\\\"}\",\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":10,\"output\":3,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":13,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"stop\",\"responseModel\":null,\"responseId\":\"resp_1\",\"diagnostics\":null,\"errorMessage\":null,\"timestamp\":1797574561431,\"role\":\"assistant\"}}",
+  "{\"type\":\"message_end\",\"message\":{\"content\":[{\"text\":\"7.\",\"textSignature\":\"{\\\"v\\\":1,\\\"id\\\":\\\"msg_1\\\"}\",\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":10,\"output\":3,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":13,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"stop\",\"responseModel\":null,\"responseId\":\"resp_1\",\"diagnostics\":null,\"errorMessage\":null,\"timestamp\":1797574561431,\"role\":\"assistant\"}}",
+  "{\"type\":\"result\",\"stopReason\":\"stop\",\"text\":\"7.\",\"message\":{\"content\":[{\"text\":\"7.\",\"textSignature\":\"{\\\"v\\\":1,\\\"id\\\":\\\"msg_1\\\"}\",\"type\":\"text\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-5.4\",\"usage\":{\"input\":10,\"output\":3,\"cacheRead\":0,\"cacheWrite\":0,\"cacheWrite1h\":0,\"reasoning\":0,\"totalTokens\":13,\"cost\":{\"input\":0.0,\"output\":0.0,\"cacheRead\":0.0,\"cacheWrite\":0.0,\"total\":0.0,\"tiers\":[]}},\"stopReason\":\"stop\",\"responseModel\":null,\"responseId\":\"resp_1\",\"diagnostics\":null,\"errorMessage\":null,\"timestamp\":1797574561431,\"role\":\"assistant\"}}"
+ ]
+}

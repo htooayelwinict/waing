@@ -1,0 +1,65 @@
+{
+  "branch": [
+    {
+      "excluded": false,
+      "first": 3
+    },
+    {
+      "excluded": true,
+      "first": 4
+    }
+  ],
+  "pressure": [
+    {
+      "details": {
+        "managedProcesses": [
+          {
+            "sessionId": "proc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "running",
+            "cursor": 3,
+            "outputSize": 19,
+            "durableOutput": true
+          }
+        ]
+      },
+      "size": 6092,
+      "tokens": 1699,
+      "trigger": 1700,
+      "attempted": false
+    },
+    {
+      "details": {
+        "managedProcesses": [
+          {
+            "sessionId": "proc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "running",
+            "cursor": 3,
+            "outputSize": 19,
+            "durableOutput": true
+          }
+        ]
+      },
+      "size": 6096,
+      "tokens": 1700,
+      "trigger": 1700,
+      "attempted": true
+    },
+    {
+      "details": {
+        "managedProcesses": [
+          {
+            "sessionId": "proc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "running",
+            "cursor": 3,
+            "outputSize": 19,
+            "durableOutput": true
+          }
+        ]
+      },
+      "size": 6100,
+      "tokens": 1701,
+      "trigger": 1700,
+      "attempted": true
+    }
+  ]
+}

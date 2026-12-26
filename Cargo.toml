@@ -1,0 +1,11 @@
+[workspace]
+members = ["crates/waing-cli", "crates/bots-wire", "crates/bots-host", "crates/waing-host", "crates/waing-ai", "crates/waing-core", "crates/waing-code", "crates/waing-connectors", "crates/waing-extensions", "crates/bots-transport"]
+resolver = "3"
+
+# Private IPC uses the same wall-clock deadline in debug and release builds.
+# Large signed checkpoints cross both codecs repeatedly during a single turn.
+[profile.dev.package.serde_json]
+opt-level = 2
+
+[profile.dev.package.sha2]
+opt-level = 2

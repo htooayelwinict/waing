@@ -1,0 +1,369 @@
+{
+ "rows": {
+  "runs": [
+   {
+    "id": "<run:0>",
+    "owner_session_id": "parent",
+    "goal": "Schedule fixture",
+    "preparation_id": null,
+    "state": "running",
+    "epoch": 1,
+    "capability_hash": "<sha256>",
+    "envelope": "{\"active_timeout_seconds\":1800,\"max_attempts\":12,\"max_attempts_per_task\":4,\"max_parent_wakes\":2,\"max_workers\":2}",
+    "authority": "{\"source\":\"user\"}",
+    "source_message_id": "user-1",
+    "attempt_count": 2,
+    "wake_count": 2,
+    "created_sequence": 1,
+    "lease_until": "<now+60>"
+   }
+  ],
+  "tasks": [
+   {
+    "id": "<task:0>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Evidence\"],\"dependencies\":[],\"instructions\":\"Inspect\",\"role\":\"reader\",\"title\":\"Review\"}",
+    "revision": 1,
+    "state": "active",
+    "active_attempt_id": "<attempt:0>",
+    "attempt_count": 1,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 2
+   },
+   {
+    "id": "<task:1>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Done\"],\"dependencies\":[],\"instructions\":\"Edit\",\"role\":\"worker\",\"title\":\"Change\"}",
+    "revision": 1,
+    "state": "active",
+    "active_attempt_id": "<attempt:1>",
+    "attempt_count": 1,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 3
+   },
+   {
+    "id": "<task:2>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Done\"],\"dependencies\":[\"<task:0>\"],\"instructions\":\"Then\",\"role\":\"reader\",\"title\":\"After\"}",
+    "revision": 1,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 4
+   },
+   {
+    "id": "<task:3>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"Done\"],\"dependencies\":[],\"instructions\":\"Third\",\"role\":\"reader\",\"title\":\"Spare\"}",
+    "revision": 3,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 5
+   },
+   {
+    "id": "<task:4>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"D\"],\"dependencies\":[],\"instructions\":\"x\",\"role\":\"reader\",\"title\":\"X\"}",
+    "revision": 1,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 13
+   },
+   {
+    "id": "<task:5>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"D\"],\"dependencies\":[\"<task:4>\"],\"instructions\":\"y\",\"role\":\"reader\",\"title\":\"Y\"}",
+    "revision": 1,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 14
+   },
+   {
+    "id": "<task:6>",
+    "run_id": "<run:0>",
+    "spec": "{\"acceptance\":[\"D\"],\"dependencies\":[\"<task:4>\",\"<task:5>\"],\"instructions\":\"z again\",\"role\":\"reader\",\"title\":\"Z\"}",
+    "revision": 2,
+    "state": "pending",
+    "active_attempt_id": null,
+    "attempt_count": 0,
+    "accepted_report_id": null,
+    "output_digest": null,
+    "created_sequence": 15
+   }
+  ],
+  "workers": [
+   {
+    "id": "<worker:0>",
+    "run_id": "<run:0>",
+    "workspace": "<workspace>/a",
+    "state": "unstarted",
+    "host_epoch": 0,
+    "identity": "{}",
+    "session_id": null,
+    "snapshot": "{}",
+    "disposition": null,
+    "shutdown_confirmed": 0,
+    "created_sequence": 6
+   },
+   {
+    "id": "<worker:1>",
+    "run_id": "<run:0>",
+    "workspace": "<workspace>/b",
+    "state": "unstarted",
+    "host_epoch": 0,
+    "identity": "{}",
+    "session_id": null,
+    "snapshot": "{}",
+    "disposition": null,
+    "shutdown_confirmed": 0,
+    "created_sequence": 7
+   },
+   {
+    "id": "<worker:2>",
+    "run_id": "<run:0>",
+    "workspace": "<workspace>/c",
+    "state": "unstarted",
+    "host_epoch": 0,
+    "identity": "{}",
+    "session_id": null,
+    "snapshot": "{}",
+    "disposition": null,
+    "shutdown_confirmed": 0,
+    "created_sequence": 8
+   }
+  ],
+  "attempts": [
+   {
+    "dispatch_authorized": 0,
+    "id": "<attempt:0>",
+    "run_id": "<run:0>",
+    "task_id": "<task:0>",
+    "worker_id": "<worker:0>",
+    "task_revision": 1,
+    "state": "reserved",
+    "capability_hash": null,
+    "host_epoch": 0,
+    "input_accepted": 0,
+    "input_started": 0,
+    "watermark": 0,
+    "active_seconds": 0.0,
+    "created_sequence": 9
+   },
+   {
+    "dispatch_authorized": 0,
+    "id": "<attempt:1>",
+    "run_id": "<run:0>",
+    "task_id": "<task:1>",
+    "worker_id": "<worker:1>",
+    "task_revision": 1,
+    "state": "reserved",
+    "capability_hash": null,
+    "host_epoch": 0,
+    "input_accepted": 0,
+    "input_started": 0,
+    "watermark": 0,
+    "active_seconds": 0.0,
+    "created_sequence": 11
+   }
+  ],
+  "ownership": [
+   {
+    "resource_kind": "task",
+    "resource_id": "<task:0>",
+    "run_id": "<run:0>",
+    "attempt_id": "<attempt:0>"
+   },
+   {
+    "resource_kind": "worker",
+    "resource_id": "<worker:0>",
+    "run_id": "<run:0>",
+    "attempt_id": "<attempt:0>"
+   },
+   {
+    "resource_kind": "task",
+    "resource_id": "<task:1>",
+    "run_id": "<run:0>",
+    "attempt_id": "<attempt:1>"
+   },
+   {
+    "resource_kind": "worker",
+    "resource_id": "<worker:1>",
+    "run_id": "<run:0>",
+    "attempt_id": "<attempt:1>"
+   },
+   {
+    "resource_kind": "workspace",
+    "resource_id": "<workspace>/b",
+    "run_id": "<run:0>",
+    "attempt_id": "<attempt:1>"
+   }
+  ],
+  "deliveries": [
+   {
+    "id": "<delivery:0>",
+    "run_id": "<run:0>",
+    "message_id": null,
+    "recipient_id": "<attempt:0>",
+    "kind": "input",
+    "processed_decision_id": null,
+    "acknowledged_at": null,
+    "created_sequence": 10
+   },
+   {
+    "id": "<delivery:1>",
+    "run_id": "<run:0>",
+    "message_id": null,
+    "recipient_id": "<attempt:1>",
+    "kind": "input",
+    "processed_decision_id": null,
+    "acknowledged_at": null,
+    "created_sequence": 12
+   }
+  ],
+  "wakes": [
+   {
+    "id": "<wake:0>",
+    "run_id": "<run:0>",
+    "batch_id": "batch-1",
+    "state": "pending"
+   },
+   {
+    "id": "<wake:1>",
+    "run_id": "<run:0>",
+    "batch_id": "batch-2",
+    "state": "pending"
+   }
+  ],
+  "task_dependency_inputs": [
+   {
+    "task_id": "<task:3>",
+    "revision": 1,
+    "dependency_id": "<task:0>",
+    "dependency_revision": 1,
+    "report_id": "report_a",
+    "output_digest": "digest_a"
+   },
+   {
+    "task_id": "<task:3>",
+    "revision": 2,
+    "dependency_id": "<task:0>",
+    "dependency_revision": 1,
+    "report_id": "report_a",
+    "output_digest": "digest_a"
+   },
+   {
+    "task_id": "<task:3>",
+    "revision": 3,
+    "dependency_id": "<task:0>",
+    "dependency_revision": 1,
+    "report_id": "report_a",
+    "output_digest": "digest_a"
+   }
+  ],
+  "requests": [
+   {
+    "run_id": "<run:0>",
+    "request_id": "r1",
+    "operation": "reserve",
+    "payload_digest": "<sha256>",
+    "receipt_json": "{\"attempt_id\":\"<attempt:0>\",\"delivery_id\":\"<delivery:0>\",\"worker_id\":\"<worker:0>\"}"
+   },
+   {
+    "run_id": "<run:0>",
+    "request_id": "r2",
+    "operation": "reserve",
+    "payload_digest": "<sha256>",
+    "receipt_json": "{\"attempt_id\":\"<attempt:1>\",\"delivery_id\":\"<delivery:1>\",\"worker_id\":\"<worker:1>\"}"
+   },
+   {
+    "run_id": "<run:0>",
+    "request_id": "v1",
+    "operation": "revise_task",
+    "payload_digest": "<sha256>",
+    "receipt_json": "2"
+   }
+  ],
+  "sequences": [
+   {
+    "id": 1
+   },
+   {
+    "id": 2
+   },
+   {
+    "id": 3
+   },
+   {
+    "id": 4
+   },
+   {
+    "id": 5
+   },
+   {
+    "id": 6
+   },
+   {
+    "id": 7
+   },
+   {
+    "id": 8
+   },
+   {
+    "id": 9
+   },
+   {
+    "id": 10
+   },
+   {
+    "id": 11
+   },
+   {
+    "id": 12
+   },
+   {
+    "id": 13
+   },
+   {
+    "id": 14
+   },
+   {
+    "id": 15
+   }
+  ]
+ },
+ "refused": {
+  "before_approval": "RuntimeDenied:run_not_running",
+  "blank_request": "ValueError:invalid_text",
+  "missing_task": "ValueError:record_unavailable",
+  "dependencies_pending": "RuntimeConflict:dependencies_pending",
+  "request_changed": "RuntimeConflict:request_payload_changed",
+  "task_active": "RuntimeConflict:task_active",
+  "worker_task_affinity": "RuntimeConflict:worker_task_affinity",
+  "revise_active": "RuntimeConflict:task_active",
+  "worker_limit": "RuntimeConflict:worker_limit",
+  "cycle": "RuntimeConflict:dependency_cycle",
+  "cycle_through": "RuntimeConflict:task_active",
+  "cycle_two_steps": "RuntimeConflict:dependency_cycle",
+  "cycle_one_step": "RuntimeConflict:dependency_cycle",
+  "no_cycle": "ok",
+  "revise_changed": "RuntimeConflict:request_payload_changed",
+  "wake_limit": "RuntimeConflict:wake_limit",
+  "blank_batch": "ValueError:invalid_text",
+  "closed_reserve": "RuntimeDenied:run_not_running",
+  "closed_revise": "RuntimeConflict:run_closed",
+  "closed_wake": "RuntimeDenied:run_not_running"
+ }
+}

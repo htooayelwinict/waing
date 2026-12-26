@@ -1,0 +1,33 @@
+{
+ "field": "\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}",
+ "session": {
+  "input": "{\"type\":\"session\",\"version\":3,\"id\":\"s1\",\"timestamp\":\"2026-12-18T00:00:00.000Z\",\"cwd\":\"/w\"}\n{\"type\":\"custom_future\",\"id\":\"e1\",\"parentId\":null,\"timestamp\":\"2026-12-18T00:00:01.000Z\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}\n{\"type\":\"message\",\"id\":\"e2\",\"parentId\":\"e1\",\"timestamp\":\"2026-12-18T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1,\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}}\n",
+  "append_keeps_prefix": true,
+  "export_rows": [
+   "{\"type\":\"custom_future\",\"id\":\"e1\",\"parentId\":null,\"timestamp\":\"2026-12-18T00:00:01.000Z\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"\\u96ea\"]}}",
+   "{\"type\":\"message\",\"id\":\"e2\",\"parentId\":\"e1\",\"timestamp\":\"2026-12-18T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1,\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"\\u96ea\"]}}}"
+  ],
+  "export_rows_utf8": [
+   "{\"type\":\"custom_future\",\"id\":\"e1\",\"parentId\":null,\"timestamp\":\"2026-12-18T00:00:01.000Z\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}",
+   "{\"type\":\"message\",\"id\":\"e2\",\"parentId\":\"e1\",\"timestamp\":\"2026-12-18T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1,\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}}"
+  ]
+ },
+ "rpc": {
+  "input": "{\"id\":\"p\",\"method\":\"prompt\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]},\"params\":{\"text\":\"hi\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}}\n",
+  "output": [
+   "{\"id\":\"p\",\"event\":{\"type\":\"future_event\",\"xFuture\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]},\"n\":1}}",
+   "{\"id\":\"p\",\"result\":{\"stopReason\":\"stop\",\"text\":\"ok\"}}"
+  ]
+ },
+ "envelope": {
+  "canonical": {
+   "input": "{\"kind\":\"result\",\"x_future\":{\"alpha\":[1.5,\"雪\"],\"zeta\":1}}",
+   "output": "{\"kind\":\"result\",\"x_future\":{\"alpha\":[1.5,\"雪\"],\"zeta\":1}}",
+   "same_frame": true
+  },
+  "reordered": {
+   "input": "{\"kind\":\"result\",\"x_future\":{\"zeta\":1,\"alpha\":[1.5,\"雪\"]}}",
+   "error": "invalid_frame"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "providers": {
+    "fixture": {
+      "baseUrl": "http://127.0.0.1:53281/v1",
+      "api": "openai-completions",
+      "apiKey": "synthetic-fixture-key",
+      "models": [
+        {
+          "id": "fixture-model",
+          "name": "Fixture",
+          "contextWindow": 32000,
+          "maxTokens": 1024
+        }
+      ]
+    }
+  }
+}

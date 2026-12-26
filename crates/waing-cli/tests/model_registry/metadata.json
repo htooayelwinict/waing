@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "offline-demo": {
+      "api": "openai-completions",
+      "baseUrl": "https://example.invalid/v1",
+      "apiKey": "DEMO_ENV",
+      "models": [
+        {
+          "id": "mixed",
+          "name": 42,
+          "input": ["text", true, 7, null, {"z": "ok", "a": false}],
+          "contextWindow": 32000,
+          "maxTokens": 4096,
+          "headers": {"X-Count": 17, "X-Flag": true, "X-Nested": ["\u202e\ue000\udb80\udc00界"], "X-Literal": "\u202e"},
+          "thinking_level_map": {"low": false, "off": null}
+        },
+        {"id": "sibling", "input": ["text"]}
+      ],
+      "modelOverrides": {
+        "mixed": {
+          "headers": {"X-Flag": false, "X-Empty": null},
+          "thinkingLevelMap": {"high": 3}
+        },
+        "sibling": {"name": false, "input": [false, ["can't", null], 1e-7]}
+      }
+    }
+  }
+}

@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "proxy": [
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.list"
+      },
+      "events": [
+        [
+          "list",
+          null
+        ],
+        [
+          "list",
+          "next"
+        ]
+      ],
+      "text": [
+        "MCP tools on \"fixture\" (2)\n- echo: A fixture\n- other: A fixture"
+      ],
+      "bytes": 63,
+      "marker": {
+        "operation": "list",
+        "server": "fixture",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.search",
+        "query": "echo"
+      },
+      "events": [],
+      "text": [
+        "MCP search on \"fixture\" for 'echo' (1 matches)\n- echo: A fixture"
+      ],
+      "bytes": 64,
+      "marker": {
+        "operation": "search",
+        "server": "fixture",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.describe",
+        "name": "echo"
+      },
+      "events": [],
+      "text": [
+        "MCP tool \"echo\" on \"fixture\"\nA fixture\nInput schema:\n{\n  \"type\": \"object\"\n}"
+      ],
+      "bytes": 75,
+      "marker": {
+        "operation": "describe",
+        "server": "fixture",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.call",
+        "name": "echo",
+        "arguments": {
+          "text": "hello"
+        }
+      },
+      "events": [
+        [
+          "call",
+          "echo",
+          {
+            "text": "hello"
+          }
+        ]
+      ],
+      "text": [
+        "answer:echo"
+      ],
+      "bytes": 11,
+      "marker": {
+        "operation": "call",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "fixture"
+      }
+    },
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.call",
+        "name": "echo",
+        "tool": "other"
+      },
+      "events": [],
+      "text": [
+        "Do not mix explicit operations with legacy aliases; use name/arguments instead of tool/args. Example: {\"server\":\"SERVER\",\"operation\":\"tools.call\",\"name\":\"NAME\",\"arguments\":{}}"
+      ],
+      "bytes": 175,
+      "marker": {
+        "operation": "validation",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "server": "fixture",
+        "operation": "tools.call",
+        "name": "missing"
+      },
+      "events": [],
+      "text": [
+        "Unknown MCP tool \"missing\" on \"fixture\"; use list or search first."
+      ],
+      "bytes": 66,
+      "marker": {
+        "operation": "call",
+        "server": "fixture",
+        "isError": true
+      }
+    }
+  ],
+  "research": [
+    {
+      "request": {},
+      "events": [
+        [
+          "call",
+          "research_recent",
+          {}
+        ]
+      ],
+      "text": [
+        "answer:research_recent"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "recent",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "server": "fixture"
+      },
+      "events": [],
+      "text": [
+        "An explicit facade operation is required when arguments are present."
+      ],
+      "bytes": 68,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "tools.call"
+      },
+      "events": [],
+      "text": [
+        "Unknown facade operation."
+      ],
+      "bytes": 25,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "recent"
+      },
+      "events": [
+        [
+          "call",
+          "research_recent",
+          {}
+        ]
+      ],
+      "text": [
+        "answer:research_recent"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "recent",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "recent",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "discover"
+      },
+      "events": [
+        [
+          "call",
+          "research_discover",
+          {}
+        ]
+      ],
+      "text": [
+        "answer:research_discover"
+      ],
+      "bytes": 24,
+      "marker": {
+        "operation": "discover",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "discover",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "start",
+        "request": "Synthetic question"
+      },
+      "events": [
+        [
+          "call",
+          "research_start",
+          {
+            "request": "Synthetic question"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_start"
+      ],
+      "bytes": 21,
+      "marker": {
+        "operation": "start",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "start",
+        "request": "Synthetic question",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "start"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "status",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_status",
+          {
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_status"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "status",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "status",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "status"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "follow_up",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_follow_up",
+          {
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_follow_up"
+      ],
+      "bytes": 25,
+      "marker": {
+        "operation": "follow_up",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "follow_up",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "follow_up"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "attend",
+        "action": "capture",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_attend",
+          {
+            "action": "capture",
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_attend"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "attend",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "attend",
+        "action": "capture",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "attend"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "resume",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_resume",
+          {
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_resume"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "resume",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "resume",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "resume"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "cancel",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_cancel",
+          {
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_cancel"
+      ],
+      "bytes": 22,
+      "marker": {
+        "operation": "cancel",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "cancel",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "cancel"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "query",
+        "question": "price",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_query",
+          {
+            "question": "price",
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "answer:research_query"
+      ],
+      "bytes": 21,
+      "marker": {
+        "operation": "query",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research"
+      }
+    },
+    {
+      "request": {
+        "operation": "query",
+        "question": "price",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "query"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "export",
+        "format": "markdown",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "events": [
+        [
+          "call",
+          "research_export",
+          {
+            "format": "markdown",
+            "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ],
+      "text": [
+        "MCP facade omitted unstructured result content."
+      ],
+      "bytes": 47,
+      "marker": {
+        "operation": "export",
+        "isError": false,
+        "hasStructuredContent": false,
+        "spilled": false,
+        "server": "waing-evidence",
+        "facade": "research",
+        "omittedResultPaths": [
+          "page"
+        ]
+      }
+    },
+    {
+      "request": {
+        "operation": "export",
+        "format": "markdown",
+        "run_id": "run-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "server": "other"
+      },
+      "events": [],
+      "text": [
+        "Request fields do not match the selected facade operation."
+      ],
+      "bytes": 58,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    },
+    {
+      "request": {
+        "operation": "export"
+      },
+      "events": [],
+      "text": [
+        "Required facade operation fields are missing."
+      ],
+      "bytes": 45,
+      "marker": {
+        "operation": "validation",
+        "server": "waing-evidence",
+        "facade": "research",
+        "isError": true
+      }
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "recent",
+          "discover",
+          "start",
+          "status",
+          "follow_up",
+          "attend",
+          "resume",
+          "cancel",
+          "query",
+          "export"
+        ]
+      },
+      "request": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000,
+        "description": "For start, reuse the same complete request sent to discover; do not split or shorten it."
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "product",
+          "general"
+        ]
+      },
+      "discovery_id": {
+        "type": "string",
+        "pattern": "^discovery-[0-9a-f]{32}$"
+      },
+      "targets": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 20,
+        "description": "Use only for URLs literally supplied by the user, never URLs returned by discover.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "candidate_ids": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 20,
+        "uniqueItems": true,
+        "description": "After discover, copy exactly the returned candidate IDs into one start call.",
+        "items": {
+          "type": "string",
+          "pattern": "^candidate-[0-9a-f]{32}$"
+        }
+      },
+      "profile": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "wait_seconds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 50,
+        "description": "With status, wait for the run to change instead of polling."
+      },
+      "target_id": {
+        "type": "string",
+        "pattern": "^target-[0-9a-f]{32}$",
+        "description": "With attend, only when several pages are waiting."
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "capture",
+          "capture_own_browser"
+        ],
+        "description": "With attend: the user says the page is done, or asks to take it from their own browser. Only the user leaves a page out, by quitting its window."
+      },
+      "run_id": {
+        "type": "string",
+        "pattern": "^run-[0-9a-f]{32}$",
+        "description": "Copy the exact run ID returned by start for status and query calls."
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^\\S+$",
+        "description": "Use exactly one keyword for one decision fact, such as price or warranty."
+      },
+      "cursor": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "json",
+          "csv"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "skills": [
+    "researching-with-evidence"
+  ]
+}

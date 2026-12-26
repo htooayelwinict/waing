@@ -1,0 +1,71 @@
+{
+  "artifacts": {},
+  "diagnostics": [],
+  "packages": [],
+  "sessions": [
+    {
+      "cwd": "/private/tmp/waing-historical/workspace",
+      "entries": [
+        "bd4d04e5",
+        "4f2d82b3",
+        "807d9a76",
+        "15f27c19",
+        "ec4f881c",
+        "cdefda73",
+        "ee474fc2",
+        "68871cc6",
+        "d1665f0d",
+        "fa33823d"
+      ],
+      "header": {
+        "cwd": "/private/tmp/waing-historical/workspace",
+        "id": "0dd0aefe894043f08f96d1aa6fe6a843",
+        "timestamp": "2026-12-18T05:46:28.764715Z",
+        "type": "session",
+        "version": 3
+      },
+      "id": "0dd0aefe894043f08f96d1aa6fe6a843",
+      "leaf": "fa33823d",
+      "messages": [
+        {
+          "role": "user",
+          "text": "hello from 0.37.1"
+        },
+        {
+          "role": "assistant",
+          "text": "Fixture reply to: hello from 0.37.1"
+        },
+        {
+          "role": "user",
+          "text": "please list the files"
+        },
+        {
+          "role": "assistant",
+          "text": "<call read {\"path\": \"notes.txt\"}>"
+        },
+        {
+          "role": "toolResult",
+          "text": "historical project\n"
+        },
+        {
+          "role": "assistant",
+          "text": "The project holds notes.txt."
+        },
+        {
+          "role": "user",
+          "text": "one more turn"
+        },
+        {
+          "role": "assistant",
+          "text": "Fixture reply to: one more turn"
+        }
+      ],
+      "path": "sessions/--private-tmp-waing-historical-workspace--/2026-12-18T05-46-28-713212Z_0dd0aefe894043f08f96d1aa6fe6a843.jsonl"
+    }
+  ],
+  "settings": {
+    "toolPolicy": {
+      "mode": "audit"
+    }
+  }
+}
