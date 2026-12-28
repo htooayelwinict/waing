@@ -1,4 +1,4 @@
-#[path = "../../../crates/bots-host/tests/support/row02.rs"]
+#[path = "../../../crates/waing-bots-host/tests/support/row02.rs"]
 mod row02;
 #[path = "mod.rs"]
 mod word_count;
@@ -197,20 +197,20 @@ pub fn exercise() {
     let bot_host = Arc::new(bot_host);
     let bot = row02::create(&bot_host, "Pilot");
     let chat = bot_host
-        .chats(&bot, bots_host::turns::Audience::Owner)
+        .chats(&bot, waing_bots_host::turns::Audience::Owner)
         .home("waing")
         .unwrap()
         .id;
     let (handle, epoch) = owner.session_with_epoch(session(&chat)).unwrap();
     let mut personal = scope(&chat);
     let side = bot_host
-        .chats(&bot, bots_host::turns::Audience::Owner)
+        .chats(&bot, waing_bots_host::turns::Audience::Owner)
         .side("waing", "waing", &[], false)
         .unwrap()
         .id;
     personal.bot_chat = Some((bot.clone(), side));
     assert!(
-        bots_host::session_adapter::ChatPlugins::bind(
+        waing_bots_host::session_adapter::ChatPlugins::bind(
             &bot_host,
             &handle,
             epoch,
@@ -223,7 +223,7 @@ pub fn exercise() {
         .is_err()
     );
     personal.bot_chat = Some((bot, chat));
-    let selected = bots_host::session_adapter::ChatPlugins::bind(
+    let selected = waing_bots_host::session_adapter::ChatPlugins::bind(
         &bot_host, &handle, epoch, &registry, personal, names, grants, None,
     )
     .unwrap();

@@ -59,3 +59,24 @@ fn action_consent_requires_the_bound_grant_before_publication() {
         assert_eq!(flow.status(id).unwrap().1, if published { State::Connected } else { State::Failed });
     }
 }
+
+#[test]
+fn inbox_scope_is_independent_of_full_gmail() {
+    let read = action_scopes(&[SEARCH]).unwrap();
+    assert!(actions_ready(&["google.gmail.watch"], &read));
+    assert!(!services::ready("gmail", &read));
+    for denied in ["google.gmail.draft", "google.gmail.send", "google.gmail.modify", "google.contacts.search"] {
+        assert!(!actions_ready(&[denied], &read));
+    }
+}
+
+#[test]
+fn owner_exchange_rejects_stale_or_changed_identity() {
+    let (mut flow, prompt) = Flow::start_for_actions(CLIENT, 4001, ACCOUNT, &["google.gmail.watch"]).unwrap();
+    let id = &prompt.flow_id;
+    let state = prompt.authorize_url.split("&state=").nth(1).unwrap().split('&').next().unwrap();
+    let callback = format!("{}?state={state}&code=fixture", prompt.redirect_uri);
+    flow.callback(id, &callback).unwrap();
+    assert!(flow.callback(id, &callback).is_err());
+    assert!(flow.publish_for_actions(id, Some("other@example.invalid"), &prompt.scopes, || Ok(())).is_err());
+}

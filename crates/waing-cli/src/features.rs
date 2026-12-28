@@ -21,6 +21,7 @@ features! {
     echo,
     artifacts,
     memory,
+    supervision,
     credentials,
     subagents,
     lsp,

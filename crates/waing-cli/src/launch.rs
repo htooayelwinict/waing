@@ -791,6 +791,40 @@ pub fn resolve(chat: &str, note: Option<&str>) -> Exit {
         },
     }
 }
+/// A bare launch requires a terminal choice. A saved key never grants a turn.
+pub(crate) fn first_run(version: &str) -> Exit {
+    use std::io::{IsTerminal, Write};
+    if !std::io::stdin().is_terminal() || !std::io::stdout().is_terminal() {
+        return error("Select --offline --tools echo for local turns.");
+    }
+    let prompt = |label: &str| -> Option<String> {
+        print!("{label} ");
+        std::io::stdout().flush().ok()?;
+        let mut line = String::new();
+        std::io::stdin().read_line(&mut line).ok()?;
+        Some(line.trim().to_owned())
+    };
+    let cancelled = || Exit { code: 0, stdout: String::new(), stderr: String::new() };
+    let model;
+    let args = match prompt("Choose a session (offline, openai, cancel)").as_deref() {
+        Some("offline") => vec!["--offline", "--tools", "echo"],
+        Some("openai") => {
+            let Some(selected) = prompt("OpenAI model") else { return cancelled() };
+            if selected.is_empty() || selected.starts_with('-') || selected.chars().any(char::is_control) {
+                return error("Choose a valid model.");
+            }
+            model = selected;
+            if prompt("Allow sending prompts to OpenAI for this session? Type approve to continue.").as_deref() != Some("approve") {
+                return cancelled();
+            }
+            vec!["--provider", "openai", "--model", &model, "--approve", "--no-tools"]
+        }
+        Some("cancel" | "") | None => return cancelled(),
+        _ => return error("Choose offline, openai or cancel."),
+    };
+    waing_host::cli::main(&args, version, super::dispatch)
+}
+
 pub fn launch(mode: Mode, text: String, mut o: Options<'_>) -> Exit {
     const LEVELS: [&str; 7] = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
     if let Some(level) = flag(&o, "--thinking")

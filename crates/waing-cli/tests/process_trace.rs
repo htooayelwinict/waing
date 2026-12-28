@@ -213,18 +213,29 @@ fn program() -> String {
 }
 
 fn nothing_foreign(name: &str, trace: &Trace) {
+    let native = program();
+    // The expected executable also has the legacy launcher's basename.
+    // Only the exact native image and its argv[0] may use that name.
     for (_, exe, argv) in &trace.execs {
-        assert!(!foreign(exe), "{name}: ran {exe}");
-        assert!(!argv.iter().any(|a| foreign(a)), "{name}: ran {argv:?}");
+        assert!(exe == &native || !foreign(exe), "{name}: ran {exe}");
+        assert!(!argv.iter().enumerate().any(|(index, arg)|
+            !(index == 0 && arg == &native) && foreign(arg)), "{name}: ran {argv:?}");
     }
     for path in &trace.mapped {
-        assert!(!foreign(path), "{name}: loaded {path}");
+        assert!(path == &native || !foreign(path), "{name}: loaded {path}");
     }
     assert!(
-        trace.mapped.contains(&program()),
+        trace.mapped.contains(&native),
         "{name}: {:?}",
         trace.mapped
     );
+}
+
+#[test]
+fn foreign_runtime_filter_still_rejects_other_launchers() {
+    for name in ["waing", "/another/bin/waing", "waing.pyz", "/usr/bin/python3", "/usr/bin/node"] {
+        assert!(foreign(name), "{name}");
+    }
 }
 
 /// The command is one process: it starts no other and runs no other image.

@@ -1,6 +1,6 @@
 //! E19 installed runner caller. See e19.md for the separate observation boundary.
-use bots_host::{Host, session_adapter::EXECUTOR, supervisor::Supervisor, turns::Audience};
-use bots_wire::{Actor, Command};
+use waing_bots_host::{Host, session_adapter::EXECUTOR, supervisor::Supervisor, turns::Audience};
+use waing_bots_wire::{Actor, Command};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -35,7 +35,7 @@ fn create(host: &Host, name: &str, revision: usize) -> Check<(String, String)> {
         "operation_id":format!("make-{name}"),"expected_revision":revision})
     .to_string();
     let frame = [&(body.len() as u32).to_be_bytes()[..], body.as_bytes()].concat();
-    let request = bots_wire::decode(&frame).map_err(|_| "command")?;
+    let request = waing_bots_wire::decode(&frame).map_err(|_| "command")?;
     host.apply(Command {
         actor: owner("local"),
         request,
@@ -89,7 +89,7 @@ fn run(model: &str, runner: &Path, port: u16, dir: &Path) -> Check<()> {
         .mode(0o700)
         .create(&profile)
         .map_err(|_| "profile")?;
-    let host = bots_host::open(&profile).map_err(|_| "host")?;
+    let host = waing_bots_host::open(&profile).map_err(|_| "host")?;
     let actors = [create(&host, "Atlas", 0)?, create(&host, "Iris", 1)?];
     if actors[0].0 == actors[1].0 || actors[0].1 == actors[1].1 {
         return Err("isolation");

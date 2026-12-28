@@ -1,6 +1,6 @@
 [package]
 name = "waing-host"
-version = "3.3.2"
+version = "1.0.0"
 edition = "2024"
 publish = false
 
@@ -8,10 +8,11 @@ publish = false
 extensions = ["dep:waing-extensions", "waing-code?/extensions"]
 default = ["local-mcp"]
 # The remote client has no path to Code, even during dependency resolution.
-mcp = ["dep:waing-connectors"]
+mcp = ["dep:waing-connectors", "waing-connectors/mcp"]
 # Only this compatibility binding enables the local process supervisor.
 local-mcp = ["coding", "mcp", "waing-code/mcp"]
 coding = ["dep:waing-code"]
+google-account = ["dep:waing-connectors", "waing-connectors/google"]
 google-code = ["coding", "waing-code/google"]
 
 [dependencies]
@@ -19,7 +20,7 @@ waing-extensions = { path = "../waing-extensions", optional = true, default-feat
 waing-ai = { path = "../waing-ai" }
 waing-core = { path = "../waing-core" }
 waing-code = { path = "../waing-code", optional = true, default-features = false }
-waing-connectors = { path = "../waing-connectors", optional = true }
+waing-connectors = { path = "../waing-connectors", optional = true, default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"

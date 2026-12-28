@@ -31,6 +31,67 @@ pub(super) fn enqueue(
     reply_to: Option<&str>,
     attempt: Option<&str>,
 ) -> Result<String> {
+    let pending: i64 = db.query_row(
+        "SELECT count(*) FROM deliveries WHERE recipient_id=? AND message_id IS NOT NULL
+         AND acknowledged_at IS NULL AND kind!='returned_guidance'",
+        [target],
+        |r| r.get(0),
+    )?;
+    if pending >= 256 {
+        return Err(conflict("mailbox_full"));
+    }
+    insert_delivery(db, caller, target, kind, body, reply_to, attempt, kind)
+}
+
+/// Move a previously admitted delivery into the owner's review queue. This
+/// path is bounded by the worker's original mailbox. A source delivery leaves
+/// the pending set in the same transaction that creates its single successor.
+pub(super) fn return_guidance(db: &Connection, run: &str, attempt: &str) -> Result<()> {
+    let rows=query(db,"SELECT m.id,m.body FROM deliveries d JOIN messages m ON d.message_id=m.id
+        WHERE d.run_id=? AND d.recipient_id=? AND d.acknowledged_at IS NULL ORDER BY d.created_sequence",&[&run,&attempt])?;
+    let sender = Caller {
+        run_id: run.into(),
+        session_id: String::new(),
+        epoch: 0,
+        role: "worker",
+        attempt_id: Some(attempt.into()),
+        capability: String::new(),
+    };
+    for msg in rows {
+        let id = text(&msg, "id");
+        insert_delivery(
+            db,
+            &sender,
+            run,
+            "review",
+            text(&msg, "body"),
+            Some(id),
+            Some(attempt),
+            "returned_guidance",
+        )?;
+        decision(
+            db,
+            &sender,
+            id,
+            "returned_for_review",
+            "Worker stopped before handling this delivery",
+        )?;
+        db.execute("UPDATE deliveries SET acknowledged_at=unixepoch() WHERE recipient_id=? AND message_id=?",
+            params![attempt,id])?;
+    }
+    Ok(())
+}
+
+fn insert_delivery(
+    db: &Connection,
+    caller: &Caller,
+    target: &str,
+    kind: &str,
+    body: &str,
+    reply_to: Option<&str>,
+    attempt: Option<&str>,
+    delivery_kind: &str,
+) -> Result<String> {
     let id = new_id("message")?;
     let order = sequence(db)?;
     db.execute(
@@ -48,7 +109,7 @@ pub(super) fn enqueue(
         ],
     )?;
     db.execute("INSERT INTO deliveries(id,run_id,message_id,recipient_id,kind,created_sequence) VALUES (?,?,?,?,?,?)",
-        params![new_id("delivery")?,caller.run_id,id,target,kind,order])?;
+        params![new_id("delivery")?,caller.run_id,id,target,delivery_kind,order])?;
     if target.starts_with("attempt_") {
         db.execute(
             "UPDATE attempts SET watermark=? WHERE id=?",

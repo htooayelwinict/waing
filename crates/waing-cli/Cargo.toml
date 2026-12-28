@@ -1,6 +1,6 @@
 [package]
 name = "waing-cli"
-version = "3.3.2"
+version = "1.0.0"
 edition = "2024"
 publish = false
 default-run = "waing"
@@ -21,18 +21,21 @@ default = ["standard"]
 standard = ["waing-host/local-mcp"]
 bots-only = []
 google-bots = ["bots-only"]
+google-owner = ["waing-host/google-account", "waing-host/google-code"]
+managed-runs = ["dep:rustix"]
 # A remote listener already serving this profile cannot opt a personal
 # client into dispatch. The archive selects both halves explicitly.
 remote-bots = ["bots-only"]
 
 [dependencies]
 sha2 = "0.10"
-bots-wire = { path = "../bots-wire" }
+waing-bots-wire = { path = "../waing-bots-wire" }
 waing-host = { path = "../waing-host", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 getrandom = "0.4"
 libc = "0.2"
+rustix = { version = "1.1.6", features = ["net"], optional = true }
 rusqlite = { version = "0.38", features = ["bundled"] }
 tempfile = "3"
 

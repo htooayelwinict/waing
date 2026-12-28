@@ -1,6 +1,6 @@
 //! One CLI grammar for the standard and personal launchers.
 use super::owner;
-use bots_wire::orchestration::Request;
+use waing_bots_wire::orchestration::Request;
 use serde_json::{Value, json};
 
 #[cfg(test)]
@@ -43,7 +43,7 @@ mod tests {
                 assert_eq!(serde_json::from_slice::<Value>(&raw).unwrap(),
                     json!({"action":"reply","id":"q","body":"yes"}));
                 if let Some(code)=error {
-                    let body=bots_wire::canonical(&json!({"error":code}));
+                    let body=waing_bots_wire::canonical(&json!({"error":code}));
                     host.write_all(&(body.len() as u32).to_be_bytes()).unwrap();
                     host.write_all(body.as_bytes()).unwrap();
                 }
@@ -121,8 +121,8 @@ fn exchange(mut peer:std::os::unix::net::UnixStream, request:&Request)->Result<V
     let timeout = Some(Duration::from_secs(30));
     peer.set_write_timeout(timeout).map_err(|_| owner::DOWN)?;
     peer.set_read_timeout(timeout).map_err(|_| owner::DOWN)?;
-    let raw = bots_wire::canonical(request.value());
-    if raw.len()>bots_wire::MAX_BODY {return Err("frame_too_large");}
+    let raw = waing_bots_wire::canonical(request.value());
+    if raw.len()>waing_bots_wire::MAX_BODY {return Err("frame_too_large");}
     // Once the request leaves this process only the bound host can
     // reconcile its operation. Do not issue a replacement on lost reply.
     let unknown = "recovery_required";
@@ -131,11 +131,11 @@ fn exchange(mut peer:std::os::unix::net::UnixStream, request:&Request)->Result<V
     let mut prefix = [0;4];
     peer.read_exact(&mut prefix).map_err(|_| unknown)?;
     let size = u32::from_be_bytes(prefix) as usize;
-    if size > bots_wire::MAX_BODY { return Err(unknown); }
+    if size > waing_bots_wire::MAX_BODY { return Err(unknown); }
     let mut raw = vec![0;size];
     peer.read_exact(&mut raw).map_err(|_| unknown)?;
     let response: Value = serde_json::from_slice(&raw).map_err(|_| unknown)?;
-    if bots_wire::canonical(&response).as_bytes() != raw || response.as_object().is_none_or(|m| m.len()!=1) {
+    if waing_bots_wire::canonical(&response).as_bytes() != raw || response.as_object().is_none_or(|m| m.len()!=1) {
         return Err(unknown);
     }
     if response["data"].is_object() { return Ok(response["data"].clone()); }

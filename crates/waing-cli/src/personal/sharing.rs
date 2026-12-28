@@ -1,6 +1,6 @@
 //! Local invitations and reviewed copies. Input is a single bounded stdin object.
 use super::owner;
-use bots_wire::{ARCHIVE_HEX_LIMIT, PANEL_CHUNK};
+use waing_bots_wire::{ARCHIVE_HEX_LIMIT, PANEL_CHUNK};
 use serde_json::{Value, json};
 
 #[cfg(test)]

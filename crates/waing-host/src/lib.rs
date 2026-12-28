@@ -1,4 +1,6 @@
 //! Private services used by the Waing applications.
+/// Product version shared by the native launcher and its sibling helpers.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 #[cfg(feature = "coding")]
 pub mod artifacts;
 pub use waing_core::compaction;
@@ -7,8 +9,10 @@ pub use waing_core::context;
 pub use waing_core::generation;
 pub mod contracts;
 pub mod coordination;
+pub mod orchestration;
 pub mod credentials;
-#[cfg(feature = "coding")]
+#[cfg(feature = "google-account")]
+pub mod google_account;
 pub mod delegation;
 pub use waing_core::r#loop;
 #[doc(hidden)]
@@ -209,4 +213,7 @@ impl Session {
     }
 }
 #[cfg(feature = "coding")]
+pub mod tools;
+#[cfg(not(feature = "coding"))]
+#[path = "tools/embedded.rs"]
 pub mod tools;

@@ -260,3 +260,32 @@ pub(in crate::google::gmail) fn draft(api: &dyn Workspace, account: &str, p: &Va
         "attachments":d.files.iter().map(|(name,_,_)|name).collect::<Vec<_>>(),
         "link":format!("https://mail.google.com/mail/u/{}/#drafts?compose={msg}",encode(account))}))
 }
+
+pub(in crate::google::gmail) fn exact_raw(input:&Value)->Result<String>{
+    let fields=input.as_object().ok_or(Error::Invalid)?;
+    if fields.keys().any(|s|!matches!(s.as_str(),"to"|"cc"|"bcc"|"subject"|"body"|"inReplyTo"|"attachments")){
+        return Err(Error::Invalid)
+    }
+    let entries=|key:&str|->Result<Vec<String>>{
+        let Some(list)=input.get(key) else{return Ok(vec![])};
+        let list=list.as_array().filter(|l|l.len()<=50).ok_or(Error::Invalid)?;
+        list.iter().map(|v|v.as_str().filter(|s|mailbox(s)==*s).map(String::from).ok_or(Error::Invalid)).collect()
+    };
+    let reference=input["inReplyTo"].as_str().filter(|s|s.starts_with('<')&&s.ends_with('>')&&s.contains('@')
+        &&s[1..s.len()-1].bytes().all(|b|b.is_ascii_graphic()&&b!=b'<'&&b!=b'>')).ok_or(Error::Invalid)?;
+    let mut d=Draft{
+        to:entries("to")?,cc:entries("cc")?,bcc:entries("bcc")?,
+        subject:input["subject"].as_str().filter(|s|s.len()<=512).ok_or(Error::Invalid)?.into(),
+        body:input["body"].as_str().filter(|s|!s.is_empty()&&s.len()<=65536).ok_or(Error::Invalid)?.into(),
+        reply:reference.into(),references:reference.into(),..Draft::default()
+    };
+    if d.to.is_empty(){return Err(Error::Invalid)}
+    if let Some(files)=input.get("attachments"){
+        for file in files.as_array().filter(|a|a.len()<=8).ok_or(Error::Invalid)?{
+            let get=|key:&str|file[key].as_str().ok_or(Error::Invalid);
+            if get("data")?.len()>MAX_BYTES*2{return Err(Error::TooLarge)}
+            d.attach(get("name")?,get("mime")?,get("data")?)?;
+        }
+    }
+    d.raw()
+}

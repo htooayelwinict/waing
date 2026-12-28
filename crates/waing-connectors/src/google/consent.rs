@@ -88,7 +88,7 @@ pub fn action_scopes(actions: &[&str]) -> Result<Vec<String>> {
     let mut scopes = vec![String::from("openid"), String::from("email")];
     for action in actions {
         let required: &[&str] = match *action {
-            "google.gmail.search" => &["gmail.readonly"],
+            "google.gmail.search" | "google.gmail.watch" => &["gmail.readonly"],
             "google.gmail.draft" => &["gmail.readonly", "gmail.compose"],
             "google.calendar.suggestTime" => &["calendar.calendarlist.readonly", "calendar.events.freebusy"],
             "google.drive.search" | "google.drive.read" => &["drive.readonly"],
@@ -120,17 +120,21 @@ impl Flow {
         -> Result<(Self,Prompt)> {
         let choices = if choices.is_empty() && prior.is_empty() { &services::CHOICES[..] } else { choices };
         let scopes=services::requested_scopes(prior,choices).ok_or(Error::Invalid)?;
-        Self::begin(client, port, account, scopes, false)
+        Self::begin(client, port, account, scopes, false, true)
     }
 
     /// Online consent for one known account, without inheriting prior grants.
     /// Only publish_for_actions may complete this flow.
     pub fn start_for_actions(client: &str, port: u16, account: &str, actions: &[&str])
         -> Result<(Self, Prompt)> {
-        Self::begin(client, port, Some(account), action_scopes(actions)?, true)
+        Self::begin(client, port, Some(account), action_scopes(actions)?, true, false)
     }
 
-    fn begin(client: &str, port: u16, account: Option<&str>, scopes: Vec<String>, isolated: bool)
+    pub fn remember_inbox(client: &str, port: u16, account: &str) -> Result<(Self, Prompt)> {
+        Self::begin(client, port, Some(account), action_scopes(&[super::account::WATCH])?, true, true)
+    }
+
+    fn begin(client: &str, port: u16, account: Option<&str>, scopes: Vec<String>, isolated: bool, offline: bool)
         -> Result<(Self, Prompt)> {
         if port<1024 || client.len()>512 || !client.ends_with(".apps.googleusercontent.com")
             || !client.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
@@ -144,7 +148,8 @@ impl Flow {
         let expected=random()?;
         let id=random()?;
         let ttl=Duration::from_secs(300);
-        let access = if isolated { "online&include_granted_scopes=false" }
+        let access = if isolated && offline { "offline&include_granted_scopes=false" }
+            else if isolated { "online&include_granted_scopes=false" }
             else { "offline&include_granted_scopes=true" };
         let required_scopes = isolated.then(|| scopes.clone());
         let mut url=format!("https://accounts.google.com/o/oauth2/v2/auth?client_id={}&redirect_uri={}&response_type=code&scope={}&access_type={access}&code_challenge={challenge}&code_challenge_method=S256&state={expected}&prompt=select_account+consent",
@@ -235,4 +240,14 @@ impl Flow {
         self.change(if result.is_ok() { State::Connected } else { State::Failed });
         result
     }
+}
+
+#[test]
+fn remembered_inbox_is_isolated_and_explicit() {
+    let client="fixture.apps.googleusercontent.com";
+    let (_,prompt)=Flow::remember_inbox(client,41111,"one@example.org").unwrap();
+    assert!(prompt.authorize_url.contains("access_type=offline&include_granted_scopes=false"));
+    let (_,online)=Flow::start_for_actions(client,41111,"one@example.org",&[super::account::WATCH]).unwrap();
+    assert!(online.authorize_url.contains("access_type=online"));
+    assert_eq!(prompt.scopes,online.scopes);
 }

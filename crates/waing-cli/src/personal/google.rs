@@ -123,7 +123,7 @@ fn valid(r: &Value, data: &Value) -> bool {
 }
 
 pub(super) fn run() -> Result<Value,&'static str> {
-    let limit=if cfg!(feature="google-bots") { 5<<20 } else { bots_wire::MAX_BODY };
+    let limit=if cfg!(feature="google-bots") { 5<<20 } else { waing_bots_wire::MAX_BODY };
     let mut r = owner::bounded_input(limit).ok_or("invalid_request")?;
     let bot = r.as_object_mut().and_then(|m| m.remove("botId")).filter(owner::id).ok_or("invalid_request")?;
     if matches!(r["action"].as_str(),Some("google.client.import"|"google.client.export"|
@@ -142,7 +142,7 @@ pub(super) fn run() -> Result<Value,&'static str> {
     };
     #[cfg(feature="google-bots")]
     let data=if matches!(r["action"].as_str(),Some("google.gmail.draft"|"google.drive.upload")) &&
-        bots_wire::canonical(&r).len()>bots_wire::PANEL_CHUNK {
+        waing_bots_wire::canonical(&r).len()>waing_bots_wire::PANEL_CHUNK {
         upload(&r,&mut send)?
     } else { send(&r)? };
     #[cfg(not(feature="google-bots"))]
@@ -260,7 +260,7 @@ fn workspace_result(r: &Value, data: &Value) -> bool {
 #[cfg(feature="google-bots")]
 fn upload(request:&Value,send:&mut impl FnMut(&Value)->Result<Value,&'static str>) -> Result<Value,&'static str> {
     use sha2::{Digest,Sha256};
-    let body=bots_wire::canonical(request);
+    let body=waing_bots_wire::canonical(request);
     let mut start=json!({"action":"google.upload.begin","target":request["action"],
         "operationId":request["operationId"],"total":body.len(),
         "digest":format!("{:x}",Sha256::digest(body.as_bytes()))});
@@ -269,7 +269,7 @@ fn upload(request:&Value,send:&mut impl FnMut(&Value)->Result<Value,&'static str
     if !fields(&ready,2) || !owner::id(&ready["transfer"]) || ready["next"]!=0 { return Err(owner::BAD); }
     let mut offset=0;
     while offset<body.len() {
-        let mut end=body.len().min(offset+bots_wire::MAX_BODY/8);
+        let mut end=body.len().min(offset+waing_bots_wire::MAX_BODY/8);
         while !body.is_char_boundary(end) { end-=1; }
         let reply=send(&json!({"action":"google.upload.part","transfer":ready["transfer"],
             "operationId":request["operationId"],"offset":offset,"part":&body[offset..end]}))?;

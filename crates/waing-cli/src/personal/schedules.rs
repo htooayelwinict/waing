@@ -41,6 +41,25 @@ pub(super) fn run() -> Result<Value, &'static str> {
     ok.then_some(data).ok_or(owner::BAD)
 }
 
+pub(super) fn grant(approve: bool) -> Result<Value, &'static str> {
+    let input = owner::input().ok_or("invalid_request")?;
+    if input.as_object().is_none_or(|m| m.len() != 4)
+        || !["botId","sessionId","automationId"].iter().all(|k| owner::id(&input[*k]))
+        || !input["revision"].as_i64().is_some_and(|n| n > 0) {
+        return Err("invalid_request");
+    }
+    let (mut client, view) = super::managed()?;
+    let panel = if approve { "schedule-approve" } else { "schedule-revoke" };
+    let q = json!({"panel":panel,"instance":view["host"]["instance"],"roster":view["roster_id"],
+        "bot":input["botId"],"rule":input["automationId"],"session":input["sessionId"],"revision":input["revision"]});
+    let provider = if approve { Some(super::provider().ok_or("provider_required")?) } else { None };
+    let data = client.panel_with(&q,provider)?;
+    if data != json!({"approved":approve,"rule":q["rule"],"revision":q["revision"],"session":q["session"]}) {
+        return Err(owner::BAD);
+    }
+    Ok(data)
+}
+
 fn positive(v: &Value) -> bool {
     v.as_str().is_some_and(|s| s.parse::<i64>().is_ok_and(|n| n > 0 && n.to_string() == s))
 }

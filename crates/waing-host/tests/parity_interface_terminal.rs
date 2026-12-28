@@ -452,8 +452,10 @@ fn a_resize_repaints_at_the_new_width() {
         p.press("abcdefghijkl");
         p.expect("l");
         resize(slave, 6, 12);
-        // "waing> " leaves four cells on the first row.
-        p.expect("efghijkl");
+        // The seven-cell prompt leaves five cells on the first row.
+        let drawn = p.expect("fghijkl");
+        assert!(drawn.contains("waing> abcde"));
+        assert!(drawn.contains("\r\nfghijkl"));
         p.press("\x15/exit\r");
     });
 }

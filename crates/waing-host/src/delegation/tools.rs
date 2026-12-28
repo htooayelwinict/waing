@@ -66,6 +66,7 @@ pub struct RolePolicy {
     pub context: String,
     pub reviewer: bool,
     pub artifacts: Artifacts,
+    #[cfg(feature = "coding")]
     pub result: ResultMode,
 }
 
@@ -76,6 +77,7 @@ pub enum Artifacts {
     DeclaredAndTrace,
 }
 
+#[cfg(feature = "coding")]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ResultMode {
     Final(Option<crate::validation::ResultSchema>),
@@ -98,6 +100,7 @@ const VISIBLE_SUMMARY: usize = 320;
 
 /// One child to run.
 pub struct Job {
+    #[cfg(feature = "coding")]
     pub submission: Option<Arc<super::Submission>>,
     pub policy: Option<Box<RolePolicy>>,
     pub id: String,
@@ -179,7 +182,7 @@ impl Publication {
                 })
             })
             .collect();
-        super::result::render(&Value::Array(rows))
+        render(&Value::Array(rows))
     }
 }
 
@@ -190,6 +193,21 @@ struct Settled {
 }
 
 impl Settled {
+    #[cfg(not(feature = "coding"))]
+    fn new(_: &Job, finished: Finished) -> Self {
+        Self {
+            public: Publication {
+                summary: finished.text.clone(),
+                response: finished.text,
+                trace: finished.trace,
+                ..Default::default()
+            },
+            structured: None,
+            failed: false,
+        }
+    }
+
+    #[cfg(feature = "coding")]
     fn new(job: &Job, finished: Finished) -> Self {
         let mut public = Publication {
             trace: finished.trace,
@@ -590,6 +608,7 @@ impl Subagents {
                     .collect(),
             },
             seconds: task.seconds,
+            #[cfg(feature = "coding")]
             submission: match &known {
                 Role::Validated(policy) => super::Submission::new(&id, policy).map(Arc::new),
                 _ => None,
@@ -644,6 +663,7 @@ impl Subagents {
         if started.is_err() {
             let mut state = self.shared.lock();
             let job = Job {
+                #[cfg(feature = "coding")]
                 submission: None,
                 policy: None,
                 id: id.clone(),
@@ -874,7 +894,7 @@ fn source(state: &State, id: &str, section: &str) -> Option<String> {
     Some(match section {
         "final_response" if !output.response.is_empty() => output.response.trim().to_owned(),
         "summary" | "findings" | "final_response" => summary.to_owned(),
-        "output" => record.structured.as_ref().map_or_else(|| "null".to_owned(), super::result::render),
+        "output" => record.structured.as_ref().map_or_else(|| "null".to_owned(), render),
         "tool_trace" if record.trace.is_empty() => "No child tool trace is available.".to_owned(),
         "tool_trace" => record
             .trace
@@ -1288,4 +1308,22 @@ pub fn definitions() -> Vec<(Value, &'static str, &'static [&'static str])> {
             &[],
         ),
     ]
+}
+
+/// Python json.dumps(..., ensure_ascii=False, sort_keys=True) uses spaces.
+fn render(value: &Value) -> String {
+    fn encode(value: &Value) -> String {
+        match value {
+            Value::Object(map) => format!(
+                "{{{}}}",
+                map.iter()
+                    .map(|(k, v)| format!("{}: {}", serde_json::to_string(k).unwrap(), encode(v)))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
+            Value::Array(a) => format!("[{}]", a.iter().map(encode).collect::<Vec<_>>().join(", ")),
+            _ => serde_json::to_string(value).unwrap(),
+        }
+    }
+    encode(&crate::contracts::sorted(value))
 }

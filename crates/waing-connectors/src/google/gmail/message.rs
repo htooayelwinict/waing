@@ -192,4 +192,4 @@ pub fn read(api: &dyn Reader, account: &str, reference: &str, offset: usize) -> 
 }
 
 mod compose;
-pub(super) use compose::draft;
+pub(super) use compose::{draft,exact_raw};

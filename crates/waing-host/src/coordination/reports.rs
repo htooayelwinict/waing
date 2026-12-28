@@ -404,6 +404,10 @@ fn acceptance(
     if text(&report, "output_digest") != hash {
         return Err(conflict("output_changed"));
     }
+    #[cfg(unix)]
+    if db.table_exists(None, "supervision_meta")? {
+        super::gates::validate_inputs(db, &task)?;
+    }
     let accepted = text(&task, "state") == "succeeded" && text(&task, "accepted_report_id") == id;
     if !accepted && text(&task, "state") != "awaiting_review" {
         return Err(conflict("task_not_awaiting_review"));
@@ -606,6 +610,18 @@ impl Store {
         hash: &str,
         verify_and_snapshot: impl FnOnce(&Row, &Json) -> Result<Json>,
     ) -> Result<()> {
+        self.accept_with_receipt(caller, task, id, hash, None, verify_and_snapshot)
+    }
+
+    pub(super) fn accept_with_receipt(
+        &self,
+        caller: &Caller,
+        task: &str,
+        id: &str,
+        hash: &str,
+        request: Option<&str>,
+        verify_and_snapshot: impl FnOnce(&Row, &Json) -> Result<Json>,
+    ) -> Result<()> {
         let lease = new_id("acceptance")?;
         let (report, worker, accepted) = self.transaction(|db| {
             let rows = acceptance(db, caller, task, id, hash)?;
@@ -655,6 +671,23 @@ impl Store {
                         .any(|k| column(&now, k) != column(&worker, k))
                 {
                     return Err(conflict("output_changed"));
+                }
+                if let Some(request) = request {
+                    let payload =
+                        Json::List(vec![Json::text(task), Json::text(id), Json::text(hash)]);
+                    let receipt = Json::map([
+                        ("task_id", Json::text(task)),
+                        ("report_id", Json::text(id)),
+                        ("digest", Json::text(hash)),
+                    ]);
+                    save_request(
+                        db,
+                        &caller.run_id,
+                        request,
+                        "report.accept",
+                        &payload,
+                        &receipt,
+                    )?;
                 }
                 if already {
                     return Ok(());

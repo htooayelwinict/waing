@@ -2,7 +2,9 @@
 //! role ceilings and a cooperative backend for bounded execution.
 use std::collections::{BTreeMap, BTreeSet};
 
+#[cfg(feature = "coding")]
 mod result;
+#[cfg(feature = "coding")]
 pub use result::Submission;
 pub mod tools;
 

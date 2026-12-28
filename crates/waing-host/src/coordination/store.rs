@@ -20,6 +20,7 @@ use sha2::{Digest, Sha256};
 use super::pyjson::{self, Json};
 
 const SCHEMA: &str = include_str!("schema.sql");
+pub(super) const SUPERVISION: &str = "-- foreground supervision";
 /// Versions 3 and 4 came from earlier builds; their extra tables stay
 /// untouched (`migrations.py:6-8`).
 const DATABASE_VERSION: i64 = 4;
@@ -68,7 +69,8 @@ impl From<std::io::Error> for Error {
 pub type Result<T> = std::result::Result<T, Error>;
 
 /// The bounds of one run (`types.py:59`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct Envelope {
     pub max_workers: i64,
     pub max_attempts_per_task: i64,
@@ -109,7 +111,8 @@ impl Envelope {
 }
 
 /// One task as its author wrote it (`types.py:77`).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct TaskSpec {
     pub title: String,
     pub instructions: String,
@@ -559,6 +562,10 @@ impl Store {
         if !prior_owner_stopped {
             return Err(denied("owner_fencing_required"));
         }
+        self.takeover_with(run_id,session_id,|_|Ok(()))
+    }
+
+    pub(super) fn takeover_with(&self,run_id:&str,session_id:&str,fence:impl FnOnce(&Connection)->Result<()>)->Result<Caller>{
         self.transaction(|db| {
             let run = get_row(db, "run", run_id)?;
             if text(&run, "owner_session_id") != session_id {
@@ -572,6 +579,7 @@ impl Store {
                 "UPDATE runs SET capability_hash=?,epoch=?,lease_until=unixepoch()+60 WHERE id=?",
                 params![digest(&capability), epoch, run_id],
             )?;
+            fence(db)?;
             Ok(coordinator(run_id, session_id, epoch, capability))
         })
     }
@@ -586,6 +594,7 @@ impl Store {
         authority: &Json,
     ) -> Result<()> {
         require_text(source_message_id, 4096)?;
+        let owned_mode = matches!(authority.get("mode").and_then(Json::as_str),Some("foreground" | "managed"));
         let authority = encode(authority)?;
         self.transaction(|db| {
             let run = authorize(db, caller)?;
@@ -596,6 +605,17 @@ impl Store {
                     return Err(conflict("authorization_changed"));
                 }
                 return Ok(());
+            }
+            let supervised=owned_mode && db.table_exists(None,"supervision_meta")?;
+            if supervised {
+                let payload=Json::map([("authority",Json::text(&authority))]);
+                if text(&run,"source_message_id")==source_message_id ||
+                    existing_request(db,&caller.run_id,source_message_id,"run.start",&payload)?.is_some() {
+                    return Err(denied("fresh_approval_required"));
+                }
+                let receipt=Json::map([("state",Json::text("running")),("epoch",Json::int(caller.epoch))]);
+                save_request(db,&caller.run_id,source_message_id,"run.start",&payload,&receipt)?;
+                db.execute("UPDATE runs SET state='awaiting_approval' WHERE id=? AND state='paused'",[&caller.run_id])?;
             }
             let moved = db.execute(
                 "UPDATE runs SET state='running' WHERE id=? AND state IN ('planning','awaiting_approval')",
@@ -732,7 +752,7 @@ fn initialize(mut db: Connection) -> Result<()> {
     if (1..=3).contains(&version) {
         upgrade_columns(&tx)?;
     }
-    for statement in SCHEMA.split(';') {
+    for statement in SCHEMA.split(SUPERVISION).next().unwrap().split(';') {
         if !statement.trim().is_empty() {
             tx.execute(statement, [])?;
         }

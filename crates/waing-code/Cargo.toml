@@ -1,6 +1,6 @@
 [package]
 name = "waing-code"
-version = "3.3.2"
+version = "1.0.0"
 edition = "2024"
 publish = false
 

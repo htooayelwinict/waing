@@ -77,3 +77,12 @@ impl DesktopClient {
             encode(&self.id), encode(&self.secret), encode(code), encode(redirect), encode(verifier)))
     }
 }
+
+impl DesktopClient {
+    /// Only pass the form to the fixed Google token endpoint.
+    pub fn refresh_inbox<T>(&self, refresh: &str, post: impl FnOnce(&str) -> T) -> T {
+        use super::encode;
+        post(&format!("grant_type=refresh_token&client_id={}&client_secret={}&refresh_token={}",
+            encode(&self.id), encode(&self.secret), encode(refresh)))
+    }
+}

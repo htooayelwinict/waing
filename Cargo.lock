@@ -80,47 +80,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
-name = "bots-host"
-version = "0.1.0"
-dependencies = [
- "bots-transport",
- "bots-wire",
- "getrandom 0.4.4",
- "nix",
- "rusqlite",
- "serde_json",
- "sha2",
- "subtle",
- "tempfile",
- "waing-connectors",
- "waing-core",
- "waing-extensions",
- "waing-host",
-]
-
-[[package]]
-name = "bots-transport"
-version = "0.1.0"
-dependencies = [
- "cc",
- "hmac",
- "log",
- "serde_json",
- "sha2",
- "tungstenite",
-]
-
-[[package]]
-name = "bots-wire"
-version = "0.1.0"
-dependencies = [
- "hmac",
- "serde",
- "serde_json",
- "sha2",
-]
-
-[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1162,99 +1121,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
-name = "waing-ai"
-version = "0.1.0"
-dependencies = [
- "cc",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waing-cli"
-version = "3.3.2"
-dependencies = [
- "bots-wire",
- "getrandom 0.4.4",
- "libc",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "waing-host",
-]
-
-[[package]]
-name = "waing-code"
-version = "3.3.2"
-dependencies = [
- "indexmap",
- "jsonschema",
- "rusqlite",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "toml",
- "waing-connectors",
- "waing-core",
- "waing-extensions",
- "yaml-rust2",
-]
-
-[[package]]
-name = "waing-connectors"
-version = "3.3.2"
-dependencies = [
- "getrandom 0.4.4",
- "rustix",
- "serde_json",
- "sha2",
- "tempfile",
-]
-
-[[package]]
-name = "waing-core"
-version = "0.1.0"
-dependencies = [
- "rusqlite",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "waing-ai",
-]
-
-[[package]]
-name = "waing-extensions"
-version = "0.1.0"
-dependencies = [
- "jsonschema",
- "serde_json",
- "waing-core",
-]
-
-[[package]]
-name = "waing-host"
-version = "3.3.2"
-dependencies = [
- "rusqlite",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "waing-ai",
- "waing-code",
- "waing-connectors",
- "waing-core",
- "waing-extensions",
-]
-
-[[package]]
 name = "tungstenite"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1323,6 +1189,143 @@ name = "vsimd"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
+
+[[package]]
+name = "waing-ai"
+version = "0.1.0"
+dependencies = [
+ "cc",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "waing-bots-host"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.4.4",
+ "nix",
+ "rusqlite",
+ "security-framework",
+ "serde_json",
+ "sha2",
+ "subtle",
+ "tempfile",
+ "waing-bots-transport",
+ "waing-bots-wire",
+ "waing-code",
+ "waing-connectors",
+ "waing-core",
+ "waing-extensions",
+ "waing-host",
+]
+
+[[package]]
+name = "waing-bots-transport"
+version = "0.1.0"
+dependencies = [
+ "cc",
+ "hmac",
+ "log",
+ "serde_json",
+ "sha2",
+ "tungstenite",
+]
+
+[[package]]
+name = "waing-bots-wire"
+version = "0.1.0"
+dependencies = [
+ "hmac",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "waing-cli"
+version = "1.0.0"
+dependencies = [
+ "getrandom 0.4.4",
+ "libc",
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "waing-bots-wire",
+ "waing-host",
+]
+
+[[package]]
+name = "waing-code"
+version = "1.0.0"
+dependencies = [
+ "indexmap",
+ "jsonschema",
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "toml",
+ "waing-connectors",
+ "waing-core",
+ "waing-extensions",
+ "yaml-rust2",
+]
+
+[[package]]
+name = "waing-connectors"
+version = "1.0.0"
+dependencies = [
+ "getrandom 0.4.4",
+ "rustix",
+ "serde_json",
+ "sha2",
+ "tempfile",
+]
+
+[[package]]
+name = "waing-core"
+version = "0.1.0"
+dependencies = [
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "waing-ai",
+]
+
+[[package]]
+name = "waing-extensions"
+version = "0.1.0"
+dependencies = [
+ "jsonschema",
+ "serde_json",
+ "waing-core",
+]
+
+[[package]]
+name = "waing-host"
+version = "1.0.0"
+dependencies = [
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "waing-ai",
+ "waing-code",
+ "waing-connectors",
+ "waing-core",
+ "waing-extensions",
+]
 
 [[package]]
 name = "wasip2"

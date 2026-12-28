@@ -40,7 +40,7 @@ pub(super) fn assemble(mut data:Value,
             return Err(bad);
         }
         let part=reply["data"].as_str().ok_or(bad)?;
-        let end=(offset+bots_wire::PANEL_CHUNK).min(total);
+        let end=(offset+waing_bots_wire::PANEL_CHUNK).min(total);
         if part.len()!=end-offset || !part.bytes().all(|b| b.is_ascii_alphanumeric() || b"+/=".contains(&b))
             || (end<total && reply["next"].as_u64()!=Some(end as u64))
             || (end==total && reply.get("next").is_some()) { return Err(bad); }

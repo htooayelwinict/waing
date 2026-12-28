@@ -58,6 +58,10 @@ pub enum Request<'a> {
     Enroll(&'a str),
     Bots(Bots, bool),
     BotOrchestration(Vec<&'a str>),
+    #[cfg(unix)]
+    Orchestration(Vec<&'a str>),
+    BotChat(&'a str, Option<&'a str>),
+    BotService(&'a str),
     Package {
         action: Package<'a>,
         options: Options<'a>,
@@ -166,6 +170,13 @@ fn parse<'a>(args: &[&'a str], version: &str) -> Parsed<'a> {
         ["package-init"] => Ok(Request::Initialize),
         ["package-init", ..] => Err(usage("package-init takes no arguments")),
         ["bots", "orchestration", tail @ ..] => Ok(Request::BotOrchestration(tail.to_vec())),
+        ["bots", "service", action @ ("start" | "stop" | "status" | "logs" | "remove")] =>
+            Ok(Request::BotService(action)),
+        ["bots", "service", ..] => Err(usage("usage: waing bots service start|stop|status|logs|remove")),
+        ["bots", "chat", name] if valid_chat_arg(name) => Ok(Request::BotChat(name, None)),
+        ["bots", "chat", name, "--approve", "--provider", "openai", "--model", model]
+            if valid_chat_arg(name) && valid_chat_arg(model) => Ok(Request::BotChat(name, Some(model))),
+        ["bots", "chat", ..] => Err(usage("usage: waing bots chat NAME [--approve --provider openai --model MODEL]")),
         ["bots"] => Ok(Request::Bots(Bots::Home, false)),
         ["bots", "--action", tail @ ..] => {
             let (action, json) = match tail {
@@ -183,6 +194,8 @@ fn parse<'a>(args: &[&'a str], version: &str) -> Parsed<'a> {
             };
             Ok(Request::Bots(kind, json))
         }
+        #[cfg(unix)]
+        ["orchestration", tail @ ..] => Ok(Request::Orchestration(tail.to_vec())),
         ["coordination", tail @ ..] => inspection(tail),
         [
             verb @ ("package-id" | "package-status" | "package-abandon" | "install" | "update"
@@ -536,6 +549,10 @@ options:
   --conversation-log CONVERSATION_LOG
                         Write an authorized, secret-redacted turn transcript
 "#;
+
+fn valid_chat_arg(value: &str) -> bool {
+    !value.trim().is_empty() && !value.starts_with('-') && !value.chars().any(char::is_control)
+}
 
 fn bots_usage() -> Exit {
     Exit{code:2,stdout:String::new(),stderr:"usage: waing bots [--action {list,bots.list,bots.create,bots.update,bots.delete,settings.update} [--json]]\n".into()}

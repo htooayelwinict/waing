@@ -3,6 +3,8 @@
 #[cfg(feature = "google-code")]
 pub mod google;
 mod progress;
+mod embedded;
+pub use embedded::Delegation;
 pub use progress::{ProgressEvent, ProgressObserver, ToolProgress};
 
 use crate::{
@@ -832,3 +834,11 @@ fn grant_owner_of_compatibility_tools_must_match_the_caller() {
     );
     assert!(matches!(result, Err(Error::Revoked)));
 }
+
+#[cfg(unix)]
+pub const SUPERVISION_TOOLS: [(&str,&str);4]=[
+    ("coordination_run","Inspect the selected run or recover a request receipt."),
+    ("coordination_task","Inspect tasks, gates and reports or append a revision-bound note."),
+    ("coordination_message","Check, send, reply to or acknowledge coordinator messages."),
+    ("waing_worker","Inspect existing workers and attempts."),
+];

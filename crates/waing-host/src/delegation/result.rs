@@ -245,21 +245,3 @@ fn checked(job: &Job, text: &str) -> Result<Option<Envelope>, &'static str> {
         }
     }
 }
-
-/// Python json.dumps(..., ensure_ascii=False, sort_keys=True) uses spaces.
-pub(super) fn render(value: &Value) -> String {
-    fn encode(value: &Value) -> String {
-        match value {
-            Value::Object(map) => format!(
-                "{{{}}}",
-                map.iter()
-                    .map(|(k, v)| format!("{}: {}", serde_json::to_string(k).unwrap(), encode(v)))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            ),
-            Value::Array(a) => format!("[{}]", a.iter().map(encode).collect::<Vec<_>>().join(", ")),
-            _ => serde_json::to_string(value).unwrap(),
-        }
-    }
-    encode(&sorted(value))
-}

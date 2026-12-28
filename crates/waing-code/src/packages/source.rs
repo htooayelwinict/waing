@@ -138,7 +138,7 @@ impl Manifest {
 }
 
 /// The package.json shape of a pyproject.toml: `[project]` name and version,
-/// and `[tool.waing]` ahead of `[tool.waing]` as the resource list. The
+/// and `[tool.waing]` as the resource list. The
 /// file is only parsed. A `project` or `tool` that is not a table is ignored,
 /// as in the Python reference.
 fn pyproject(bytes: &[u8]) -> Result<Map<String, Value>> {
@@ -160,7 +160,7 @@ fn pyproject(bytes: &[u8]) -> Result<Map<String, Value>> {
         }
     }
     if let Some(tool) = table("tool")
-        && let Some(listed) = tool.get("waing").or_else(|| tool.get("waing"))
+        && let Some(listed) = tool.get("waing")
     {
         result.insert("waing".into(), serde_json::to_value(listed)?);
     }

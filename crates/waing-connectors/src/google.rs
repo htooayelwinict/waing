@@ -7,6 +7,7 @@ use std::fmt::Write;
 pub mod services;
 pub mod gmail;
 pub mod consent;
+pub mod account;
 pub mod client;
 pub mod readiness;
 pub mod reply_draft;

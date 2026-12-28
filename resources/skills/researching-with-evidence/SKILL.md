@@ -1,13 +1,13 @@
 ---
 name: researching-with-evidence
-description: Must load before every research tool workflow when the user asks to discover, compare, verify, or cite current public products or sources.
+description: Evaluate evidence from approved sources when a qualified research adapter is available.
 ---
 
 # Researching with Evidence
 
-Use the bounded `research` facade to turn public pages into durable,
-source-qualified evidence. The user may ask in ordinary language; do not require
-them to know this workflow.
+Loading this guide does not install a search engine, grant network access or enable a provider. Native research is unavailable in the standard build. Check the session's registered tools and permissions before starting. If the reviewed research adapter is absent, work only with owner-selected material and label any facts that need external verification. Do not simulate a search or cite an unseen page.
+
+The following workflow applies only when an approved adapter explicitly provides these operations.
 
 ## Workflow
 

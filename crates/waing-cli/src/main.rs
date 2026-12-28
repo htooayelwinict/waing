@@ -1,11 +1,17 @@
 //! Native entry for qualified local commands. No implicit provider or Python fallback.
 mod bots;
+mod google;
 mod compose;
 mod coordination;
+#[cfg(unix)]
+mod orchestration;
 mod features;
 mod launch;
 mod logs;
 mod recovery;
+mod service;
+#[cfg(feature="managed-runs")]
+mod waingd;
 mod upgrade;
 use compose::agent_dir;
 use std::{
@@ -308,6 +314,8 @@ fn package_command(cwd: Option<&str>, action: Action, local: bool, trust: Option
 fn dispatch(request: Request<'_>) -> Exit {
     let providers = matches!(request, Request::Providers(_));
     match request {
+        #[cfg(unix)]
+        Request::Orchestration(args) => orchestration::run(&args),
         Request::BotOrchestration(args) => {
             let (code, output) = match bots::orchestration::run(&args) {
                 Ok(data) => (0, data),
@@ -316,6 +324,8 @@ fn dispatch(request: Request<'_>) -> Exit {
             Exit { code, stdout: format!("{output}\n"), stderr: String::new() }
         }
         Request::Bots(action, json) => bots::run(action,json),
+        Request::BotService(action) => service::run(action),
+        Request::BotChat(name, model) => bots::interactive::chat(name, model),
         Request::Coordination(inspection, json) => {
             coordination::inspect(agent_dir().as_deref(), inspection, json)
         }
@@ -383,8 +393,12 @@ fn dispatch(request: Request<'_>) -> Exit {
 fn main() -> ExitCode {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let args: Vec<_> = args.iter().map(String::as_str).collect();
-    let result = upgrade::command(&args)
-        .unwrap_or_else(|| cli::main(&args, env!("CARGO_PKG_VERSION"), dispatch));
+    let result = if args.is_empty() {
+        launch::first_run(env!("CARGO_PKG_VERSION"))
+    } else {
+        service::managed(&args).or_else(||google::command(&args)).or_else(|| upgrade::command(&args))
+            .unwrap_or_else(|| cli::main(&args, env!("CARGO_PKG_VERSION"), dispatch))
+    };
     print!("{}", result.stdout);
     eprint!("{}", result.stderr);
     ExitCode::from(u8::try_from(result.code).unwrap_or(1))

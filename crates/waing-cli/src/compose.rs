@@ -74,13 +74,7 @@ pub(crate) fn home() -> Option<PathBuf> {
 /// The person's agent folder: `WAING_CODING_AGENT_DIR`, else
 /// `~/.waing/agent` (`config::agent_dir`).
 pub(crate) fn agent_dir() -> Option<PathBuf> {
-    let named = env("WAING_CODING_AGENT_DIR").filter(|d| !d.is_empty());
-    let path = match (home(), named) {
-        (Some(home), named) => config::agent_dir(&home, named.as_deref()),
-        (None, Some(named)) if !named.starts_with('~') => named.into(),
-        _ => return None,
-    };
-    std::path::absolute(path).ok()
+    waing_host::credentials::agent_dir(home().as_deref(), env("WAING_CODING_AGENT_DIR").as_deref())
 }
 /// A configured catalog is shared by all workspaces, with no per-cwd suffix.
 pub(crate) fn session_dir() -> Result<Option<PathBuf>, Exit> {

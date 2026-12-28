@@ -1,5 +1,5 @@
 use super::{exchange, owner, request, valid};
-use bots_wire::PANEL_CHUNK;
+use waing_bots_wire::PANEL_CHUNK;
 use serde_json::{Value, json};
 
 #[test]

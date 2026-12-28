@@ -826,9 +826,10 @@ impl Session {
                 h,
             );
         }
+        let prompt = "waing> ";
         terminal::editor_rows(
-            &format!("waing> {}", terminal::inert(self.draft())),
-            self.cursor() + 8,
+            &format!("{prompt}{}", terminal::inert(self.draft())),
+            self.cursor() + prompt.chars().count(),
             w,
             h,
         )
@@ -2130,4 +2131,15 @@ mod model_picker_cases {
             Some(1)
         }), Action::Model("local/beta".into()));
     }
+}
+
+#[test]
+fn editor_cursor_follows_the_actual_prompt_width() {
+    let mut session = Session::new("test");
+    session.replace("abc");
+    let rows = session.rows(80, 4);
+    assert!(rows[0].contains("\x1b[7m \x1b[27m"));
+    let rows = session.rows(12, 4);
+    assert_eq!(rows.len(), 1);
+    assert!(rows[0].starts_with("waing> abc"));
 }

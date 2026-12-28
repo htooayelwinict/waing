@@ -70,14 +70,9 @@ fn agent_dir() -> Option<PathBuf> {
     let home = std::env::var_os("HOME")
         .filter(|h| !h.is_empty())
         .map(PathBuf::from);
-    let path = match std::env::var("WAING_CODING_AGENT_DIR").ok().as_deref() {
-        None | Some("") => home?.join(".waing/agent"),
-        Some("~") => home?,
-        Some(s) if s.starts_with("~/") => home?.join(s[2..].trim_start_matches('/')),
-        Some(s) if !s.starts_with('~') => s.into(),
-        _ => return None,
-    };
-    std::path::absolute(path).ok()
+    waing_host::credentials::agent_dir(
+        home.as_deref(), std::env::var("WAING_CODING_AGENT_DIR").ok().as_deref()
+    )
 }
 
 fn launch_binding(_: &Path) -> (&'static str, Option<std::fs::File>) {
@@ -116,6 +111,9 @@ const HELP: &str = r#"Waing personal Bots
   waing-bots bots deliver --approve --provider openai --model MODEL [--mail-tools]
   waing-bots bots room-run --approve --provider openai --model MODEL
   waing-bots bots schedule-run --approve --provider openai --model MODEL
+  waing-bots bots schedule-approve --approve --provider openai --model MODEL
+  waing-bots bots schedule-revoke
+  waing-bots bots handoff-approve --approve --provider openai --model MODEL --mail-tools
   waing-bots bots memory-run --approve --provider openai --model MODEL
   waing-bots bots kickoff --approve --provider openai --model MODEL
 
@@ -174,9 +172,11 @@ fn args() -> Option<Vec<String>> {
 }
 
 fn selected<'a>(args: &[&'a str]) -> Option<(&'a str, &'a str)> {
-    if let [base @ .., "--mail-tools"] = args {
-        return (base.len()==7 && base[1]=="deliver").then(||selected(base)).flatten();
-    }
+    let args = match args {
+        [base @ .., "--mail-tools"] if base.len() == 7 && matches!(base[1], "deliver" | "handoff-approve") => base,
+        [_, "handoff-approve", ..] => return None,
+        _ => args,
+    };
     match args {
         [
             "bots",
@@ -186,7 +186,7 @@ fn selected<'a>(args: &[&'a str]) -> Option<(&'a str, &'a str)> {
             "openai",
             "--model",
             model,
-        ] if matches!(*action, "send" | "resume" | "kickoff" | "deliver" | "memory-run" | "room-run" | "schedule-run")
+        ] if matches!(*action, "send" | "resume" | "kickoff" | "deliver" | "memory-run" | "room-run" | "schedule-run" | "schedule-approve" | "handoff-approve")
             && !model.is_empty()
             && !model.starts_with('-')
             && !model.chars().any(char::is_control) =>
@@ -201,6 +201,40 @@ fn provider() -> Option<OpenAi> {
     let args = args()?;
     let (_, model) = selected(&args.iter().map(String::as_str).collect::<Vec<_>>())?;
     owner::openai(model)
+}
+
+/// A grant belongs to a running managed owner. Never autostart a replacement
+/// while looking up the roster or transmitting the provider bootstrap.
+fn managed() -> Result<(owner::Client, Value), &'static str> {
+    let root = agent_dir().ok_or(owner::DOWN)?;
+    let helper = waing_bots_wire::native::sibling("waing-bots-host").map_err(|_| owner::DOWN)?;
+    let result = std::process::Command::new(helper).env_clear().arg("service-status").arg(root)
+        .stdin(std::process::Stdio::null()).output().map_err(|_| owner::DOWN)?;
+    if !result.status.success() { return Err(owner::DOWN); }
+    let status: Value = serde_json::from_slice(&result.stdout).map_err(|_| owner::BAD)?;
+    if !owner::id(&status["instance"]) || status["ready"] != true { return Err(owner::DOWN); }
+    let mut client = owner::Client { instance:status["instance"].as_str().map(str::to_owned), ..Default::default() };
+    let (_, view) = owner::first_page(&mut client)?;
+    if view["host"]["instance"] != status["instance"] { return Err("stale_revision"); }
+    Ok((client, view))
+}
+
+fn handoff() -> Result<Value, &'static str> {
+    let input = owner::input().ok_or("invalid_request")?;
+    if input.as_object().is_none_or(|m| m.len() != 4)
+        || !["botId", "sessionId", "messageId", "itemId"].iter().all(|k| owner::id(&input[*k])) {
+        return Err("invalid_request");
+    }
+    let (mut client, view) = managed()?;
+    let q = json!({"panel":"handoff-approve", "instance":view["host"]["instance"],
+        "roster":view["roster_id"], "bot":input["botId"], "session":input["sessionId"],
+        "message_id":input["messageId"], "item":input["itemId"]});
+    let provider = provider().ok_or("provider_required")?;
+    let data = client.panel_with(&q, Some(provider))?;
+    if data != json!({"message_id":q["message_id"],"delivery":"reserved"}) {
+        return Err(owner::BAD);
+    }
+    Ok(data)
 }
 
 fn bot_panel(bot: &str, panel: &str) -> Result<Value, &'static str> {
@@ -337,6 +371,7 @@ fn run(args: &[&str]) -> Exit {
         ["bots", "work"] => message(work::run()),
         ["bots", "memory"] => message(memory::run()),
         ["bots", "schedules"] => message(schedules::run()),
+        ["bots", "schedule-revoke"] => message(schedules::grant(false)),
         ["bots", "telegram"] => message(telegram::run()),
         ["bots", "lark"] => message(lark::run()),
         ["bots", "slack"] => message(slack::run()),
@@ -363,6 +398,8 @@ fn run(args: &[&str]) -> Exit {
                 .and_then(|(action, _)| match action {
                     "memory-run"=>memory::manual(),
                     "schedule-run"=>schedules::execute(),
+                    "schedule-approve"=>schedules::grant(true),
+                    "handoff-approve"=>handoff(),
                     _=>turn(action,args.last()==Some(&"--mail-tools")),
                 }),
         ),

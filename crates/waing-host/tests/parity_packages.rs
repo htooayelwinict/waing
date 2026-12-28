@@ -1317,7 +1317,7 @@ mod pyproject {
     fn valid(version: &str) -> String {
         format!(
             "[project]\nname = \"py-demo\"\nversion = \"{version}\"\n\n\
-             [tool.waing]\nprompts = [\"prompts\"]\n\n[tool.waing]\nprompts = \"other\"\n"
+             [tool.waing]\nprompts = [\"prompts\"]\n\n[tool.other]\nprompts = \"other\"\n"
         )
     }
     fn state(lab: &Lab) -> (Vec<u8>, Vec<String>, Vec<String>) {
@@ -1353,7 +1353,7 @@ mod pyproject {
         assert_eq!(
             files,
             ["prompts.md"],
-            "tool.waing wins over tool.waing"
+            "Only tool.waing declares Waing resources"
         );
         assert!(
             s.inventory(Global).unwrap()[0]

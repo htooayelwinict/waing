@@ -6,8 +6,7 @@ use super::{
     pyjson::{self, Json},
     store::{
         Caller, Result, Row, Store, TaskSpec, authorize, closed, column, conflict, denied, encode,
-        existing_request, new_id, owned, query, require_text, save_request, sequence, text,
-        value,
+        existing_request, new_id, owned, query, require_text, save_request, sequence, text, value,
     },
 };
 
@@ -87,8 +86,21 @@ impl Store {
         spec: &TaskSpec,
         request_id: Option<&str>,
     ) -> Result<i64> {
+        self.revise_at(caller, task_id, spec, request_id, None)
+    }
+    pub(super) fn revise_at(
+        &self,
+        caller: &Caller,
+        task_id: &str,
+        spec: &TaskSpec,
+        request_id: Option<&str>,
+        expected: Option<i64>,
+    ) -> Result<i64> {
         let data = spec.data()?;
-        let payload = Json::map([("task_id", Json::text(task_id)), ("spec", data.clone())]);
+        let mut payload = Json::map([("task_id", Json::text(task_id)), ("spec", data.clone())]);
+        if let (Some(revision), Json::Map(map)) = (expected, &mut payload) {
+            pyjson::set(map, "revision", Json::int(revision));
+        }
         self.transaction(|db| {
             let run = authorize(db, caller)?;
             if let Some(request) = request_id
@@ -142,9 +154,13 @@ impl Store {
                 )?;
             }
             let before = number(&task, "revision")?;
+            if expected.is_some_and(|r|r!=before){return Err(conflict("stale_task_revision"))}
             let revision = before
                 .checked_add(1)
                 .ok_or_else(|| value("record_unavailable"))?;
+            // Native revisions explicitly refresh dependencies at the next
+            // reservation. A legacy correction keeps its original inputs.
+            if expected.is_none() {
             // A correction keeps the inputs the worker actually received;
             // reserving still checks each accepted dependency revision.
             db.execute(
@@ -152,6 +168,9 @@ impl Store {
                  FROM task_dependency_inputs WHERE task_id=? AND revision=?",
                 params![revision, task_id, before],
             )?;
+            } else if any(db,"SELECT 1 FROM workspace_leases WHERE run_id=? AND kind='integration'", &[&caller.run_id])? {
+                return Err(conflict("integration_active"))
+            }
             db.execute(
                 "UPDATE tasks SET spec=?,revision=?,state='pending',active_attempt_id=NULL,\
                  accepted_report_id=NULL,output_digest=NULL WHERE id=?",
@@ -181,8 +200,36 @@ impl Store {
         worker_id: &str,
         request_id: &str,
     ) -> Result<Reservation> {
+        self.reserve_target(caller, task_id, worker_id, request_id, None, None, false)
+    }
+
+    pub(super) fn reserve_target(
+        &self,
+        caller: &Caller,
+        task_id: &str,
+        worker_id: &str,
+        request_id: &str,
+        workspace: Option<&str>,
+        launch: Option<&serde_json::Value>,
+        reuse: bool,
+    ) -> Result<Reservation> {
         require_text(request_id, 4096)?;
-        let payload = Json::map([("task", Json::text(task_id)), ("worker", Json::text(worker_id))]);
+        let binding = if let Some(path) = workspace {
+            ("workspace", Json::text(path))
+        } else {
+            ("worker", Json::text(worker_id))
+        };
+        let mut payload = Json::map([("task", Json::text(task_id)), binding]);
+        if let (Some(launch), Json::Map(map)) = (launch, &mut payload) {
+            pyjson::set(
+                map,
+                "launch_digest",
+                Json::text(&super::store::digest(&launch.to_string())),
+            );
+        }
+        if reuse && let Json::Map(map) = &mut payload {
+            pyjson::set(map, "worker", Json::text(worker_id));
+        }
         self.transaction(|db| {
             let run = authorize(db, caller)?;
             if let Some(prior) = existing_request(db, &caller.run_id, request_id, "reserve", &payload)? {
@@ -203,7 +250,35 @@ impl Store {
                 return Err(denied("run_not_running"));
             }
             let task = owned(db, "task", task_id, &caller.run_id)?;
+            if let Some(expected) = launch.and_then(|v|v["revision"].as_i64())
+                && expected != number(&task,"revision")? {
+                return Err(conflict("stale_task_revision"));
+            }
+            if let Some(root)=workspace {
+                if reuse {
+                    let prior=owned(db,"worker",worker_id,&caller.run_id)?;
+                    if text(&prior,"workspace")!=root||text(&prior,"disposition")!="retained"
+                        ||number(&prior,"shutdown_confirmed")?!=1||!any(db,"SELECT 1 FROM attempts WHERE worker_id=? AND task_id=? AND task_revision<?",&[&worker_id,&task_id,&number(&task,"revision")?])?
+                        ||any(db,"SELECT 1 FROM attempts WHERE worker_id=? AND task_revision>=?",&[&worker_id,&number(&task,"revision")?])? {
+                        return Err(conflict("worker_not_reusable"))
+                    }
+                    db.execute("UPDATE workers SET disposition=NULL,shutdown_confirmed=0 WHERE id=?",[worker_id])?;
+                }else{
+                db.execute("INSERT INTO workers(id,run_id,workspace,created_sequence) VALUES (?,?,?,?)", params![worker_id,caller.run_id,root,sequence(db)?])?;
+                }
+                for dep in dependencies(&task)? {
+                    let prior=owned(db,"task",&dep,&caller.run_id)?;
+                    if text(&prior,"state")!="succeeded"{return Err(conflict("dependencies_pending"))}
+                    db.execute("INSERT OR IGNORE INTO task_dependency_inputs VALUES (?,?,?,?,?,?)",params![task_id,number(&task,"revision")?,dep,number(&prior,"revision")?,text(&prior,"accepted_report_id"),text(&prior,"output_digest")])?;
+                }
+            }
+            if let (Some(root), Some(launch)) = (workspace, launch) {
+                let identity = super::workers::pin_workspace(root, launch)?;
+                db.execute("UPDATE workers SET identity=? WHERE id=?", params![identity.to_string(),worker_id])?;
+            }
             let worker = owned(db, "worker", worker_id, &caller.run_id)?;
+            #[cfg(unix)]
+            super::gates::guard(db, &run, &task)?;
             check_reservation(db, &run, &task, &worker)?;
             let changing = role(&task)? == "worker";
             let made = Reservation {
@@ -262,42 +337,55 @@ impl Store {
         require_text(batch_id, 4096)?;
         self.transaction(|db| {
             let run = authorize(db, caller)?;
-            let prior = query(
-                db,
-                "SELECT id FROM wakes WHERE run_id=? AND batch_id=?",
-                &[&caller.run_id, &batch_id],
-            )?;
-            if let Some(prior) = prior.first() {
-                return Ok(text(prior, "id").to_owned());
-            }
-            if !matches!(
-                text(&run, "state"),
-                "running" | "waiting_workers" | "waiting_user"
-            ) {
-                return Err(denied("run_not_running"));
-            }
-            if number(&run, "wake_count")? >= limit(&run, "max_parent_wakes")? {
-                return Err(conflict("wake_limit"));
-            }
-            let id = new_id("wake")?;
-            db.execute(
-                "INSERT INTO wakes(id,run_id,batch_id) VALUES (?,?,?)",
-                params![id, caller.run_id, batch_id],
-            )?;
-            db.execute(
-                "UPDATE runs SET wake_count=wake_count+1 WHERE id=?",
-                [&caller.run_id],
-            )?;
-            Ok(id)
+            admit_wake(db, caller, &run, batch_id)
         })
     }
+}
+
+pub(super) fn admit_wake(
+    db: &Connection,
+    caller: &Caller,
+    run: &Row,
+    batch_id: &str,
+) -> Result<String> {
+    let prior = query(
+        db,
+        "SELECT id FROM wakes WHERE run_id=? AND batch_id=?",
+        &[&caller.run_id, &batch_id],
+    )?;
+    if let Some(prior) = prior.first() {
+        return Ok(text(prior, "id").to_owned());
+    }
+    if !matches!(
+        text(&run, "state"),
+        "running" | "waiting_workers" | "waiting_user"
+    ) {
+        return Err(denied("run_not_running"));
+    }
+    if number(run, "wake_count")? >= limit(run, "max_parent_wakes")? {
+        return Err(conflict("wake_limit"));
+    }
+    let id = new_id("wake")?;
+    db.execute(
+        "INSERT INTO wakes(id,run_id,batch_id) VALUES (?,?,?)",
+        params![id, caller.run_id, batch_id],
+    )?;
+    db.execute(
+        "UPDATE runs SET wake_count=wake_count+1 WHERE id=?",
+        [&caller.run_id],
+    )?;
+    Ok(id)
 }
 
 /// The reference's `_check_reservation`, in its order (`store.py:182`).
 fn check_reservation(db: &Connection, run: &Row, task: &Row, worker: &Row) -> Result<()> {
     let (run_id, task_id, worker_id) = (text(run, "id"), text(task, "id"), text(worker, "id"));
     let workspace = text(worker, "workspace");
-    if any(db, "SELECT 1 FROM workspace_leases WHERE workspace=?", &[&workspace])? {
+    if any(
+        db,
+        "SELECT 1 FROM workspace_leases WHERE workspace=?",
+        &[&workspace],
+    )? {
         return Err(conflict("workspace_review_active"));
     }
     // A worker's session keeps the folder and the input of its first task.
@@ -343,12 +431,9 @@ fn check_reservation(db: &Connection, run: &Row, task: &Row, worker: &Row) -> Re
             &[&task_id, &number(task, "revision")?, &dependency],
         )?;
         let same = binding.first().is_some_and(|bound| {
-            column(bound, "dependency_revision")
-                == column(&accepted, "revision")
-                && column(bound, "report_id")
-                    == column(&accepted, "accepted_report_id")
-                && column(bound, "output_digest")
-                    == column(&accepted, "output_digest")
+            column(bound, "dependency_revision") == column(&accepted, "revision")
+                && column(bound, "report_id") == column(&accepted, "accepted_report_id")
+                && column(bound, "output_digest") == column(&accepted, "output_digest")
         });
         if !same {
             return Err(conflict("dependency_changed"));

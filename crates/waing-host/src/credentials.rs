@@ -13,6 +13,7 @@ mod codec;
 mod flows;
 mod net;
 mod oauth;
+pub use storage::agent_dir;
 mod storage;
 pub use flows::enterprise_host;
 pub use net::{

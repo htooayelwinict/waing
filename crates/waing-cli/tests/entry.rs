@@ -246,3 +246,11 @@ fn personal_help_uses_the_installed_client_name() {
     assert!(help.contains("waing-bots bots create"));
     assert!(!help.contains("  waing bots "));
 }
+
+#[test]
+fn a_bare_pipe_cannot_grant_provider_access() {
+    let out = run(&[]);
+    assert!(!out.status.success());
+    assert!(out.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("--offline --tools echo"));
+}

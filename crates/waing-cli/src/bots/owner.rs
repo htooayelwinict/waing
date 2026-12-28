@@ -1,6 +1,6 @@
 //! Local owner client. The sibling helper verifies the socket and profile before sending.
 use super::{Bots, Exit, launch_binding, provider};
-use bots_wire::{Actor, Command as Wire, MAX_BODY};
+use waing_bots_wire::{Actor, Command as Wire, MAX_BODY};
 use serde::{
     Deserialize, Deserializer,
     de::{self, MapAccess, SeqAccess, Visitor},
@@ -145,7 +145,7 @@ fn validated(w: &Wire, reply: &Value) -> Option<(u64, Value)> {
         return None;
     }
     let q = &w.request;
-    use bots_wire::Action::*;
+    use waing_bots_wire::Action::*;
     let v = view.as_object()?;
     let ok =
         if q.action() == &List {
@@ -194,7 +194,7 @@ fn wire(body: &Value) -> Result<(Wire, Vec<u8>), &'static str> {
     }
     let mut frame = (bytes.len() as u32).to_be_bytes().to_vec();
     frame.extend(bytes);
-    let request = bots_wire::decode(&frame).map_err(|_| "invalid_request")?;
+    let request = waing_bots_wire::decode(&frame).map_err(|_| "invalid_request")?;
     let actor = Actor {
         bot: request.target().into(),
         grant_revision: 0,
@@ -321,20 +321,24 @@ impl Client {
     }
 
     pub(super) fn panel(&mut self, q: &Value) -> Result<Value, &'static str> {
+        let needs_provider = matches!(q["panel"].as_str(), Some("send" | "resume" | "detail" | "kickoff" | "deliver" | "memory-run" | "room-run" | "schedule-run"));
+        let client = if needs_provider {
+            Some(provider().ok_or("provider_required")?)
+        } else {
+            None
+        };
+        self.panel_with(q, client)
+    }
+
+    pub(super) fn panel_with(&mut self, q: &Value, provider: Option<waing_host::openai::OpenAi>) -> Result<Value, &'static str> {
         if !id(&q["roster"]) || self.roster.as_deref() != q["roster"].as_str() {
             return Err("stale_revision");
         }
-        let bytes = bots_wire::canonical(q).into_bytes();
+        let bytes = waing_bots_wire::canonical(q).into_bytes();
         if bytes.len() > MAX_BODY {
             return Err("frame_too_large");
         }
         let mut frame = vec![];
-        let provider = matches!(q["panel"].as_str(), Some("send" | "resume" | "detail" | "kickoff" | "deliver" | "memory-run" | "room-run" | "schedule-run"))
-            .then(provider)
-            .flatten();
-        if matches!(q["panel"].as_str(), Some("send" | "resume" | "kickoff" | "deliver" | "memory-run" | "room-run" | "schedule-run")) && provider.is_none() {
-            return Err("provider_required");
-        }
         if let Some(client) = &provider {
             client.bootstrap(&mut frame).map_err(|_| DOWN)?;
         }
@@ -351,9 +355,7 @@ impl Client {
     }
 
     fn transport(&mut self, frame: &[u8], provider: bool, panel: bool) -> Result<Value, &'static str> {
-        let bin = std::env::current_exe()
-            .map_err(|_| DOWN)?
-            .with_file_name("waing-bots-host");
+        let bin = waing_bots_wire::native::sibling("waing-bots-host").map_err(|_| DOWN)?;
         let root = crate::agent_dir().ok_or(DOWN)?;
         let limit = Instant::now() + Duration::from_secs(5);
         let mut started = Started::default();
@@ -728,7 +730,14 @@ pub(super) fn openai(model: &str) -> Option<waing_host::openai::OpenAi> {
     use waing_host::openai::OpenAi;
     let client = match std::env::var_os("WAING_TEST_LOOPBACK_PORT") {
         Some(port) => OpenAi::loopback(model, port.to_str()?.parse().ok()?).ok()?,
-        None => OpenAi::new(model, &std::env::var("OPENAI_API_KEY").ok()?).ok()?,
+        None => {
+            let home = std::env::var_os("HOME").filter(|h| !h.is_empty())?;
+            let agent = crate::agent_dir()?;
+            let store = waing_host::credentials::Store::at_agent(std::path::Path::new(&home), &agent);
+            let fallback = std::env::var("OPENAI_API_KEY").ok();
+            let grant = store.openai(None, fallback.as_deref()).ok()?;
+            OpenAi::new(model, grant.secret()?.expose()).ok()?
+        }
     };
     Some(client.with_max_retries(0))
 }

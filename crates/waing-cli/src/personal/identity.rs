@@ -1,6 +1,6 @@
 //! Local profile operations, with bounded transfer of the original avatar bytes.
 use super::owner;
-use bots_wire::{PANEL_CHUNK,AVATAR_BASE64_LIMIT};
+use waing_bots_wire::{PANEL_CHUNK,AVATAR_BASE64_LIMIT};
 use serde_json::{Value,json};
 
 fn exact(value: &Value, keys: &[&str]) -> bool {

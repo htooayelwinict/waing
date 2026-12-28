@@ -131,7 +131,7 @@ fn bounded(text: String) -> String {
         envelope["previewToken"] = token.clone();
     }
     // tool.py:561: the envelope is written with sorted keys.
-    bots_wire::canonical(&envelope)
+    waing_bots_wire::canonical(&envelope)
 }
 
 #[cfg(test)]
@@ -145,7 +145,7 @@ mod tests {
         let whole = json!({"diff": diff, "previewToken": "lsp-preview-0"}).to_string();
         let text = bounded(whole.clone());
         let cut: Value = serde_json::from_str(&text).unwrap();
-        assert!(text == bots_wire::canonical(&cut), "the envelope must have sorted keys");
+        assert!(text == waing_bots_wire::canonical(&cut), "the envelope must have sorted keys");
         assert_eq!(cut["truncated"], true);
         assert_eq!(cut["totalBytes"], whole.len());
         assert_eq!(cut["preview"].as_str().unwrap().len(), language::MAX_INLINE);

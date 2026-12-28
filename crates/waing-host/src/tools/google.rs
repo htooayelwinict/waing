@@ -71,6 +71,8 @@ impl Session {
                     .and_then(|grant| adapter.run_cancellable(grant, ctx.abort));
                 match result {
                     Ok(value) => ToolResult::Success { text: value.to_string(), terminate: false },
+                    Err(waing_code::google::Error::Revoked) if action == "google.gmail.search" =>
+                        ToolResult::Error("session_unavailable".into()),
                     Err(_) => ToolResult::Error(
                         "Workspace result unavailable. Check the account before repeating an action.".into()
                     ),

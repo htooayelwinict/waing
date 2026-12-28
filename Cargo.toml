@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/waing-cli", "crates/bots-wire", "crates/bots-host", "crates/waing-host", "crates/waing-ai", "crates/waing-core", "crates/waing-code", "crates/waing-connectors", "crates/waing-extensions", "crates/bots-transport"]
+members = ["crates/waing-cli", "crates/waing-bots-wire", "crates/waing-bots-host", "crates/waing-host", "crates/waing-ai", "crates/waing-core", "crates/waing-code", "crates/waing-connectors", "crates/waing-extensions", "crates/waing-bots-transport"]
 resolver = "3"
 
 # Private IPC uses the same wall-clock deadline in debug and release builds.

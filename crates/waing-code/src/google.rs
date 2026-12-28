@@ -90,7 +90,10 @@ impl<W: Workspace> Adapter<W> {
         }
         let accepted = waing_connectors::google::services::describe(action)
             .is_some_and(|spec| spec.accepts(&params));
-        if !accepted || !self.workspace.permits_action(account, action) { return Err(Error::Invalid); }
+        if !accepted { return Err(Error::Invalid); }
+        if !self.workspace.permits_action(account, action) {
+            return Err(if action == "google.gmail.search" { Error::Revoked } else { Error::Invalid });
+        }
         Ok(Approval {
             action: action.to_owned(),
             account: account.to_owned(),
@@ -113,6 +116,12 @@ impl<W: Workspace> Adapter<W> {
         let bound = Bound { workspace: &self.workspace, adapter: self, approval: &approval, abort };
         if !bound.live() { return Err(Error::Revoked); }
         let result = google::run(&bound, &approval.account, &approval.action, &approval.params);
+        // A scoped inbox lease can end while the connector assembles a page.
+        if approval.action == "google.gmail.search"
+            && !bound.permits_action(&approval.account, &approval.action)
+        {
+            return Err(Error::Revoked);
+        }
         if !bound.live() { return Err(Error::Revoked); }
         result.map_err(Error::Service)
     }

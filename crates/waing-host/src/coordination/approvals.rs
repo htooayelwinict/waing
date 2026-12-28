@@ -128,33 +128,36 @@ impl Store {
         if !matches!(scope, "once" | "task" | "deny") {
             return Err(value("invalid_approval_scope"));
         }
-        let decision = encode(&Json::map([
-            ("scope", Json::text(scope)),
-            ("user_input_id", Json::text(input)),
-        ]))?;
-        self.transaction(|db| {
-            let row = get_row(db, "approval", id)?;
-            if text(&row, "decision") == decision {
-                return Ok(());
-            }
-            if text(&row, "state") != "pending" {
-                return Err(conflict("approval_already_decided"));
-            }
-            db.execute(
-                "UPDATE approvals SET state=?,decision=? WHERE id=?",
-                params![
-                    if scope == "deny" {
-                        "denied"
-                    } else {
-                        "approved"
-                    },
-                    decision,
-                    id
-                ],
-            )?;
-            Ok(())
-        })
+        self.transaction(|db| decide(db, id, scope, input))
     }
+}
+
+pub(super) fn decide(db: &Connection, id: &str, scope: &str, input: &str) -> Result<()> {
+    let decision = encode(&Json::map([
+        ("scope", Json::text(scope)),
+        ("user_input_id", Json::text(input)),
+    ]))?;
+
+    let row = get_row(db, "approval", id)?;
+    if text(&row, "decision") == decision {
+        return Ok(());
+    }
+    if text(&row, "state") != "pending" {
+        return Err(conflict("approval_already_decided"));
+    }
+    db.execute(
+        "UPDATE approvals SET state=?,decision=? WHERE id=?",
+        params![
+            if scope == "deny" {
+                "denied"
+            } else {
+                "approved"
+            },
+            decision,
+            id
+        ],
+    )?;
+    Ok(())
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

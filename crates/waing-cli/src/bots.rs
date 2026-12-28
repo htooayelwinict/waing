@@ -1,12 +1,14 @@
 //! Interactive controls for the standard CLI. The personal build uses the
 //! same framed owner protocol with a separate entry point and launch policy.
-use bots_wire::MAX_BODY;
+use waing_bots_wire::MAX_BODY;
 use serde_json::{Value, json};
 use std::io::Read;
 mod owner;
+pub(crate) mod interactive;
 pub(crate) mod orchestration;
 use owner::{BAD, DOWN, Client, Unique, id, list, request, send};
 pub(crate) use owner::{nonce, run};
+pub(crate) fn valid_id(value: &Value) -> bool { owner::id(value) }
 const STANDARD_CLIENT: bool = true;
 use waing_host::{
     cli::{Bots, Exit},

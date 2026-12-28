@@ -1,24 +1,13 @@
-//! Coordination of supervised workers. **Parked** by owner decision (19
-//! December 2026, gate 26.15 deferred): orchestration belongs to the
-//! application, and the SDK core keeps sub-agent spawn (`delegation`).
-//!
-//! The modules below are the reference's coordination store on its
-//! `state.sqlite3`, compiled and tested, and nothing calls them except the
-//! read-only `waing coordination status` and `peek`. No tool is offered
-//! to a model from here. Switching it on means porting the reference's
-//! parent tools (`coordination_runtime/tools.py`) over this store and
-//! registering them as one more application feature in
-//! `waing-cli/src/features.rs`; `.superpowers/handover/coordination-parked.md`
-//! lists what is merged, what is not ported and where to resume.
-//!
-//! The rest of this file is an older model (known issue WP10b-14, Class 3):
-//! synthetic, one-assignment runs with a logical clock starting at zero, on
-//! tables of its own that the application cannot store or read. Only the
-//! trusted host may supply identities, canonical workspace keys, request and
-//! output digests, lock ownership and shutdown evidence. A launch is an
-//! instruction returned after commit; never replay it on reopen. Worker
-//! epoch one denotes the only host attempt in this model. It is deleted,
-//! with `tests/coordination.rs`, when the tools are served by the store.
+//! Durable supervision uses the coordination store. The older logical-clock
+//! model below remains available to existing embedded callers.
+#[cfg(unix)]
+pub(crate) mod gates;
+#[cfg(unix)]
+#[path = "orchestration/native.rs"]
+pub(crate) mod native;
+#[cfg(unix)]
+#[path = "orchestration/workers.rs"]
+pub(crate) mod workers;
 pub mod approvals;
 pub mod messages;
 pub mod outputs;

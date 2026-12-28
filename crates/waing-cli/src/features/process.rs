@@ -605,13 +605,25 @@ mod tests {
             )
             .unwrap();
         let details = details.unwrap();
+        assert_eq!(details["sessionId"], id);
+        assert_eq!(details["nextCursor"], 8);
+        assert!(written.starts_with("got snow\n\nProcess "), "{written}");
+        // Output can become readable before the worker observes the exit.
+        // A write reports the current state. Wait from its actual cursor.
+        let details = if details["status"] == "exited" {
+            details
+        } else {
+            assert!(matches!(details["status"].as_str(), Some("running" | "draining")));
+            assert!(written.contains(&wait(id, 8)));
+            jobs.control("app", &json!({"action":"wait","cursor":details["nextCursor"],
+                "session_id":id,"wait_time_ms":5000}), &run, |_| None).unwrap().1.unwrap()
+        };
         assert_eq!(details["status"], "exited");
         assert_eq!(details["sessionId"], id);
         assert_eq!(details["nextCursor"], 8);
         assert_eq!(details["outputSize"], 8);
         assert_eq!(details["exitCode"], 0);
         assert_eq!(details["durableOutput"], false);
-        assert!(written.starts_with("got snow\n\nProcess "), "{written}");
         let expected =
             format!("got snow\n\nProcess {id} exited with code 0; next cursor 8, output size 8.");
         assert_eq!(

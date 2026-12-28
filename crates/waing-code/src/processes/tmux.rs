@@ -664,7 +664,7 @@ impl TmuxSession {
         Ok(())
     }
 
-    /// On Linux with tmux 3.3a, PTY EOF before SIGCHLD can leave a dead
+    /// On Linux with tmux 3.3a or 3.4, PTY EOF before SIGCHLD can leave a dead
     /// pane with no status or signal, even in later list-panes replies.
     /// Have the server hold a slave descriptor until it reaps the leader.
     /// The holder is a tmux job outside the pane's process group, so even a
@@ -680,9 +680,12 @@ impl TmuxSession {
             &self.record.pane,
             "#{version} #{socket_path}",
         ])?;
-        let Some(socket) = reply.stdout.trim_end_matches('\n').strip_prefix("3.3a ") else {
+        let Some((version, socket)) = reply.stdout.trim_end_matches('\n').split_once(' ') else {
             return Ok(None);
         };
+        if !matches!(version, "3.3a" | "3.4") {
+            return Ok(None);
+        }
         let socket = plain_path(Path::new(socket)).ok_or(TmuxError::Invalid)?;
         let program = plain_path(&self.tmux.program).ok_or(TmuxError::Invalid)?;
         let channel = random_hex()?;

@@ -81,3 +81,48 @@ fn modify(api: &dyn Workspace, account: &str, p: &Value) -> Result<Value> {
     let refs = targets.iter().map(|(kind,key)| format!("gmail:{kind}:{key}")).collect::<Vec<_>>();
     Ok(json!({"account":account,"refs":refs,"added":add,"removed":remove,"created":created}))
 }
+
+#[cfg(test)]
+mod immutable_tests {
+    use super::*;
+    struct Capture(std::sync::Mutex<Vec<String>>);
+    impl Workspace for Capture {
+        fn request(&self,_:&'static str,method:&'static str,path:&str,body:Option<&Value>)->Result<Value>{
+            self.0.lock().unwrap().push(path.into());
+            if method!="POST" || !path.ends_with("/messages/send") || body.unwrap()["raw"]!="Zm9v"{
+                return Err(Error::Denied);
+            }
+            Ok(json!({"id":"m1","threadId":"t1"}))
+        }
+    }
+    #[test]
+    fn approved_reply_submits_immutable_bytes(){
+        let capture=Capture(Default::default());
+        let payload=json!({"raw":"Zm9v","threadId":"t1"});
+        let result=ExactReply{account:"owner@example.org".into(),payload}.submit(&capture,&||true);
+        assert!(result.is_ok());
+        assert_eq!(capture.0.into_inner().unwrap(),["/gmail/v1/users/me/messages/send"]);
+    }
+}
+
+/// Immutable local MIME. No API call is made until an owner has consumed
+/// a separate decision and explicitly submits this value.
+pub struct ExactReply {
+    account:String,
+    payload:Value,
+}
+impl ExactReply {
+    pub fn prepare(account:&str,thread:&str,fields:&Value)->Result<Self>{
+        if !id(thread) || !account.contains('@') || account.len()>320 || account.chars().any(char::is_whitespace){
+            return Err(Error::Invalid)
+        }
+        Ok(Self{account:account.into(),payload:json!({"threadId":thread,"raw":message::exact_raw(fields)?})})
+    }
+    pub fn payload(&self)->&Value{&self.payload}
+    pub fn submit(self,api:&dyn Workspace,current:&dyn Fn()->bool)->Result<String>{
+        if !api.permits_action(&self.account,"google.gmail.send")||!current(){return Err(Error::Denied)}
+        let sent=api.request_checked("gmail","POST","/gmail/v1/users/me/messages/send",Some(&self.payload),current)?;
+        if sent["threadId"]!=self.payload["threadId"]{return Err(Error::Malformed)}
+        sent["id"].as_str().filter(|s|id(s)).map(String::from).ok_or(Error::Malformed)
+    }
+}

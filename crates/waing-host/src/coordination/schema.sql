@@ -123,3 +123,28 @@ CREATE TABLE IF NOT EXISTS sequences (id INTEGER PRIMARY KEY AUTOINCREMENT);
 CREATE INDEX IF NOT EXISTS owned_runs ON runs(owner_session_id,created_sequence);
 CREATE INDEX IF NOT EXISTS owned_workers ON workers(run_id,created_sequence);
 CREATE INDEX IF NOT EXISTS recipient_deliveries ON deliveries(recipient_id,created_sequence);
+
+-- foreground supervision
+CREATE TABLE IF NOT EXISTS supervision_meta (
+ version INTEGER PRIMARY KEY CHECK(version=1)
+);
+INSERT OR IGNORE INTO supervision_meta VALUES(1);
+CREATE TABLE IF NOT EXISTS task_gates (
+ id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id),
+ task_id TEXT NOT NULL REFERENCES tasks(id), revision INTEGER NOT NULL,
+ reason TEXT NOT NULL, opened_by TEXT NOT NULL, created_sequence INTEGER NOT NULL,
+ resolution TEXT, resolved_by TEXT, resolved_sequence INTEGER
+);
+CREATE INDEX IF NOT EXISTS task_blockers ON task_gates(task_id,revision,resolution);
+CREATE TABLE IF NOT EXISTS native_sessions (
+ attempt_id TEXT PRIMARY KEY REFERENCES attempts(id), owner_epoch INTEGER NOT NULL,
+ started INTEGER NOT NULL, elapsed INTEGER NOT NULL DEFAULT 0, delivery_id TEXT NOT NULL UNIQUE,
+ state TEXT NOT NULL, last_event INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS run_selection (
+ principal TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id)
+);
+CREATE TABLE IF NOT EXISTS supervision_notes (
+ run_id TEXT NOT NULL, task_id TEXT NOT NULL, revision INTEGER NOT NULL,
+ body TEXT NOT NULL, created_sequence INTEGER PRIMARY KEY
+);

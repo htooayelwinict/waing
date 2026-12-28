@@ -42,6 +42,8 @@ impl Install {
             fs::copy(&src, home.join("bin").join(name))
                 .unwrap_or_else(|e| panic!("install {src:?}: {e}"));
         }
+        #[cfg(feature = "bots-only")]
+        fs::copy(env!("CARGO_BIN_EXE_waing-bots"), home.join("bin/waing-bots")).unwrap();
         let provider = TcpListener::bind("127.0.0.1:0").unwrap();
         provider.set_nonblocking(true).unwrap();
         Self {
@@ -52,7 +54,11 @@ impl Install {
     }
 
     fn command(&self) -> Command {
-        let mut cmd = Command::new(self.home.join("bin/waing"));
+        self.command_for("waing")
+    }
+
+    fn command_for(&self, name: &str) -> Command {
+        let mut cmd = Command::new(self.home.join("bin").join(name));
         cmd.current_dir(&self.home)
             .env_clear()
             .env("HOME", &self.home)
@@ -103,6 +109,13 @@ impl Install {
     // Accept exactly one request at the point where a send is expected. Leave
     // the listener open between turns so even a late duplicate is observable.
     fn answer(&self, app: &App, reply: &str) -> Value {
+        self.respond(Some(app), &[
+            json!({"type":"response.output_text.delta","delta":reply}),
+            json!({"type":"response.completed","response":{"id":format!("resp_{reply}"),"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":reply}]}]}}),
+        ])["input"].clone()
+    }
+
+    fn respond(&self, app: Option<&App>, frames: &[Value]) -> Value {
         let deadline = Instant::now() + WAIT;
         let mut stream = loop {
             match self.provider.accept() {
@@ -111,7 +124,7 @@ impl Install {
                     assert!(
                         Instant::now() < deadline,
                         "no provider request: {}",
-                        app.text()
+                        app.map(App::text).unwrap_or_default()
                     );
                     sleep(Duration::from_millis(20));
                 }
@@ -139,13 +152,10 @@ impl Install {
             "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\n"
         )
         .unwrap();
-        for frame in [
-            json!({"type":"response.output_text.delta","delta":reply}),
-            json!({"type":"response.completed","response":{"id":format!("resp_{reply}"),"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":reply}]}]}}),
-        ] {
+        for frame in frames {
             write!(stream, "data: {frame}\n\n").unwrap();
         }
-        body["input"].clone()
+        body
     }
 
     fn no_request(&self) {
@@ -163,7 +173,7 @@ impl Install {
         let _ = Command::new("/usr/bin/pkill")
             .args([
                 "-f",
-                &format!("^{prefix}/bin/(waing-bots-host serve(-app)?|waing-runner) "),
+                &format!("^{prefix}/bin/(waing-bots-host serve(-app|-managed)?|waing-runner) "),
             ])
             .status();
     }
@@ -327,7 +337,11 @@ struct App {
 }
 
 impl App {
-    fn start(mut cmd: Command) -> Self {
+    fn start(cmd: Command) -> Self {
+        Self::start_until(cmd, "waing>")
+    }
+
+    fn start_until(mut cmd: Command, expected: &str) -> Self {
         let (mut master, mut slave) = (-1, -1);
         let mut size = libc::winsize {
             ws_row: 30,
@@ -367,7 +381,7 @@ impl App {
             master,
             seen,
         };
-        app.wait("waing>");
+        app.wait(expected);
         app
     }
 
@@ -786,3 +800,136 @@ mod item_controls;
 #[cfg(test)]
 #[path = "../../../tests/support/socket_scratch.rs"]
 mod socket_scratch;
+
+#[test]
+fn bare_terminal_requires_explicit_setup_and_starts_offline_chat() {
+    let install = Install::new();
+    let mut app = App::start_until(install.command(), "Choose a session");
+    app.wait("Choose a session");
+    app.step("offline\r", "waing>");
+    app.step("offline first turn\r", "offline first turn");
+    app.exit();
+    install.no_request();
+
+    let mut cancelled = App::start_until(install.command(), "Choose a session");
+    cancelled.wait("Choose a session");
+    cancelled.press("cancel\r");
+    let deadline = Instant::now() + WAIT;
+    while cancelled.child.try_wait().unwrap().is_none() {
+        assert!(Instant::now() < deadline);
+        sleep(Duration::from_millis(20));
+    }
+    install.no_request();
+}
+
+#[test]
+fn named_chat_keeps_two_turns_and_never_resends_on_reopen() {
+    let install = Install::new();
+    for name in ["Atlas", "Iris"] {
+        install.cli("bots.create", json!({"name":name}));
+    }
+    let open = |name: &str| {
+        let mut command = install.command();
+        command.args(["bots", "chat", name, "--approve", "--provider", "openai", "--model", "gpt-5.4"]);
+        App::start_until(command, "Home ·")
+    };
+    let mut atlas = open("Atlas");
+    for (question, reply) in [("one", "answer-one"), ("two", "answer-two")] {
+        atlas.press(&format!("{question}\r"));
+        install.answer(&atlas, reply);
+        atlas.wait(reply);
+    }
+    atlas.exit();
+    let iris = open("Iris");
+    assert!(!iris.text().contains("answer-one"));
+    iris.exit();
+    let reopened = open("Atlas");
+    reopened.wait("answer-one");
+    reopened.wait("answer-two");
+    reopened.exit();
+    install.no_request();
+}
+
+#[cfg(feature = "bots-only")]
+#[test]
+fn a_managed_recipient_replies_once_after_the_approving_client_exits() {
+    let install = Install::new();
+    let mut host = Command::new(install.home.join("bin/waing-bots-host"))
+        .env_clear().current_dir(&install.home)
+        .arg("serve-managed").arg(install.home.join(".waing/agent"))
+        .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null())
+        .spawn().unwrap();
+    let deadline = Instant::now() + WAIT;
+    while !install.home.join(".waing/agent/bots/host.sock").exists() {
+        assert!(Instant::now() < deadline && host.try_wait().unwrap().is_none());
+        sleep(Duration::from_millis(20));
+    }
+    let run = |args: &[&str], input: Value, success: bool| {
+        let mut child = install.command_for("waing-bots").args(["bots"]).args(args)
+            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped())
+            .spawn().unwrap();
+        if !input.is_null() {
+            serde_json::to_writer(child.stdin.take().unwrap(), &input).unwrap();
+        }
+        let out = child.wait_with_output().unwrap();
+        assert_eq!(out.status.success(), success, "{args:?} {out:?}");
+        serde_json::from_slice::<Value>(&out.stdout).unwrap()
+    };
+    let call = |args: &[&str]| run(args, Value::Null, true);
+    let create = |name: &str| {
+        let bot = run(&["create"], json!({"name":name}), true)["bot"]["id"].as_str().unwrap().to_owned();
+        let session = call(&["home", &bot])["session"].clone();
+        (bot, session)
+    };
+    let (atlas, _) = create("Atlas");
+    let (iris, session) = create("Iris");
+    let item = "a".repeat(32);
+    call(&["orchestration", "item", "add", "--board", &atlas, "--operation-id", &item, "--text", "Check totals"]);
+    let transfer = call(&["orchestration", "item", "reassign", &item, "--board", &atlas, "--expected-version", "0", "--to", "bot:Iris"]);
+    let message = &transfer["handoff"]["message_id"];
+    let inbox = |bot: &str| call(&["orchestration", "inbox", "--board", bot])["messages"].clone();
+    assert_eq!(inbox(&iris)[0]["message_id"], *message);
+    let request = json!({"botId":iris,"sessionId":session,"itemId":item,"messageId":message});
+    let approve = ["handoff-approve","--approve","--provider","openai","--model","gpt-5.4","--mail-tools"];
+    run(&approve[..6], request.clone(), false);
+    let mut wrong = request.clone();
+    wrong["itemId"] = json!("b".repeat(32));
+    assert!(run(&approve, wrong, false)["error"].is_string());
+    install.no_request();
+    assert_eq!(run(&approve, request.clone(), true)["delivery"], "reserved");
+    let complete = |output: Value| json!({"type":"response.completed","response":{"status":"completed","output":[output]}});
+    let first = install.respond(None, &[complete(json!({"type":"function_call","call_id":"answer",
+        "name":"bot_mail_reply","arguments":json!({"body":"I have it"}).to_string()}))]);
+    assert!(first["tools"].as_array().unwrap().iter().any(|tool| tool["name"]=="bot_mail_reply"));
+    install.respond(None, &[complete(json!({"type":"message","content":[{"type":"output_text","text":"Handoff accepted"}]}))]);
+    let replies = inbox(&atlas);
+    assert_eq!(replies.as_array().unwrap().len(), 1);
+    assert_eq!(replies[0]["root"], *message);
+    assert_eq!(replies[0]["itemId"], item);
+    assert_eq!(replies[0]["body"], "I have it");
+    let database = rusqlite::Connection::open_with_flags(
+        install.home.join(".waing/agent/bots/bots.sqlite3"), rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+    ).unwrap();
+    let deadline = Instant::now() + WAIT;
+    loop {
+        let settled: bool = database.query_row(
+            "SELECT state='settled' AND receipt IS NOT NULL FROM bot_mail_delivery WHERE message=?",
+            [message.as_str().unwrap()], |row| row.get(0)).unwrap();
+        if settled { break; }
+        assert!(Instant::now() < deadline, "missing delivery receipt");
+        sleep(Duration::from_millis(20));
+    }
+    assert!(run(&approve, request.clone(), false)["error"].is_string());
+    install.no_request();
+    let status = Command::new(install.home.join("bin/waing-bots-host")).env_clear()
+        .arg("service-status").arg(install.home.join(".waing/agent")).output().unwrap();
+    let data: Value = serde_json::from_slice(&status.stdout).unwrap();
+    let stop = Command::new(install.home.join("bin/waing-bots-host")).env_clear()
+        .arg("service-stop").arg(install.home.join(".waing/agent"))
+        .arg(data["instance"].as_str().unwrap()).output().unwrap();
+    assert!(stop.status.success());
+    assert!(host.wait().unwrap().success());
+    let engine = install.home.join(".waing/agent/bots/engines").join(session.as_str().unwrap());
+    assert!(engine.join("sdk.sqlite3").is_file());
+    assert!(!engine.join("engine.sock").exists(), "a stopped service left a dead engine endpoint");
+}

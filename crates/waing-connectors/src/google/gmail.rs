@@ -106,6 +106,7 @@ mod reference;
 pub use message::{read, attachment};
 
 mod changes;
+pub use changes::ExactReply;
 pub(super) use changes::write;
 
 fn target(reference: &str, account: &str) -> Result<(&'static str,String)> {

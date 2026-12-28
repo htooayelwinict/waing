@@ -1108,3 +1108,62 @@ fn workspace_reply_limits_arguments_before_approval() {
     local(&s, &tools, "valid", r#"/tool google_gmail_draft {"replyTo":"gmail:thread:a1","body":"hello"}"#);
     assert_eq!(asks.load(SeqCst), 1);
 }
+
+#[cfg(all(feature = "google-code", feature = "google-account"))]
+#[test]
+fn embedded_code_requires_a_live_owner_through_dispatch_and_publication() {
+    use waing_host::google_account::{AccountManager, Consumer, InboxGrant, WATCH};
+    use waing_host::tools::google::{Workspace, WorkspaceTask, Result as WorkspaceResult};
+    use waing_connectors::google::consent::action_scopes;
+    use std::time::Instant;
+
+    struct Mail {
+        hits: Arc<AtomicUsize>,
+        owner: Arc<Mutex<Option<AccountManager>>>,
+        lose_during_read: bool,
+    }
+    impl Workspace for Mail {
+        fn request(&self, service: &'static str, method: &'static str, path: &str, body: Option<&Value>)
+            -> WorkspaceResult<Value> {
+            assert_eq!((service, method), ("gmail", "GET"));
+            assert!(path.contains("/threads?q=invoice") && body.is_none());
+            self.hits.fetch_add(1, SeqCst);
+            if self.lose_during_read {
+                self.owner.lock().unwrap().take();
+            }
+            Ok(json!({"threads":[{"id":"late-private-result"}]}))
+        }
+    }
+
+    for when in ["before", "during", "revoked"] {
+        let account = "reader@example.invalid";
+        let scopes = action_scopes(&[WATCH]).unwrap();
+        let manager = AccountManager::default();
+        let grant = InboxGrant::verify("subject", account, &scopes).unwrap();
+        manager.attach(grant, "fixture", 1, Instant::now() + Duration::from_secs(60)).unwrap();
+        let code = Consumer::Code("host".into());
+        manager.allow(account, 1, code.clone()).unwrap();
+        let lease = manager.select(account, code, "google.gmail.search").unwrap();
+        let bot = Consumer::Bot { id: "atlas".into(), revision: 1 };
+        manager.allow(account, 1, bot.clone()).unwrap();
+        let bot_lease = manager.select(account, bot, WATCH).unwrap();
+        let owner = Arc::new(Mutex::new(Some(manager)));
+        let hits = Arc::new(AtomicUsize::new(0));
+        let mail = Mail { hits: hits.clone(), owner: owner.clone(), lose_during_read: when == "during" };
+        let api = lease.code_workspace(mail).unwrap();
+        let root = tempfile::tempdir().unwrap();
+        let s = session();
+        let (tools, _) = s.with_scoped_workspace(root.path(), account, account, &scopes, api, WorkspaceTask::Inbox).unwrap();
+        let tools = tools.with_approval(|_| Some(Scope::Once));
+        if when == "before" {
+            owner.lock().unwrap().take();
+        } else if when == "revoked" {
+            owner.lock().unwrap().as_ref().unwrap().revoke(account, 1).unwrap();
+        }
+        let result = local(&s, &tools, "search", r#"/tool google_gmail_search {"query":"invoice"}"#);
+        assert_eq!(hits.load(SeqCst), usize::from(when == "during"), "{when}");
+        assert!(result.contains("session_unavailable"), "{when}: {result}");
+        assert!(!result.contains("late-private-result"));
+        assert!(bot_lease.check().is_err());
+    }
+}

@@ -17,6 +17,19 @@ type Records = Map<String, Value>;
 const AUTH: &str = "auth.json";
 const MAX: u64 = 4 * 1024 * 1024;
 
+/// Resolve one profile for the coding app and both Bot clients.
+/// The caller supplies the environment snapshot.
+pub fn agent_dir(home: Option<&std::path::Path>, configured: Option<&str>) -> Option<std::path::PathBuf> {
+    let dir = match configured.filter(|value| !value.is_empty()) {
+        None => home?.join(".waing/agent"),
+        Some("~") => home?.to_owned(),
+        Some(value) if value.starts_with("~/") => home?.join(value[2..].trim_start_matches('/')),
+        Some(value) if !value.starts_with('~') => value.into(),
+        _ => return None,
+    };
+    std::path::absolute(dir).ok()
+}
+
 fn io<T, E>(_: E) -> Result<T, Error> {
     Err(Error::Storage)
 }
